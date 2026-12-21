@@ -325,7 +325,7 @@ const single = (src, name, pos='50% 50%') => ({kind:'single', src, title:name, t
 /* mimg：手机卡片 = 分类总览入口（View all）；只有一个子项时桌面、手机都用子项名 + 子项图 */
 /* 桌面子项列最后一项：分类总览入口，显示「View all」，读屏用完整名称 */
 const ARROW_INK = '<svg class="va-arr" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M16.25 10H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11.25 5L16.25 10L11.25 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const noAll = c => c.subs.length<2 || c.id==='promo' || c.id==='loc';  /* Promotional packaging、Locations 没有总览页 */
+const noAll = c => c.subs.length<2 || c.id==='promo' || c.id==='loc';  /* Marketing、Locations 没有总览页 */
 const viewAll = (t, c) => t.id==='cp' ? 'View all '+c.label.toLowerCase() : 'View all '+({snacks:'snack', markets:'market'}[c.id] || c.label.toLowerCase())+' packaging';
 const NAV = [
   {id:'cp', label:'Custom Packaging', type:'mega', imgH:232, mimg:allImg(A.mProducts,'Custom Packaging','View all packaging','All packaging','50% 45%'), cats:[
@@ -351,9 +351,9 @@ const NAV = [
     {id:'petfood', label:'Pet Food', subs:['Dog Food Bags','Dog Treat Bags','Pet Food Boxes'], img:explore(A.petfood,'Dog Food Bags','52% 50%')},
     {id:'restaurant', label:'Restaurant', subs:['Burger Boxes','French Fry Boxes','Hot Dog Boxes','Restaurant Paper Bags','Greaseproof Paper','Taco Boxes','Takeout Boxes'], img:explore(A.restaurant,'Restaurant Paper Bags','38% 50%')}
   ]},
-  /* Solutions：GTM 导向的页面。Promotional packaging（原 Markets）、Locations（州 + 城市；城市缩进挂在州下面）。都没有总览页，所以没有 View all */
+  /* Solutions（12/21 和 Lucas 确认）：GTM 导向的页面。Marketing（原 Markets，slug 仍是 markets）、Locations（州 + 城市；城市缩进挂在州下面）。都没有总览页，所以没有 View all */
   {id:'sol', label:'Solutions', type:'mega', imgH:232, cats:[
-    {id:'promo', label:'Promotional packaging', subs:['Blind Box','Gift Box','PR Box','Subscription Box'], img:story(A.kyunu,'KYUNU','PR Box','50% 50%')},
+    {id:'promo', label:'Marketing', subs:['Blind Box','Gift Box','PR Box','Subscription Box'], img:story(A.kyunu,'KYUNU','PR Box','50% 50%')},
     {id:'loc', label:'Locations', subs:[{label:'Packaging in California', kids:['Los Angeles']},{label:'Packaging in Illinois', kids:['Chicago']}], img:{kind:'single', src:A.mIndustry, title:'Explore packaging in California', to:'Packaging in California', pos:'20% 50%'}}
   ]},
   {id:'tools', label:'Tools', type:'simple', items:['Dieline Generator','Package Cost Calculator','AI Dieline']},
