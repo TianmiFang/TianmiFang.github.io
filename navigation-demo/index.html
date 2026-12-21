@@ -199,9 +199,10 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   .mnav .row.kid{padding-left:36px;color:#5c5c5c}
   .pane.cur .back.pressed,.m-close.pressed{opacity:.45;transition:none}
   .row svg path,.back svg path,.m-close svg path{stroke:currentColor}
-  .m-card{flex:none;position:relative;margin:12px 20px 34px;padding-top:24px;border-top:1px solid var(--line)}
-  .m-card .shot{transform:none;transition:opacity .25s ease}
-  .m-card .shot.pressed{opacity:.6;transition:none}
+  /* 推荐卡片按 Figma 12.20 设计师画板（Snacks 那张，12/21 评论确认）：描边圆角卡片，上面没有分割线 */
+  .m-card{flex:none;position:relative;margin:12px 20px 34px}
+  .m-card .shot{transform:none;padding:12px;border:1px solid var(--line);border-radius:12px;background-color:rgba(247,247,247,0);transition:background-color .36s ease}
+  .m-card .shot.pressed{background-color:#f7f7f7;transition:none}
   /* 手机：缩略图 72 × 72 + 文字，点击区域约一行高，减少右下角误触 */
   .m-card .frame{position:relative}
   .m-card .shot{position:relative;display:flex;align-items:center;gap:12px;opacity:1;visibility:visible}
@@ -209,7 +210,8 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   .m-card .shot:hover img{transform:none}
   .m-card .shot .shade{display:none}
   .m-card .shot .cap{position:static;color:var(--ink)}
-  .m-card .shot .cap.story>span{font-size:14px;line-height:20px}
+  .m-card .shot .cap.story>span{font-size:14px;line-height:18px}
+  .m-card .shot .cap.story .arr{vertical-align:-6px}
   .m-card .shot .arr path{stroke:currentColor}
 
   .hero img{display:none}
@@ -549,7 +551,7 @@ const track = $('#track'), p1 = $('#p1'), p2 = $('#p2'), p3 = $('#p3'), burger =
 const mnav = $('#mnav'), panes = [p1, p2, p3];
 let path = [], lockUntil = 0, k2 = '', k3 = '', resetT = 0;      // 换级后 300ms 内不接受点击：避免连点两下误进滑到手指下面的那一行
 const rowBtn = (label, go) => `<button class="row" data-go="${go}"><span>${esc(label)}</span>${CHEV_R}</button>`;
-const rowLeaf = (label, chev) => `<a class="row" tabindex="0" role="link" data-leaf="${esc(label)}"><span>${esc(label)}</span>${chev?CHEV_R:''}</a>`;   /* 末级产品行带右箭头（Figma 12.20）；View all、Contact us、带地区的行不带 */
+const rowLeaf = label => `<a class="row" tabindex="0" role="link" data-leaf="${esc(label)}"><span>${esc(label)}</span></a>`;   /* 末级行点了直接进页面，不带右箭头（12/21 Figma 评论）；右箭头只给还能往下展开的行 */
 const backRow = label => `<button class="back" data-back="1">${CHEV_L}<span>${esc(label)}</span></button>`;
 /* 手机和桌面一致：列表最后一行「View all」（读屏用完整名称），分类层下方放桌面同一张图 */
 const rowAll = full => `<a class="row va" tabindex="0" role="link" data-leaf="${esc(full)}" aria-label="${esc(full)}"><span>View all</span></a>`;
@@ -557,11 +559,11 @@ const card = cat => `<div class="m-card"><div class="frame">${shotHTML(cat, true
 
 p1.innerHTML = NAV.map(t => t.type==='link' ? rowLeaf(t.label) : rowBtn(t.label, t.id)).join('');
 function renderL2(t){
-  if(t.type==='simple'){ p2.innerHTML = backRow(t.label) + `<div class="list">${t.items.map(i=>typeof i==='string'?rowLeaf(i,1):rowLeaf(i.label)+i.kids.map(k=>rowLeaf(k).replace('class="row"','class="row kid"')).join('')).join('')}</div>`; return; }
+  if(t.type==='simple'){ p2.innerHTML = backRow(t.label) + `<div class="list">${t.items.map(i=>typeof i==='string'?rowLeaf(i):rowLeaf(i.label)+i.kids.map(k=>rowLeaf(k).replace('class="row"','class="row kid"')).join('')).join('')}</div>`; return; }
   p2.innerHTML = backRow(t.label) + `<div class="list">${t.cats.map(c=>rowBtn(c.label, t.id+':'+c.id)).join('')}${t.id==='sol'?'':rowAll(t.id==='cp'?'View all packaging':'View all industries')}</div>`;
 }
 function renderL3(t, c){
-  p3.innerHTML = backRow(c.label) + `<div class="list">${c.subs.map(s=>typeof s==='string'?rowLeaf(s,1):rowLeaf(s.label)+s.kids.map(k=>rowLeaf(k).replace('class="row"','class="row kid"')).join('')).join('')}${noAll(c)?'':rowAll(viewAll(t,c))}</div>` + (c.subs.length<2?'':card(c));  /* 特殊规则：只有一个子项时显示该子项，没有 View all 和卡片 */  /* 只有一个子项：没有 View all，手机也没有推荐（会和唯一子项重复） */
+  p3.innerHTML = backRow(c.label) + `<div class="list">${c.subs.map(s=>typeof s==='string'?rowLeaf(s):rowLeaf(s.label)+s.kids.map(k=>rowLeaf(k).replace('class="row"','class="row kid"')).join('')).join('')}${noAll(c)?'':rowAll(viewAll(t,c))}</div>` + (c.subs.length<2?'':card(c));  /* 特殊规则：只有一个子项时显示该子项，没有 View all 和卡片 */  /* 只有一个子项：没有 View all，手机也没有推荐（会和唯一子项重复） */
 }
 function go(newPath){
   const back = newPath.length < path.length;
