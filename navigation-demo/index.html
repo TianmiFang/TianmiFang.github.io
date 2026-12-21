@@ -103,17 +103,13 @@ body:not(.out) .out-only{display:none}
 /* ---------- footer ---------- */
 .footer{background:#fff;border-top:1px solid var(--line)}
 .f-in{position:relative;max-width:1440px;margin:0 auto;height:500px;padding:60px 48px 0}
-.f-top{display:flex;justify-content:space-between;gap:24px}
-.f-cols{display:flex;flex:0 0 760px;min-width:0}
-.f-col{flex:1 1 0;min-width:0}
-.f-col:nth-child(1){flex-basis:180px;flex-grow:180}
-.f-col:nth-child(2){flex-basis:216px;flex-grow:216}
-.f-col:nth-child(3){flex-basis:200px;flex-grow:200}
-.f-col:nth-child(4){flex-basis:164px;flex-grow:164}
+.f-top{display:flex;justify-content:space-between;gap:40px}
+.f-cols{display:flex;flex:none;gap:32px}
+.f-col{flex:none}
 .f-col h3{margin:0 0 52px;font-size:20px;line-height:28px;font-weight:600;letter-spacing:.19em;color:#000}
 .f-col li{height:18px;margin-bottom:16px;font-size:14px;line-height:18px;white-space:nowrap}
 .f-col a:hover{color:var(--green)}
-.f-side{flex:0 1 450px;min-width:0;margin-right:71px}
+.f-side{flex:0 1 365px;min-width:296px}
 .f-social{display:block;width:296px;max-width:100%;height:auto}
 .f-addr{display:flex;gap:8px;align-items:flex-start;margin-top:48px;font-size:14px;line-height:20px}
 .f-addr svg{flex:none;margin-top:0}
@@ -197,8 +193,8 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   .f-top{flex-direction:column-reverse;gap:32px}
   .f-side{flex:none;min-width:0;margin:0}
   .f-addr{margin-top:20px;font-size:12px;line-height:16px}
-  .f-cols{flex:none;flex-wrap:wrap;row-gap:32px}
-  .f-col{flex:0 0 50% !important}
+  .f-cols{flex:none;flex-wrap:wrap;row-gap:32px;column-gap:0}
+  .f-col{flex:0 0 50% !important;padding-right:12px}
   .f-col h3{margin-bottom:26px;font-size:14px;line-height:18px;letter-spacing:.14em}
   .f-col li{height:auto;margin-bottom:8px;font-size:12px;line-height:16px;white-space:normal}
   .f-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:24px}
@@ -211,8 +207,8 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   body.menu-open .demo-ctl{display:none}
 }
 @media (min-width:1100px){.f-bottom{display:contents}.f-pay-m{display:none}}
-@media (min-width:1360px){.f-addr{white-space:nowrap}}
-@media (min-width:1100px) and (max-width:1359px){.left{gap:40px}.menu{gap:24px}.f-side{margin-right:0}}
+
+@media (min-width:1100px) and (max-width:1359px){.left{gap:40px}.menu{gap:24px}.f-side{margin-right:0}.f-top,.f-cols{gap:24px}}
 @media (prefers-reduced-motion:reduce){*,*::after{transition-duration:.01ms !important}}
 </style>
 </head>
@@ -353,15 +349,16 @@ const NAV = [
     {id:'markets', label:'Markets', subs:['Blind Box','Gift Box','PR Box','Subscription Box'], img:story(A.kyunu,'KYUNU','PR Box','50% 50%'), mimg:indImg(A.mMarkets,'Market')}
   ]},
   {id:'tools', label:'Tools', type:'simple', items:['Dieline Generator','Package Cost Calculator','Packaging in California','Packaging in Illinois']},
-  {id:'about', label:'About us', type:'simple', items:['Packaging for growing brands','Our story','Blog','FAQ']},
+  {id:'about', label:'About us', type:'simple', items:['Packaging for growing brands','Our story','Blog','FAQ','Knowledge Base']},
   {id:'sust', label:'Sustainability', type:'simple', items:['Recyclable packaging','Compostable packaging']},
   {id:'contact', label:'Contact us', type:'link'}
 ];
 const FOOT = [
   ['Products',['Stand Up Pouches','Flat Bottom Pouches','Flat Pouches','Stick Packs','Mailer Boxes','Folding Cartons','Shopping Bags','Printed Rollstock']],
-  ['About us',['Packaging for growing brands','Our story','Sustainability','Blog']],
-  ['Tools',['Dieline Generator','Package Cost Calculator']],
-  ['Support',['FAQ','Knowledge Base','Contact us','Privacy policy','Terms & conditions']]
+  ['Tools',['Dieline Generator','Package Cost Calculator','Packaging in California','Packaging in Illinois']],
+  ['About us',['Packaging for growing brands','Our story','Blog','FAQ','Knowledge Base']],
+  ['Sustainability',['Sustainability','Recyclable packaging','Compostable packaging']],
+  ['Support',['Contact us','Privacy policy','Terms & conditions']]
 ];
 
 /* ---------------- helpers ---------------- */
@@ -520,7 +517,7 @@ function say(msg){ toast.textContent = msg; toast.classList.add('on'); clearTime
 function fitFrame(f){ try{ const d=f.contentDocument; if(!d) return; f.style.height = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0) + 'px'; }catch(e){} }
 addEventListener('resize', () => { const f = pv.querySelector('.pv-frame'); if(f){ f.style.height='0px'; fitFrame(f); } });
 let PAGES = null;
-fetch('pages/manifest.json').then(r => r.ok ? r.json() : null).then(j => { PAGES = j; routeFromHash(); }).catch(()=>{});
+fetch('pages/manifest.json',{cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => { PAGES = j; routeFromHash(); }).catch(()=>{});
 const pv = document.getElementById('pageview'), live = document.getElementById('pagelive');
 function showHome(push){ document.body.classList.remove('on-page'); pv.innerHTML=''; if(push) history.pushState(null,'',location.pathname+location.search); window.scrollTo(0,0); }
 function showPage(key, push){

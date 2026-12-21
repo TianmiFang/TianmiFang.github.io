@@ -12,7 +12,7 @@
     "live": "",
     "slug": "",
     "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
+    "note": "线上没有这个页面",
     "html": ""
   },
   "Boxes": {
@@ -20,7 +20,7 @@
     "live": "",
     "slug": "",
     "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
+    "note": "线上没有这个页面",
     "html": ""
   },
   "Bags & Wrap": {
@@ -28,7 +28,7 @@
     "live": "",
     "slug": "",
     "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
+    "note": "线上没有这个页面",
     "html": ""
   },
   "Rollstock": {
@@ -36,7 +36,7 @@
     "live": "",
     "slug": "",
     "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
+    "note": "线上没有这个页面",
     "html": ""
   },
   "Stand Up Pouches": {
@@ -76,7 +76,7 @@
     "live": "",
     "slug": "",
     "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
+    "note": "线上没有这个页面",
     "html": ""
   },
   "Mailer Boxes": {
@@ -100,7 +100,7 @@
     "live": "",
     "slug": "",
     "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
+    "note": "线上没有这个页面",
     "html": ""
   },
   "Shopping Bags": {
@@ -200,44 +200,44 @@
     "html": "custom-skincare-packaging/index.html"
   },
   "Bakery": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-bakery-packaging",
+    "live": "https://dylign.com/industry/custom-bakery-packaging",
+    "slug": "custom-bakery-packaging",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "custom-bakery-packaging/index.html"
   },
   "Pet Care": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-pet-care-packaging",
+    "live": "https://dylign.com/industry/custom-pet-care-packaging",
+    "slug": "custom-pet-care-packaging",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "custom-pet-care-packaging/index.html"
   },
   "Pet Food": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-pet-food-packaging",
+    "live": "https://dylign.com/industry/custom-pet-food-packaging",
+    "slug": "custom-pet-food-packaging",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "custom-pet-food-packaging/index.html"
   },
   "Restaurant": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-restaurant-packaging",
+    "live": "https://dylign.com/industry/custom-restaurant-packaging",
+    "slug": "custom-restaurant-packaging",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "custom-restaurant-packaging/index.html"
   },
   "Markets": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/markets/custom-blind-box",
+    "live": "https://dylign.com/markets/custom-blind-box",
+    "slug": "markets-live",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "markets-live/index.html"
   },
   "Candy Boxes": {
     "route": "/industry/custom-candy-packaging/candy-boxes",
@@ -336,20 +336,20 @@
     "html": "chip-bags/index.html"
   },
   "Cereal Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-snack-packaging/cereal-boxes",
+    "live": "https://dylign.com/industry/custom-snack-packaging/cereal-boxes",
+    "slug": "cereal-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "cereal-boxes/index.html"
   },
   "Ice Cream Cups": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-snack-packaging/ice-cream-cups",
+    "live": "https://dylign.com/industry/custom-snack-packaging/ice-cream-cups",
+    "slug": "ice-cream-cups",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "ice-cream-cups/index.html"
   },
   "View all snack packaging": {
     "route": "/industry/custom-snack-packaging",
@@ -464,180 +464,180 @@
     "html": "custom-skincare-packaging/index.html"
   },
   "Bakery Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-bakery-packaging/bakery-boxes",
+    "live": "https://dylign.com/industry/custom-bakery-packaging/bakery-boxes",
+    "slug": "bakery-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "bakery-boxes/index.html"
   },
   "Cake Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-bakery-packaging/cake-boxes",
+    "live": "https://dylign.com/industry/custom-bakery-packaging/cake-boxes",
+    "slug": "cake-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "cake-boxes/index.html"
   },
   "Cinnamon Roll Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-bakery-packaging/cinnamon-roll-boxes",
+    "live": "https://dylign.com/industry/custom-bakery-packaging/cinnamon-roll-boxes",
+    "slug": "cinnamon-roll-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "cinnamon-roll-boxes/index.html"
   },
   "Cookie Bags": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-bakery-packaging/cookie-bags",
+    "live": "https://dylign.com/industry/custom-bakery-packaging/cookie-bags",
+    "slug": "cookie-bags",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "cookie-bags/index.html"
   },
   "Cookie Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-bakery-packaging/cookie-boxes",
+    "live": "https://dylign.com/industry/custom-bakery-packaging/cookie-boxes",
+    "slug": "cookie-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "cookie-boxes/index.html"
   },
   "Cupcake Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-bakery-packaging/cupcake-boxes",
+    "live": "https://dylign.com/industry/custom-bakery-packaging/cupcake-boxes",
+    "slug": "cupcake-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "cupcake-boxes/index.html"
   },
   "Donut Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-bakery-packaging/donut-boxes",
+    "live": "https://dylign.com/industry/custom-bakery-packaging/donut-boxes",
+    "slug": "donut-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "donut-boxes/index.html"
   },
   "Pastry Bags": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-bakery-packaging/pastry-bags",
+    "live": "https://dylign.com/industry/custom-bakery-packaging/pastry-bags",
+    "slug": "pastry-bags",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "pastry-bags/index.html"
   },
   "View all bakery packaging": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-bakery-packaging",
+    "live": "https://dylign.com/industry/custom-bakery-packaging",
+    "slug": "custom-bakery-packaging",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "custom-bakery-packaging/index.html"
   },
   "Dog Soap Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-pet-care-packaging/dog-soap-box",
+    "live": "https://dylign.com/industry/custom-pet-care-packaging/dog-soap-box",
+    "slug": "dog-soap-box",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "dog-soap-box/index.html"
   },
   "Dog Food Bags": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-pet-food-packaging/dog-food-bags",
+    "live": "https://dylign.com/industry/custom-pet-food-packaging/dog-food-bags",
+    "slug": "dog-food-bags",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "dog-food-bags/index.html"
   },
   "Dog Treat Bags": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-pet-food-packaging/dog-treat-bags",
+    "live": "https://dylign.com/industry/custom-pet-food-packaging/dog-treat-bags",
+    "slug": "dog-treat-bags",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "dog-treat-bags/index.html"
   },
   "Pet Food Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-pet-food-packaging/pet-food-boxes",
+    "live": "https://dylign.com/industry/custom-pet-food-packaging/pet-food-boxes",
+    "slug": "pet-food-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "pet-food-boxes/index.html"
   },
   "View all pet food packaging": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-pet-food-packaging",
+    "live": "https://dylign.com/industry/custom-pet-food-packaging",
+    "slug": "custom-pet-food-packaging",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "custom-pet-food-packaging/index.html"
   },
   "Burger Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-restaurant-packaging/burger-boxes",
+    "live": "https://dylign.com/industry/custom-restaurant-packaging/burger-boxes",
+    "slug": "burger-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "burger-boxes/index.html"
   },
   "French Fry Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-restaurant-packaging/french-fry-boxes",
+    "live": "https://dylign.com/industry/custom-restaurant-packaging/french-fry-boxes",
+    "slug": "french-fry-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "french-fry-boxes/index.html"
   },
   "Hot Dog Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-restaurant-packaging/hot-dog-boxes",
+    "live": "https://dylign.com/industry/custom-restaurant-packaging/hot-dog-boxes",
+    "slug": "hot-dog-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "hot-dog-boxes/index.html"
   },
   "Restaurant Paper Bags": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-restaurant-packaging/restaurant-paper-bags",
+    "live": "https://dylign.com/industry/custom-restaurant-packaging/restaurant-paper-bags",
+    "slug": "restaurant-paper-bags",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "restaurant-paper-bags/index.html"
   },
   "Greaseproof Paper": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-restaurant-packaging/greaseproof-paper",
+    "live": "https://dylign.com/industry/custom-restaurant-packaging/greaseproof-paper",
+    "slug": "greaseproof-paper",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "greaseproof-paper/index.html"
   },
   "Taco Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-restaurant-packaging/taco-boxes",
+    "live": "https://dylign.com/industry/custom-restaurant-packaging/taco-boxes",
+    "slug": "taco-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "taco-boxes/index.html"
   },
   "Takeout Boxes": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-restaurant-packaging/takeout-boxes",
+    "live": "https://dylign.com/industry/custom-restaurant-packaging/takeout-boxes",
+    "slug": "takeout-boxes",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "takeout-boxes/index.html"
   },
   "View all restaurant packaging": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/industry/custom-restaurant-packaging",
+    "live": "https://dylign.com/industry/custom-restaurant-packaging",
+    "slug": "custom-restaurant-packaging",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "custom-restaurant-packaging/index.html"
   },
   "Blind Box": {
     "route": "/markets/custom-blind-box",
@@ -648,28 +648,28 @@
     "html": "custom-blind-box/index.html"
   },
   "Gift Box": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/markets/custom-gift-box",
+    "live": "https://dylign.com/markets/custom-gift-box",
+    "slug": "custom-gift-box",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "custom-gift-box/index.html"
   },
   "PR Box": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/markets/custom-pr-box",
+    "live": "https://dylign.com/markets/custom-pr-box",
+    "slug": "custom-pr-box",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "custom-pr-box/index.html"
   },
   "Subscription Box": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/markets/custom-subscription-box",
+    "live": "https://dylign.com/markets/custom-subscription-box",
+    "slug": "custom-subscription-box",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "custom-subscription-box/index.html"
   },
   "Wild Flower customer story": {
     "route": "/story/wildflower-story",
@@ -760,20 +760,20 @@
     "html": "package-cost-calculator/index.html"
   },
   "Packaging in California": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/locations/california",
+    "live": "https://dylign.com/locations/california",
+    "slug": "california",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "california/index.html"
   },
   "Packaging in Illinois": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/locations/illinois",
+    "live": "https://dylign.com/locations/illinois",
+    "slug": "illinois",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "illinois/index.html"
   },
   "Packaging for growing brands": {
     "route": "/packaging-for-growing-brands",
@@ -872,12 +872,12 @@
     "html": "accessible-sustainability/index.html"
   },
   "Knowledge Base": {
-    "route": "",
-    "live": "",
-    "slug": "",
-    "status": "missing",
-    "note": "a3c0466 未找到对应独立页面",
-    "html": ""
+    "route": "/knowledge-base",
+    "live": "https://dylign.com/knowledge-base",
+    "slug": "knowledge-base",
+    "status": "ok",
+    "note": "12/20 线上快照，按 section 截断",
+    "html": "knowledge-base/index.html"
   },
   "Privacy policy": {
     "route": "/privacy-policy",
