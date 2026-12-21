@@ -918,5 +918,21 @@
     "html": "",
     "status": "missing",
     "note": "只在 test 环境、登录且账号有 AI Dieline 权限时显示，demo 没有做这个页面"
+  },
+  "Los Angeles": {
+    "route": "/locations/california/los-angeles",
+    "live": "https://dylign.com/locations/california/los-angeles",
+    "slug": "los-angeles",
+    "html": "los-angeles/index.html",
+    "status": "ok",
+    "note": "12/21 线上快照，按 section 截断"
+  },
+  "Chicago": {
+    "route": "/locations/illinois/chicago",
+    "live": "https://dylign.com/locations/illinois/chicago",
+    "slug": "chicago",
+    "html": "chicago/index.html",
+    "status": "ok",
+    "note": "12/21 线上快照，按 section 截断"
   }
 }
