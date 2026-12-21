@@ -184,7 +184,7 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   body.menu-open .mnav{opacity:1;visibility:visible;transition:opacity .24s ease,visibility 0s}
   .mnav::before{content:"";position:absolute;left:0;right:0;top:52px;height:1px;background:var(--line);z-index:3}   /* 顶栏下面的线固定不动，换级时不跟着滑 */
   @keyframes m-rise{from{opacity:0;transform:translateY(12px)}}
-  body.menu-open .l1 .row{animation:m-rise .5s var(--out) backwards}
+  body.menu-open .l1 .row{animation:m-rise .55s var(--soft) backwards}
   body.menu-open .l1 .row:nth-child(1){animation-delay:.04s}body.menu-open .l1 .row:nth-child(2){animation-delay:.07s}body.menu-open .l1 .row:nth-child(3){animation-delay:.1s}body.menu-open .l1 .row:nth-child(4){animation-delay:.13s}body.menu-open .l1 .row:nth-child(5){animation-delay:.16s}body.menu-open .l1 .row:nth-child(6){animation-delay:.19s}body.menu-open .l1 .row:nth-child(n+7){animation-delay:.22s}
   /* 换级：三层叠放。新一层从右边推入盖住上一层，上一层同时往左退一小段并淡出；返回时反过来 */
   .track{position:relative;height:100%}
@@ -197,6 +197,11 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   /* 返回标题不跟着整层滑：用反向位移抵掉，留在原位只做淡入淡出（上一层标题淡出、这一层淡入），不会滑到右上角的 X 下面 */
   .pane.cur .back{transform:none;opacity:1;transition:transform .46s var(--push),opacity .26s ease .1s}
   .pane.prev .back{transform:translate3d(26%,0,0)}
+  /* 进下一级：整层推入的同时，各行从右边逐行跟进来，一行比一行稍晚；推荐卡片最后浮上来。返回不逐行，直接回到位 */
+  @keyframes m-in{from{opacity:0;transform:translate3d(28px,0,0)}}
+  @keyframes m-card-in{from{opacity:0;transform:translate3d(0,14px,0)}}
+  .pane.enter .list .row{animation:m-in .52s var(--soft) calc(.07s + var(--n,0) * .032s) backwards}
+  .pane.enter .m-card{animation:m-card-in .6s var(--soft) calc(.14s + var(--n,0) * .032s) backwards}
   .list{flex:none;padding:12px 0 0}
   .list .row.va{justify-content:flex-start;gap:4px}
   /* 点击态按 Figma「点击颜色」：整行通栏 #F7F7F7，文字和箭头不变色。按下立刻出现，松手后淡出 */
@@ -577,6 +582,11 @@ function go(newPath){
   track.offsetWidth;                                                              // 新画出来的行先按「还没进来」的状态算一遍样式，标题才会从淡出态过渡进来
   panes.forEach((p,i)=>{ p.classList.toggle('cur', i===path.length); p.classList.toggle('prev', i<path.length); p.inert = i!==path.length; if(i===path.length && !back) p.scrollTop = 0; });
   /* 返回上一层：刚才点过的那一行还亮着，等这一层回到位再淡掉（和 iOS 列表一样，告诉用户是从哪一行进去的） */
+  if(!back && path.length && !document.querySelector('.no-anim')){              // 进下一级：各行逐行进场，每次重播；直达链接和复位不播
+    const cur = panes[path.length], rows = cur.querySelectorAll('.list .row'), card = cur.querySelector('.m-card');
+    rows.forEach((r,k)=>r.style.setProperty('--n', Math.min(k,8))); if(card) card.style.setProperty('--n', Math.min(rows.length,8));
+    cur.classList.remove('enter'); cur.offsetWidth; cur.classList.add('enter');
+  }
   if(back){ const cur = panes[path.length]; setTimeout(()=>cur.querySelectorAll('.picked').forEach(r=>r.classList.remove('picked')), 220); }
 }
 function resetMenu(){ clearTimeout(resetT); resetT = 0; mnav.classList.add('no-anim'); go([]); mnav.querySelectorAll('.picked,.pressed').forEach(r=>r.classList.remove('picked','pressed')); mnav.offsetWidth; mnav.classList.remove('no-anim'); }
