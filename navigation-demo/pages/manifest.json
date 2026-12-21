@@ -910,5 +910,13 @@
     "status": "ok",
     "note": "部分原图缺失，使用本地同类素材",
     "html": "industry/index.html"
+  },
+  "AI Dieline": {
+    "route": "/tools/ai-dieline",
+    "live": "",
+    "slug": "",
+    "html": "",
+    "status": "missing",
+    "note": "只在 test 环境、登录且账号有 AI Dieline 权限时显示，demo 没有做这个页面"
   }
 }
