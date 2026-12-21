@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Interactive prototype of a packaging website header and footer navigation. Hover or tap Custom Packaging, Industries, Tools and other menus to see dropdowns with category lists and customer story images; on a phone the menu opens full screen and drills in level by level. A demo switch toggles logged in and logged out headers. Also called a mega menu or site navigation mock-up.">
 <style>
 @font-face{font-family:"Roboto";src:url(assets/Roboto.ttf) format("truetype");font-weight:100 900;font-display:swap}
-:root{--ink:#1c1c1c;--green:#195c21;--tint:#ebf5eb;--line:#e8e8e8;--warm:#f9f8f7;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--ink:#1c1c1c;--green:#195c21;--tint:#ebf5eb;--line:#e8e8e8;--warm:#f9f8f7;--ease:cubic-bezier(.2,.7,.2,1);--out:cubic-bezier(.16,1,.3,1);--push:cubic-bezier(.32,.72,0,1)}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:"Roboto",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -49,8 +49,23 @@ body.out .in-only{display:none}
 body:not(.out) .out-only{display:none}
 
 /* ---------- panels ---------- */
-.panel{position:absolute;top:100%;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s ease,transform .2s var(--ease),visibility 0s linear .2s;pointer-events:none}
-.top.open .panel{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .16s ease,transform .2s var(--ease),visibility 0s}
+/* 底板只有一块（.navbg），从导航条下沿往下展开；换一级菜单时底板挪过去并改大小，里面的内容交替。
+   各面板自己没有底色和阴影，只管内容。 */
+.navbg{position:absolute;left:0;top:100%;width:0;height:0;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08);border-radius:0 0 16px 16px;pointer-events:none;opacity:0;clip-path:inset(0 -40px 100% -40px);transition:opacity .16s ease,clip-path .2s cubic-bezier(.4,0,1,1)}
+.navbg.on{opacity:1;clip-path:inset(0 -40px -60px -40px);transition:opacity .16s ease,clip-path .36s var(--out),transform .36s var(--out),width .36s var(--out),height .36s var(--out),border-radius .36s var(--out)}
+.navbg.jump{transition:none !important}
+.panel{position:absolute;top:100%;opacity:0;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);transition:opacity .14s ease,clip-path .2s cubic-bezier(.4,0,1,1),visibility 0s linear .2s}
+.top.open .panel{opacity:1;visibility:visible;pointer-events:auto;clip-path:inset(0 0 0 0);transform:none;transition:opacity .24s ease,clip-path .36s var(--out),transform .36s var(--out),visibility 0s}
+/* 换菜单：新内容从移动方向带一点位移进来，旧内容往反方向淡出；两边都按底板当前的边裁切，文字不会露在底板外 */
+.top .panel.pre{opacity:0;transform:translateX(var(--dx,0px));transition:none}
+.top.leaving .panel{transform:translateX(var(--dx,0px));transition:opacity .12s ease,clip-path .36s var(--out),transform .36s var(--out),visibility 0s linear .36s}
+/* 从关闭到打开：左列、子项、图片依次落位 */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.top.opening .cats{animation:rise .42s var(--out) .03s backwards}
+.top.opening .subs.on{animation:rise .42s var(--out) .07s backwards}
+.top.opening .shots{animation:rise .48s var(--out) .11s backwards}
+.top.opening .simple a{animation:rise .4s var(--out) backwards}
+.top.opening .simple a:nth-child(1){animation-delay:.03s}.top.opening .simple a:nth-child(2){animation-delay:.06s}.top.opening .simple a:nth-child(3){animation-delay:.09s}.top.opening .simple a:nth-child(4){animation-delay:.12s}.top.opening .simple a:nth-child(n+5){animation-delay:.15s}
 
 /* single level */
 .simple{left:-24px;width:300px;padding:16px 24px;border-radius:0 0 12px 12px}
@@ -64,24 +79,24 @@ body:not(.out) .out-only{display:none}
 .mega{left:-32px;width:776px;height:var(--h);border-radius:0 0 16px 16px}
 .cats{position:absolute;left:16px;top:16px;width:200px;height:calc(var(--h) - 32px)}
 .cats::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:1px;background:var(--line)}
-.cats .hl{position:absolute;left:-16px;top:0;width:216px;height:36px;background:var(--tint);transform:translateY(calc(var(--i) * 36px));transition:transform .22s var(--ease);pointer-events:none;z-index:1}
+.cats .hl{position:absolute;left:-16px;top:0;width:216px;height:36px;background:var(--tint);transform:translateY(calc(var(--i) * 36px));transition:transform .3s var(--out);pointer-events:none;z-index:1}
 .cats .hl::after{content:"";position:absolute;left:0;top:0;width:2px;height:36px;background:var(--green)}
 .cat{position:relative;z-index:2;display:flex;align-items:center;width:200px;height:36px;padding-left:16px;font-size:16px;line-height:24px;font-weight:400;transition:color .15s}
 .cat.sel{color:var(--green)}
 .content{position:absolute;left:216px;top:0;width:560px;height:100%;padding:16px 16px 16px 28px}
-.subs{position:absolute;left:28px;top:16px;width:200px;opacity:0;visibility:hidden;transform:translateX(-4px);transition:opacity .12s ease,transform .2s var(--ease),visibility 0s linear .2s}
-.subs.on{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease .04s,transform .22s var(--ease) .04s,visibility 0s}
+.subs{position:absolute;left:28px;top:16px;width:200px;opacity:0;visibility:hidden;transform:translateY(calc(var(--dy,0px) * -1));transition:opacity .12s ease,transform .24s var(--ease),visibility 0s linear .24s}
+.subs.on{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease .05s,transform .34s var(--out) .03s,visibility 0s}
 .subs a{display:flex;align-items:center;height:36px;font-size:16px;line-height:24px;transition:color .12s}
 .subs a:hover,.subs a:focus-visible{color:var(--green)}
 .subs a.kid{padding-left:16px;color:#5c5c5c}
 .subs li.va .va-arr{margin-left:4px;transition:transform .3s var(--ease)}
 .subs li.va a:hover .va-arr{transform:translateX(3px)}
 .shots{position:absolute;right:16px;top:16px;width:300px;height:232px;border-radius:12px;overflow:hidden;background:var(--warm)}
-.no-anim *,.no-anim *::after{transition:none !important}
+.no-anim *,.no-anim *::after{transition:none !important;animation:none !important}
 
 /* feature card (shared by desktop + mobile) */
-.shot{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
-.shot.on{opacity:1;visibility:visible;transition:opacity .28s ease,visibility 0s}
+.shot{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+.shot.on{opacity:1;visibility:visible;transform:none;transition:opacity .34s ease,transform .7s var(--out),visibility 0s}
 .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
 .shot:hover img{transform:scale(1.03)}
 .shot .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62))}
@@ -158,21 +173,35 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   .m-promo u{text-underline-offset:2px}
   body.menu-open{overflow:hidden}
 
+  /* 打开：整屏淡入，一级各行依次上浮到位；关闭只淡出，比打开快 */
   .mnav{display:block;position:fixed;left:0;right:0;top:0;bottom:0;z-index:80;background:#fff;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s}
-  body.menu-open .mnav{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}
-  .track{display:flex;width:300%;height:100%;transform:translateX(calc(var(--lv) * -33.3334%));transition:transform .28s var(--ease)}
-  .pane{width:33.3334%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
-  .m-close{position:absolute;top:0;right:8px;z-index:2;width:56px;height:56px;display:flex;align-items:center;justify-content:center}
-  .l1{padding:56px 20px 0}
-  .l1 .row{display:flex;align-items:center;justify-content:space-between;width:100%;height:56px;border-bottom:1px solid var(--line);font-size:16px;line-height:24px;text-align:left}
-  .back{flex:none;display:flex;align-items:center;gap:8px;width:100%;height:56px;padding:0 64px 0 20px;border-bottom:1px solid var(--line);font-size:16px;line-height:24px;font-weight:600;text-align:left}
-  .list{flex:none;padding:8px 20px 0}
+  body.menu-open .mnav{opacity:1;visibility:visible;transition:opacity .24s ease,visibility 0s}
+  .mnav::before{content:"";position:absolute;left:0;right:0;top:52px;height:1px;background:var(--line);z-index:3}   /* 顶栏下面的线固定不动，换级时不跟着滑 */
+  @keyframes m-rise{from{opacity:0;transform:translateY(12px)}}
+  body.menu-open .l1 .row{animation:m-rise .5s var(--out) backwards}
+  body.menu-open .l1 .row:nth-child(1){animation-delay:.04s}body.menu-open .l1 .row:nth-child(2){animation-delay:.07s}body.menu-open .l1 .row:nth-child(3){animation-delay:.1s}body.menu-open .l1 .row:nth-child(4){animation-delay:.13s}body.menu-open .l1 .row:nth-child(5){animation-delay:.16s}body.menu-open .l1 .row:nth-child(6){animation-delay:.19s}body.menu-open .l1 .row:nth-child(n+7){animation-delay:.22s}
+  /* 换级：三层叠放。新一层从右边推入盖住上一层，上一层同时往左退一小段并淡出；返回时反过来 */
+  .track{position:relative;height:100%}
+  .pane{position:absolute;inset:0;background:#fff;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;transform:translate3d(100%,0,0);transition:transform .46s var(--push),opacity .28s ease}   /* 不在当前层的两层靠 inert 屏蔽，不用 visibility：菜单关着时子元素不能自己变回可见 */
+  .pane.cur{transform:none;transition:transform .46s var(--push),opacity .34s ease .06s}
+  .pane.prev{transform:translate3d(-26%,0,0);opacity:0}
+  .m-close{position:absolute;top:0;right:2px;z-index:4;width:56px;height:52px;display:flex;align-items:center;justify-content:center;transition:opacity .2s ease}
+  .l1{padding:65px 0 0}
+  .back{flex:none;display:flex;align-items:center;gap:12px;width:100%;height:53px;padding:0 64px 1px 20px;font-size:16px;line-height:24px;font-weight:600;text-align:left;transform:translate3d(-100%,0,0);opacity:0;transition:transform .46s var(--push),opacity .14s ease}
+  /* 返回标题不跟着整层滑：用反向位移抵掉，留在原位只做淡入淡出（上一层标题淡出、这一层淡入），不会滑到右上角的 X 下面 */
+  .pane.cur .back{transform:none;opacity:1;transition:transform .46s var(--push),opacity .26s ease .1s}
+  .pane.prev .back{transform:translate3d(26%,0,0)}
+  .list{flex:none;padding:12px 0 0}
   .list .row.va{justify-content:flex-start;gap:4px}
-  .list .row{display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;font-size:16px;line-height:24px;text-align:left}
-  .list .row.kid{padding-left:16px;color:#5c5c5c}
-  .row:active,.back:active{color:var(--green)}
-  .row svg path,.back svg path{stroke:currentColor}
-  .m-card{flex:none;position:relative;margin:16px 20px 34px;padding-top:24px;border-top:1px solid var(--line)}
+  /* 点击态按 Figma「点击颜色」：整行通栏 #F7F7F7，文字和箭头不变色。按下立刻出现，松手后淡出 */
+  .mnav .row{flex:none;display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;padding:0 20px;font-size:16px;line-height:24px;text-align:left;background-color:rgba(247,247,247,0);transition:background-color .36s ease}
+  .mnav .row.pressed,.mnav .row.picked{background-color:#f7f7f7;transition:none}
+  .mnav .row.kid{padding-left:36px;color:#5c5c5c}
+  .pane.cur .back.pressed,.m-close.pressed{opacity:.45;transition:none}
+  .row svg path,.back svg path,.m-close svg path{stroke:currentColor}
+  .m-card{flex:none;position:relative;margin:12px 20px 34px;padding-top:24px;border-top:1px solid var(--line)}
+  .m-card .shot{transform:none;transition:opacity .25s ease}
+  .m-card .shot.pressed{opacity:.6;transition:none}
   /* 手机：缩略图 72 × 72 + 文字，点击区域约一行高，减少右下角误触 */
   .m-card .frame{position:relative}
   .m-card .shot{position:relative;display:flex;align-items:center;gap:12px;opacity:1;visibility:visible}
@@ -213,7 +242,7 @@ body.menu-open .page-live,body.embed .page-live{display:none}
 @media (min-width:1100px) and (max-width:1279px){.f-in{height:auto;padding-bottom:40px}.f-top{flex-direction:column;gap:40px}.f-side{display:flex;align-items:center;gap:40px;flex:none;min-width:0}.f-addr{margin-top:0}.f-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:48px}.f-pay{position:static}.f-mark{position:static;width:440px}}
 
 @media (min-width:1100px) and (max-width:1359px){.left{gap:40px}.menu{gap:24px}.f-side{margin-right:0}.f-top,.f-cols{gap:24px}.f-col:last-child{margin-left:24px}}
-@media (prefers-reduced-motion:reduce){*,*::after{transition-duration:.01ms !important}}
+@media (prefers-reduced-motion:reduce){*,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-delay:0s !important}}
 </style>
 </head>
 <body>
@@ -221,6 +250,7 @@ body.menu-open .page-live,body.embed .page-live{display:none}
 <header class="header">
   <!-- desktop -->
   <div class="bar">
+    <div class="navbg" id="navbg" aria-hidden="true"></div>
     <div class="left">
       <a class="logo" data-leaf="Home" aria-label="Dylign home"><img src="assets/logo.svg" alt="Dylign"></a>
       <nav aria-label="Main"><ul class="menu" id="menu"></ul></nav>
@@ -252,7 +282,7 @@ body.menu-open .page-live,body.embed .page-live{display:none}
 </header>
 
 
-<nav class="mnav" id="mnav" aria-label="Menu"><button class="m-close" id="mclose" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#1c1c1c" stroke-width="1.5" stroke-linecap="round"/></svg></button><div class="track" id="track" style="--lv:0">
+<nav class="mnav" id="mnav" aria-label="Menu"><button class="m-close" id="mclose" aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3.336 3.333l13.333 13.334M3.336 16.667L16.669 3.333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="track" id="track">
   <div class="pane l1" id="p1"></div>
   <div class="pane" id="p2"></div>
   <div class="pane" id="p3"></div>
@@ -374,8 +404,8 @@ const FOOT = [
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const CHEV_D = '<svg class="chev" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const CHEV_R = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 5l5 5-5 5" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const CHEV_L = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12 5l-5 5 5 5" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHEV_R = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 5l5 5-5 5" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHEV_L = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2.414 10h15M7.414 15l-5-5 5-5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';   /* 返回：Figma 12.20 用左箭头 */
 const leaf = (label, cls='') => `<a ${cls?`class="${cls}" `:''}tabindex="0" role="link" data-leaf="${esc(label)}">${esc(label)}</a>`;
 
 const ARROW = '<svg class="arr" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M16.25 10H3.75" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.25 5L16.25 10L11.25 15" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -421,6 +451,13 @@ addEventListener('pointerdown', e => lastPointer = e.pointerType, true);
 
 function selectCat(mega, i, instant){
   if(instant){ mega.classList.add('no-anim'); }
+  const from = +mega.dataset.i || 0;
+  if(!instant && from!==i){                                   // 子项跟着高亮的方向进出
+    const dy = (i>from ? 8 : -8);
+    mega.style.setProperty('--dy', dy+'px');
+    const inc = mega.querySelector('.subs[data-i="'+i+'"]');
+    if(inc){ inc.style.transition='none'; inc.style.transform='translateY('+dy+'px)'; inc.offsetWidth; inc.style.transition=''; inc.style.transform=''; }
+  }
   mega.style.setProperty('--i', i);
   mega.querySelectorAll('.cat').forEach((c,k)=>c.classList.toggle('sel', k===i));
   mega.querySelectorAll('.subs').forEach((s,k)=>{ s.classList.toggle('on', k===i); s.querySelectorAll('a').forEach(a=>a.tabIndex = k===i?0:-1); });
@@ -428,19 +465,51 @@ function selectCat(mega, i, instant){
   mega.dataset.i = i;
   if(instant){ mega.offsetWidth; mega.classList.remove('no-anim'); }
 }
+const navbg = $('#navbg'), bar = navbg.parentNode, pxs = n => Math.round(n*100)/100 + 'px';
+/* 把共用底板放到某个面板的位置；animate=false 时直接到位（从关闭打开、窗口改大小） */
+function placeBg(pn, animate, rect){
+  const r = rect || pn.getBoundingClientRect(), b = bar.getBoundingClientRect();
+  navbg.classList.toggle('jump', !animate);
+  navbg.style.transform = 'translate3d(' + pxs(r.left-b.left) + ',0,0)';
+  navbg.style.width = pxs(r.width); navbg.style.height = pxs(r.height);
+  navbg.style.borderRadius = pn.classList.contains('simple') ? '0 0 12px 12px' : '0 0 16px 16px';
+  if(!animate){ navbg.offsetWidth; navbg.classList.remove('jump'); }
+}
+function tidy(el){ clearTimeout(el._t); const pn = $('.panel', el); el.classList.remove('leaving','opening'); pn.classList.remove('pre'); pn.style.clipPath=''; pn.style.removeProperty('--dx'); }
 function openTop(el){
   clearTimeout(closeT); clearTimeout(openT);
   if(openEl===el) return;
-  if(openEl) shutTop(openEl);
-  openEl = el; el.classList.add('open');
-  const pn = $('.mega', el); if(pn){ pn.style.marginLeft='0px'; const over = pn.getBoundingClientRect().right - (innerWidth - 16); if(over>0) pn.style.marginLeft = -over+'px'; }   /* 靠右的入口（Solutions）在窄屏时面板往左挪，不超出屏幕 */
-  $('.top-btn', el).setAttribute('aria-expanded','true');
+  const prev = openEl, pn = $('.panel', el);
+  tidy(el);
+  if(pn.classList.contains('mega')){ pn.style.marginLeft='0px'; const over = pn.getBoundingClientRect().right - (innerWidth - 16); if(over>0) pn.style.marginLeft = -over+'px'; }   /* 靠右的入口（Solutions）在窄屏时面板往左挪，不超出屏幕 */
   const mega = $('.mega', el); if(mega) selectCat(mega, 0, true);          // 每次打开回到第一项
+  if(prev){
+    /* 已经有菜单开着：底板挪过去，不重新展开 */
+    const a = navbg.getBoundingClientRect(), b = pn.getBoundingClientRect(), pp = $('.panel', prev), o = pp.getBoundingClientRect();
+    const dir = b.left >= o.left ? 1 : -1;
+    pn.style.setProperty('--dx', dir*16+'px'); pn.classList.add('pre');
+    pn.style.clipPath = 'inset(0px ' + pxs(b.right-a.right) + ' ' + pxs(b.bottom-a.bottom) + ' ' + pxs(a.left-b.left) + ')';
+    pn.offsetWidth;
+    clearTimeout(prev._t);
+    pp.style.setProperty('--dx', -dir*10+'px');
+    pp.style.clipPath = 'inset(0px ' + pxs(o.right-b.right) + ' ' + pxs(o.bottom-b.bottom) + ' ' + pxs(b.left-o.left) + ')';
+    prev.classList.remove('open','opening'); prev.classList.add('leaving'); $('.top-btn', prev).setAttribute('aria-expanded','false');
+    prev._t = setTimeout(()=>tidy(prev), 400);
+    placeBg(pn, true, b);                                  // 用加位移之前量的位置，底板才和面板对齐
+    openEl = el; el.classList.add('open'); pn.classList.remove('pre'); pn.style.clipPath = 'inset(0px 0px 0px 0px)';
+  } else {
+    placeBg(pn, false); navbg.classList.add('on');
+    openEl = el; el.classList.add('open','opening');
+    el._t = setTimeout(()=>el.classList.remove('opening'), 700);
+  }
+  $('.top-btn', el).setAttribute('aria-expanded','true');
 }
 function shutTop(el){
+  tidy(el);
   el.classList.remove('open'); $('.top-btn', el).setAttribute('aria-expanded','false');
-  if(openEl===el) openEl=null;
+  if(openEl===el){ openEl=null; navbg.classList.remove('on'); }
 }
+addEventListener('resize', () => { if(openEl) placeBg($('.panel', openEl), false); });
 menu.querySelectorAll('.top').forEach(el => {
   const panel = $('.panel', el); if(!panel) return;
   const btn = $('.top-btn', el);
@@ -477,9 +546,10 @@ menu.addEventListener('focusout', e => { if(openEl && !openEl.contains(e.related
 
 /* ---------------- mobile menu ---------------- */
 const track = $('#track'), p1 = $('#p1'), p2 = $('#p2'), p3 = $('#p3'), burger = $('#burger');
-let path = [], lockUntil = 0;      // 换级后 350ms 内不接受点击：避免连点两下误进滑到手指下面的那一行
+const mnav = $('#mnav'), panes = [p1, p2, p3];
+let path = [], lockUntil = 0, k2 = '', k3 = '', resetT = 0;      // 换级后 300ms 内不接受点击：避免连点两下误进滑到手指下面的那一行
 const rowBtn = (label, go) => `<button class="row" data-go="${go}"><span>${esc(label)}</span>${CHEV_R}</button>`;
-const rowLeaf = label => `<a class="row" tabindex="0" role="link" data-leaf="${esc(label)}"><span>${esc(label)}</span></a>`;
+const rowLeaf = (label, chev) => `<a class="row" tabindex="0" role="link" data-leaf="${esc(label)}"><span>${esc(label)}</span>${chev?CHEV_R:''}</a>`;   /* 末级产品行带右箭头（Figma 12.20）；View all、Contact us、带地区的行不带 */
 const backRow = label => `<button class="back" data-back="1">${CHEV_L}<span>${esc(label)}</span></button>`;
 /* 手机和桌面一致：列表最后一行「View all」（读屏用完整名称），分类层下方放桌面同一张图 */
 const rowAll = full => `<a class="row va" tabindex="0" role="link" data-leaf="${esc(full)}" aria-label="${esc(full)}"><span>View all</span></a>`;
@@ -487,30 +557,46 @@ const card = cat => `<div class="m-card"><div class="frame">${shotHTML(cat, true
 
 p1.innerHTML = NAV.map(t => t.type==='link' ? rowLeaf(t.label) : rowBtn(t.label, t.id)).join('');
 function renderL2(t){
-  if(t.type==='simple'){ p2.innerHTML = backRow(t.label) + `<div class="list">${t.items.map(i=>typeof i==='string'?rowLeaf(i):rowLeaf(i.label)+i.kids.map(k=>rowLeaf(k).replace('class="row"','class="row kid"')).join('')).join('')}</div>`; return; }
+  if(t.type==='simple'){ p2.innerHTML = backRow(t.label) + `<div class="list">${t.items.map(i=>typeof i==='string'?rowLeaf(i,1):rowLeaf(i.label)+i.kids.map(k=>rowLeaf(k).replace('class="row"','class="row kid"')).join('')).join('')}</div>`; return; }
   p2.innerHTML = backRow(t.label) + `<div class="list">${t.cats.map(c=>rowBtn(c.label, t.id+':'+c.id)).join('')}${t.id==='sol'?'':rowAll(t.id==='cp'?'View all packaging':'View all industries')}</div>`;
 }
 function renderL3(t, c){
-  p3.innerHTML = backRow(c.label) + `<div class="list">${c.subs.map(s=>typeof s==='string'?rowLeaf(s):rowLeaf(s.label)+s.kids.map(k=>rowLeaf(k).replace('class="row"','class="row kid"')).join('')).join('')}${noAll(c)?'':rowAll(viewAll(t,c))}</div>` + (c.subs.length<2?'':card(c));  /* 特殊规则：只有一个子项时显示该子项，没有 View all 和卡片 */  /* 只有一个子项：没有 View all，手机也没有推荐（会和唯一子项重复） */
+  p3.innerHTML = backRow(c.label) + `<div class="list">${c.subs.map(s=>typeof s==='string'?rowLeaf(s,1):rowLeaf(s.label)+s.kids.map(k=>rowLeaf(k).replace('class="row"','class="row kid"')).join('')).join('')}${noAll(c)?'':rowAll(viewAll(t,c))}</div>` + (c.subs.length<2?'':card(c));  /* 特殊规则：只有一个子项时显示该子项，没有 View all 和卡片 */  /* 只有一个子项：没有 View all，手机也没有推荐（会和唯一子项重复） */
 }
 function go(newPath){
-  path = newPath; lockUntil = performance.now() + 350;
+  const back = newPath.length < path.length;
+  path = newPath; lockUntil = performance.now() + 300;
   const t = NAV.find(x=>x.id===path[0]);
-  if(t) renderL2(t);
-  if(t && path[1]) renderL3(t, t.cats.find(c=>c.id===path[1]));
-  track.style.setProperty('--lv', path.length);
-  [p1,p2,p3].forEach((p,i)=>{ p.inert = i!==path.length; if(i===path.length) p.scrollTop = 0; });
+  if(t && k2!==t.id){ renderL2(t); k2 = t.id; k3 = ''; }                       // 同一层不重画：返回时还能看到刚才点的那一行
+  if(t && path[1] && k3!==path[1]){ renderL3(t, t.cats.find(c=>c.id===path[1])); k3 = path[1]; }
+  track.offsetWidth;                                                              // 新画出来的行先按「还没进来」的状态算一遍样式，标题才会从淡出态过渡进来
+  panes.forEach((p,i)=>{ p.classList.toggle('cur', i===path.length); p.classList.toggle('prev', i<path.length); p.inert = i!==path.length; if(i===path.length && !back) p.scrollTop = 0; });
+  /* 返回上一层：刚才点过的那一行还亮着，等这一层回到位再淡掉（和 iOS 列表一样，告诉用户是从哪一行进去的） */
+  if(back){ const cur = panes[path.length]; setTimeout(()=>cur.querySelectorAll('.picked').forEach(r=>r.classList.remove('picked')), 220); }
 }
+function resetMenu(){ clearTimeout(resetT); resetT = 0; mnav.classList.add('no-anim'); go([]); mnav.querySelectorAll('.picked,.pressed').forEach(r=>r.classList.remove('picked','pressed')); mnav.offsetWidth; mnav.classList.remove('no-anim'); }
 function setMenu(on){
+  if(on && resetT) resetMenu();
   document.body.classList.toggle('menu-open', on);
   burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on?'Close menu':'Menu');
-  if(!on){ track.style.transition='none'; go([]); track.offsetWidth; track.style.transition=''; }
+  if(!on){ clearTimeout(resetT); resetT = setTimeout(resetMenu, 220); }        // 淡出结束后再回到一级，关闭过程中内容不跳
 }
+/* 按下反馈：手指一碰到就亮，滑走或取消就灭；点成功的那一行保持到换级结束 */
+let pressEl = null;
+const release = () => { if(pressEl){ pressEl.classList.remove('pressed'); pressEl = null; } };
+mnav.addEventListener('pointerdown', e => {
+  release(); if(performance.now() < lockUntil) return;
+  const r = e.target.closest('.row,.back,.m-close,.m-card .shot'); if(!r) return;
+  pressEl = r; r.classList.add('pressed');
+});
+['pointerup','pointercancel','pointerleave'].forEach(ev => mnav.addEventListener(ev, () => setTimeout(release, 0)));
+mnav.addEventListener('scroll', release, true);
 document.getElementById('mclose').addEventListener('click', () => { setMenu(false); burger.focus(); });
 burger.addEventListener('click', () => { setMenu(!document.body.classList.contains('menu-open')); lockUntil = 0; });
-$('#mnav').addEventListener('click', e => {
+mnav.addEventListener('click', e => {
   if(performance.now() < lockUntil){ e.stopPropagation(); return; }
-  const g = e.target.closest('[data-go]'), b = e.target.closest('[data-back]');
+  const g = e.target.closest('[data-go]'), b = e.target.closest('[data-back]'), row = e.target.closest('.row');
+  if(row) row.classList.add('picked');
   if(g) go(g.dataset.go.split(':'));
   else if(b) go(path.slice(0,-1));
 });
@@ -573,7 +659,7 @@ function setAuth(out){ document.body.classList.toggle('out', out); }
   setTimeout(()=>root.classList.remove('no-anim'), 300);
   const parts = s.split(':');
   if(parts[0]==='out'){ setAuth(true); return; }
-  if(parts[0]==='m'){ setMenu(true); track.style.transition='none'; go(parts.slice(1)); track.offsetWidth; track.style.transition=''; return; }
+  if(parts[0]==='m'){ setMenu(true); go(parts.slice(1)); return; }
   const el = menu.querySelector(`.top[data-id="${parts[0]}"]`); if(!el) return;
   openTop(el);
   if(parts[1]){ const t = NAV.find(x=>x.id===parts[0]); const i = t.cats.findIndex(c=>c.id===parts[1]); if(i>=0) selectCat($('.mega',el), i, true); }
