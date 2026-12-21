@@ -106,6 +106,7 @@ body:not(.out) .out-only{display:none}
 .f-top{display:flex;justify-content:space-between;gap:40px}
 .f-cols{display:flex;flex:none;gap:32px}
 .f-col{flex:none}
+@media (min-width:1100px){.f-col:last-child{margin-left:16px}}
 .f-col h3{margin:0 0 52px;font-size:20px;line-height:28px;font-weight:600;letter-spacing:.19em;color:#000}
 .f-col li{height:18px;margin-bottom:16px;font-size:14px;line-height:18px;white-space:nowrap}
 .f-col a:hover{color:var(--green)}
@@ -207,8 +208,10 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   body.menu-open .demo-ctl{display:none}
 }
 @media (min-width:1100px){.f-bottom{display:contents}.f-pay-m{display:none}}
+/* 1100–1279：五列 + 右侧放不下，社交和地址移到各列下面一行，logo 和付款方式放最下面 */
+@media (min-width:1100px) and (max-width:1279px){.f-in{height:auto;padding-bottom:40px}.f-top{flex-direction:column;gap:40px}.f-side{display:flex;align-items:center;gap:40px;flex:none;min-width:0}.f-addr{margin-top:0}.f-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:48px}.f-pay{position:static}.f-mark{position:static;width:440px}}
 
-@media (min-width:1100px) and (max-width:1359px){.left{gap:40px}.menu{gap:24px}.f-side{margin-right:0}.f-top,.f-cols{gap:24px}}
+@media (min-width:1100px) and (max-width:1359px){.left{gap:40px}.menu{gap:24px}.f-side{margin-right:0}.f-top,.f-cols{gap:24px}.f-col:last-child{margin-left:24px}}
 @media (prefers-reduced-motion:reduce){*,*::after{transition-duration:.01ms !important}}
 </style>
 </head>
@@ -509,6 +512,16 @@ matchMedia('(min-width:1100px)').addEventListener('change', e => { if(e.matches)
 
 /* ---------------- footer ---------------- */
 $('#fcols').innerHTML = FOOT.map(([h, links]) => `<div class="f-col"><h3>${h}</h3><ul>${links.map(l=>`<li>${leaf(l)}</li>`).join('')}</ul></div>`).join('');
+/* 桌面大 logo：左边和 Support 列对齐，并和 About us 列最长一项保持至少 48px，右边贴齐原位置 */
+function placeMark(){
+  const mk = $('.f-mark'); if(innerWidth<1280){ mk.style.left=mk.style.width=''; return; }
+  const fin = $('.f-in').getBoundingClientRect(), cols = [...document.querySelectorAll('.f-col')];
+  const sup = cols[cols.length-1].getBoundingClientRect().left;
+  const prev = Math.max(...[...cols[cols.length-2].querySelectorAll('a')].map(a=>a.getBoundingClientRect().right));
+  const left = Math.max(sup, prev+48) - fin.left, right = fin.width - 12;
+  mk.style.width = Math.min(626, right-left) + 'px'; mk.style.left = 'auto';
+}
+addEventListener('resize', placeMark); document.fonts.ready.then(placeMark); placeMark();
 
 /* ---------------- demo chrome ---------------- */
 const toast = $('#toast'); let toastT=0;
