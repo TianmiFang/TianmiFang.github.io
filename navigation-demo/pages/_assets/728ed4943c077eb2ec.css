@@ -1,0 +1,416 @@
+:root {
+  --holiday-sales-banner-height: 40px;
+}
+.holiday-sales-banner {
+  display: flex;
+  width: 100%;
+  height: var(--holiday-sales-banner-height);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  background: #0b0b0b;
+  color: #fff;
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.holiday-banner-content,
+.holiday-banner-offer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.holiday-sales-banner p {
+  margin: 0;
+  white-space: nowrap;
+}
+.holiday-banner-offer > picture {
+  flex-shrink: 0;
+}
+.holiday-banner-code {
+  position: relative;
+  white-space: nowrap;
+  border-left: 1px solid #ffffff80;
+  padding-left: 12px;
+  margin-left: 4px;
+}
+.holiday-banner-code button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.holiday-banner-code button:focus-visible,
+.holiday-banner-link:focus-visible,
+.holiday-home-card:focus-visible {
+  outline: 2px solid #ff661f;
+  outline-offset: 4px;
+}
+.holiday-sales-banner .holiday-banner-copy-error {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 100;
+  width: 240px;
+  padding: 8px;
+  background: #1c1c1c;
+  white-space: normal;
+  font-size: 12px;
+}
+.holiday-banner-countdown {
+  border-left: 1px solid #ffffff80;
+  margin-left: 4px !important;
+  padding-left: 12px;
+}
+.holiday-banner-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 48px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.holiday-banner-mobile-arrow {
+  display: none;
+}
+.holiday-offer-arrow {
+  display: inline-grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  flex-shrink: 0;
+}
+.holiday-offer-arrow img {
+  display: block;
+}
+.holiday-home-promotion {
+  padding-top: 40px;
+  background: #fff;
+}
+.holiday-home-card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 150px;
+  margin: 0 auto;
+  justify-content: center;
+  padding-inline: 24px;
+  border-radius: 12px;
+  background: #f9f8f7;
+  color: #0c0c0c;
+  font-family: Inter, sans-serif;
+  text-decoration: none;
+}
+.holiday-home-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1272px;
+  min-height: inherit;
+}
+.holiday-home-copy {
+  position: relative;
+  z-index: 1;
+  max-width: calc(100% - 307px);
+}
+.holiday-home-copy h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 30px;
+}
+.holiday-home-amount {
+  position: relative;
+  color: #ff661f;
+}
+.holiday-home-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 18px;
+}
+.holiday-home-details p {
+  margin: 0;
+}
+.holiday-home-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.holiday-home-media {
+  position: absolute;
+  right: 32px;
+  bottom: -1px;
+  width: 251px;
+  height: 187px;
+  pointer-events: none;
+}
+.holiday-home-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.holiday-home-confetti-field {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.holiday-home-confetti-desktop {
+  right: 0;
+  width: min(760px, 100%);
+  height: 208px;
+}
+.holiday-home-confetti-mobile {
+  left: 0;
+  width: 100%;
+  height: 270px;
+  visibility: hidden;
+}
+.holiday-home-confetti-price {
+  position: absolute;
+  top: -4px;
+  left: calc(100% + 3px);
+  width: 26px;
+  height: 21px;
+  overflow: visible;
+  pointer-events: none;
+}
+.holiday-home-confetti-piece {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.holiday-home-card[data-confetti-state='waiting'] .holiday-home-confetti-piece {
+  opacity: 0;
+}
+.holiday-home-card[data-confetti-state='played'] .holiday-home-confetti-piece {
+  animation: holiday-confetti-burst 1100ms cubic-bezier(0.16, 0.84, 0.3, 1) var(--piece-delay) both;
+}
+@keyframes holiday-confetti-burst {
+  0% {
+    opacity: 0;
+    transform: translate(
+        var(--piece-dx, calc(var(--confetti-origin-x) - var(--piece-x))),
+        var(--piece-dy, calc(var(--confetti-origin-y) - var(--piece-y)))
+      )
+      scale(0.3) rotate(-90deg);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.holiday-countdown-number {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 18px;
+  vertical-align: bottom;
+}
+
+.holiday-countdown-reel,
+.holiday-countdown-reel::before,
+.holiday-countdown-reel::after {
+  position: absolute;
+  inset: 0;
+}
+
+.holiday-countdown-reel::before {
+  content: attr(data-previous);
+  transform: translateY(100%);
+}
+
+.holiday-countdown-reel::after {
+  content: attr(data-current);
+  transform: translateY(0);
+}
+
+.holiday-countdown-reel-changing::before {
+  animation: holiday-countdown-exit 350ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.holiday-countdown-reel-changing::after {
+  animation: holiday-countdown-enter 350ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes holiday-countdown-exit {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes holiday-countdown-enter {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-countdown-reel-changing::before,
+  .holiday-countdown-reel-changing::after {
+    animation: none;
+  }
+  .holiday-home-card[data-confetti-state] .holiday-home-confetti-piece {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.holiday-sales-standalone .h-screen {
+  height: var(--holiday-sales-page-height);
+}
+
+.holiday-sales-standalone .min-h-screen {
+  min-height: var(--holiday-sales-page-height);
+}
+
+@media (max-width: 767px) {
+  .holiday-home-promotion {
+    padding-top: 24px;
+  }
+  .holiday-home-card {
+    display: block;
+    min-height: 0;
+    padding: 24px 20px 0;
+    border-radius: 0;
+    background: #fbf9f7;
+    color: #1c1c1c;
+  }
+  .holiday-home-content {
+    display: block;
+  }
+  .holiday-home-copy {
+    max-width: none;
+  }
+  .holiday-home-copy h2 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: -0.02em;
+  }
+  .holiday-home-line {
+    display: block;
+  }
+  .holiday-home-details {
+    display: block;
+    margin-top: 6px;
+    line-height: 22px;
+  }
+  .holiday-home-details p {
+    color: #5a4c41;
+  }
+  .holiday-home-cta {
+    min-height: 44px;
+    gap: 8px;
+    font-weight: 500;
+    text-underline-offset: 4px;
+  }
+  .holiday-home-media {
+    position: static;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    box-sizing: content-box;
+    width: auto;
+    height: 132px;
+    padding-top: 4px;
+  }
+  .holiday-home-media img {
+    width: auto;
+    height: 144px;
+  }
+  .holiday-home-confetti-desktop {
+    visibility: hidden;
+  }
+  .holiday-home-confetti-mobile {
+    visibility: visible;
+  }
+  .holiday-home-confetti-price {
+    top: -2px;
+    width: 22px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --holiday-sales-banner-height: 28px;
+  }
+  .holiday-sales-banner {
+    padding: 0 4px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .holiday-banner-content {
+    gap: 9px;
+    padding-inline-end: 4px;
+  }
+  .holiday-banner-offer {
+    gap: 6px;
+  }
+  .holiday-banner-code,
+  .holiday-banner-link .holiday-offer-arrow {
+    display: none;
+  }
+  .holiday-banner-countdown {
+    border-left: 0;
+    margin-left: 0 !important;
+    padding-left: 12px;
+    background: linear-gradient(#ffffff60, #ffffff60) left center / 1px 12px no-repeat;
+  }
+  .holiday-banner-countdown .holiday-countdown-number {
+    height: 16px;
+    font-weight: inherit;
+  }
+  .holiday-banner-link {
+    min-height: 24px;
+    gap: 0;
+    margin-left: 6px;
+  }
+  .holiday-banner-mobile-arrow {
+    display: inline;
+  }
+}
+
+@media (max-width: 383px) {
+  .holiday-sales-banner {
+    font-size: clamp(10px, 3.25vw, 12px);
+  }
+  .holiday-banner-content {
+    gap: 4px;
+    padding-inline-end: 0;
+  }
+  .holiday-banner-countdown {
+    padding-left: 6px;
+  }
+  .holiday-banner-link {
+    margin-left: 0;
+  }
+}

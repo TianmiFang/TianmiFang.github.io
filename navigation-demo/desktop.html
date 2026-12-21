@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dylign navigation demo · 桌面版</title>
+<style>
+html,body{margin:0;height:100%;background:#f2f2f2;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
+.bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#fff;border-bottom:1px solid #e8e8e8;font-size:14px}
+.bar a{color:#195c21;font-weight:600;text-decoration:none}
+.stage{position:relative;overflow:hidden}
+iframe{position:absolute;left:0;top:0;width:1280px;border:0;transform-origin:0 0;background:#fff}
+</style></head><body>
+<div class="bar"><span>桌面版预览（1280 宽，按屏幕缩放）· 点一级菜单打开下拉</span><a href="index.html">回手机版</a></div>
+<div class="stage" id="stage"><iframe id="f" src="index.html?embed=1" title="Desktop preview"></iframe></div>
+<script>
+const f=document.getElementById('f'), st=document.getElementById('stage');
+function fit(){ const w=innerWidth, h=innerHeight-44, k=Math.min(1, w/1280); f.style.transform='scale('+k+')'; f.style.height=Math.ceil(h/k)+'px'; st.style.height=h+'px'; }
+addEventListener('resize',fit); fit();
+</script></body></html>

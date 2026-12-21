@@ -1,0 +1,914 @@
+{
+  "Home": {
+    "route": "/",
+    "live": "https://dylign.com/",
+    "slug": "home",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "home/index.html"
+  },
+  "Pouches": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Bags & Wrap": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Rollstock": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Stand Up Pouches": {
+    "route": "/products/custom-stand-up-pouches",
+    "live": "https://dylign.com/products/custom-stand-up-pouches",
+    "slug": "custom-stand-up-pouches",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "custom-stand-up-pouches/index.html"
+  },
+  "Flat Bottom Pouches": {
+    "route": "/products/custom-flat-bottom-pouches",
+    "live": "https://dylign.com/products/custom-flat-bottom-pouches",
+    "slug": "custom-flat-bottom-pouches",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "custom-flat-bottom-pouches/index.html"
+  },
+  "Flat Pouches": {
+    "route": "/products/custom-flat-pouches",
+    "live": "https://dylign.com/products/custom-flat-pouches",
+    "slug": "custom-flat-pouches",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "custom-flat-pouches/index.html"
+  },
+  "Stick Packs": {
+    "route": "/products/custom-stick-packs",
+    "live": "https://dylign.com/products/custom-stick-packs",
+    "slug": "custom-stick-packs",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-stick-packs/index.html"
+  },
+  "View all pouches": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Mailer Boxes": {
+    "route": "/products/custom-mailer-boxes",
+    "live": "https://dylign.com/products/custom-mailer-boxes",
+    "slug": "custom-mailer-boxes",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "custom-mailer-boxes/index.html"
+  },
+  "Folding Cartons": {
+    "route": "/products/custom-folding-cartons",
+    "live": "https://dylign.com/products/custom-folding-cartons",
+    "slug": "custom-folding-cartons",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-folding-cartons/index.html"
+  },
+  "View all boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Shopping Bags": {
+    "route": "/products/custom-retail-shopping-bags",
+    "live": "https://dylign.com/products/custom-retail-shopping-bags",
+    "slug": "custom-retail-shopping-bags",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "custom-retail-shopping-bags/index.html"
+  },
+  "Printed Rollstock": {
+    "route": "/products/custom-rollstock-film",
+    "live": "https://dylign.com/products/custom-rollstock-film",
+    "slug": "custom-rollstock-film",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "custom-rollstock-film/index.html"
+  },
+  "JOON customer story": {
+    "route": "/story/joon-story",
+    "live": "https://dylign.com/story/joon-story",
+    "slug": "joon-story",
+    "status": "ok",
+    "note": "11 个故事共用同一份 fixture，非品牌原文",
+    "html": "joon-story/index.html"
+  },
+  "Big Little Pies customer story": {
+    "route": "/story/big-little-pie-story",
+    "live": "https://dylign.com/story/big-little-pie-story",
+    "slug": "big-little-pie-story",
+    "status": "ok",
+    "note": "11 个故事共用同一份 fixture，非品牌原文",
+    "html": "big-little-pie-story/index.html"
+  },
+  "Candy": {
+    "route": "/industry/custom-candy-packaging",
+    "live": "https://dylign.com/industry/custom-candy-packaging",
+    "slug": "custom-candy-packaging",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-candy-packaging/index.html"
+  },
+  "Chocolate": {
+    "route": "/industry/custom-chocolate-packaging",
+    "live": "https://dylign.com/industry/custom-chocolate-packaging",
+    "slug": "custom-chocolate-packaging",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-chocolate-packaging/index.html"
+  },
+  "Coffee": {
+    "route": "/industry/custom-coffee-packaging",
+    "live": "https://dylign.com/industry/custom-coffee-packaging",
+    "slug": "custom-coffee-packaging",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "custom-coffee-packaging/index.html"
+  },
+  "Snacks": {
+    "route": "/industry/custom-snack-packaging",
+    "live": "https://dylign.com/industry/custom-snack-packaging",
+    "slug": "custom-snack-packaging",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-snack-packaging/index.html"
+  },
+  "Frozen Food": {
+    "route": "/industry/custom-frozen-food-packaging",
+    "live": "https://dylign.com/industry/custom-frozen-food-packaging",
+    "slug": "custom-frozen-food-packaging",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-frozen-food-packaging/index.html"
+  },
+  "Tea": {
+    "route": "/industry/custom-tea-packaging",
+    "live": "https://dylign.com/industry/custom-tea-packaging",
+    "slug": "custom-tea-packaging",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-tea-packaging/index.html"
+  },
+  "Wine": {
+    "route": "/industry/custom-wine-packaging",
+    "live": "https://dylign.com/industry/custom-wine-packaging",
+    "slug": "custom-wine-packaging",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-wine-packaging/index.html"
+  },
+  "Skincare": {
+    "route": "/industry/custom-skincare-packaging",
+    "live": "https://dylign.com/industry/custom-skincare-packaging",
+    "slug": "custom-skincare-packaging",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "custom-skincare-packaging/index.html"
+  },
+  "Bakery": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Pet Care": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Pet Food": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Restaurant": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Markets": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Candy Boxes": {
+    "route": "/industry/custom-candy-packaging/candy-boxes",
+    "live": "https://dylign.com/industry/custom-candy-packaging/candy-boxes",
+    "slug": "candy-boxes",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "candy-boxes/index.html"
+  },
+  "Candy Bags": {
+    "route": "/industry/custom-candy-packaging/candy-bags",
+    "live": "https://dylign.com/industry/custom-candy-packaging/candy-bags",
+    "slug": "candy-bags",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "candy-bags/index.html"
+  },
+  "View all candy packaging": {
+    "route": "/industry/custom-candy-packaging",
+    "live": "https://dylign.com/industry/custom-candy-packaging",
+    "slug": "custom-candy-packaging",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-candy-packaging/index.html"
+  },
+  "Chocolate Boxes": {
+    "route": "/industry/custom-chocolate-packaging/chocolate-boxes",
+    "live": "https://dylign.com/industry/custom-chocolate-packaging/chocolate-boxes",
+    "slug": "chocolate-boxes",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "chocolate-boxes/index.html"
+  },
+  "Truffle Boxes": {
+    "route": "/industry/custom-chocolate-packaging/truffle-boxes",
+    "live": "https://dylign.com/industry/custom-chocolate-packaging/truffle-boxes",
+    "slug": "truffle-boxes",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "truffle-boxes/index.html"
+  },
+  "View all chocolate packaging": {
+    "route": "/industry/custom-chocolate-packaging",
+    "live": "https://dylign.com/industry/custom-chocolate-packaging",
+    "slug": "custom-chocolate-packaging",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-chocolate-packaging/index.html"
+  },
+  "Coffee Bags": {
+    "route": "/industry/custom-coffee-packaging/coffee-bags",
+    "live": "https://dylign.com/industry/custom-coffee-packaging/coffee-bags",
+    "slug": "coffee-bags",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "coffee-bags/index.html"
+  },
+  "Coffee Pod Boxes": {
+    "route": "/industry/custom-coffee-packaging/coffee-pod-boxes",
+    "live": "https://dylign.com/industry/custom-coffee-packaging/coffee-pod-boxes",
+    "slug": "coffee-pod-boxes",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "coffee-pod-boxes/index.html"
+  },
+  "Coffee Mug Boxes": {
+    "route": "/industry/custom-coffee-packaging/mug-boxes",
+    "live": "https://dylign.com/industry/custom-coffee-packaging/mug-boxes",
+    "slug": "mug-boxes",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "mug-boxes/index.html"
+  },
+  "View all coffee packaging": {
+    "route": "/industry/custom-coffee-packaging",
+    "live": "https://dylign.com/industry/custom-coffee-packaging",
+    "slug": "custom-coffee-packaging",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "custom-coffee-packaging/index.html"
+  },
+  "Popcorn Bags": {
+    "route": "/industry/custom-snack-packaging/popcorn-bags",
+    "live": "https://dylign.com/industry/custom-snack-packaging/popcorn-bags",
+    "slug": "popcorn-bags",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "popcorn-bags/index.html"
+  },
+  "Chip Bags": {
+    "route": "/industry/custom-snack-packaging/chip-bags",
+    "live": "https://dylign.com/industry/custom-snack-packaging/chip-bags",
+    "slug": "chip-bags",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "chip-bags/index.html"
+  },
+  "Cereal Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Ice Cream Cups": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "View all snack packaging": {
+    "route": "/industry/custom-snack-packaging",
+    "live": "https://dylign.com/industry/custom-snack-packaging",
+    "slug": "custom-snack-packaging",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-snack-packaging/index.html"
+  },
+  "Frozen Food Boxes": {
+    "route": "/industry/custom-frozen-food-packaging/frozen-food-boxes",
+    "live": "https://dylign.com/industry/custom-frozen-food-packaging/frozen-food-boxes",
+    "slug": "frozen-food-boxes",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "frozen-food-boxes/index.html"
+  },
+  "Frozen Food Bags": {
+    "route": "/industry/custom-frozen-food-packaging/frozen-food-bags",
+    "live": "https://dylign.com/industry/custom-frozen-food-packaging/frozen-food-bags",
+    "slug": "frozen-food-bags",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "frozen-food-bags/index.html"
+  },
+  "View all frozen food packaging": {
+    "route": "/industry/custom-frozen-food-packaging",
+    "live": "https://dylign.com/industry/custom-frozen-food-packaging",
+    "slug": "custom-frozen-food-packaging",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-frozen-food-packaging/index.html"
+  },
+  "Tea Boxes": {
+    "route": "/industry/custom-tea-packaging/tea-boxes",
+    "live": "https://dylign.com/industry/custom-tea-packaging/tea-boxes",
+    "slug": "tea-boxes",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "tea-boxes/index.html"
+  },
+  "Tea Bags": {
+    "route": "/industry/custom-tea-packaging/tea-bags",
+    "live": "https://dylign.com/industry/custom-tea-packaging/tea-bags",
+    "slug": "tea-bags",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "tea-bags/index.html"
+  },
+  "View all tea packaging": {
+    "route": "/industry/custom-tea-packaging",
+    "live": "https://dylign.com/industry/custom-tea-packaging",
+    "slug": "custom-tea-packaging",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-tea-packaging/index.html"
+  },
+  "Wine Bottle Boxes": {
+    "route": "/industry/custom-wine-packaging/wine-bottle-boxes",
+    "live": "https://dylign.com/industry/custom-wine-packaging/wine-bottle-boxes",
+    "slug": "wine-bottle-boxes",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "wine-bottle-boxes/index.html"
+  },
+  "Liquor Boxes": {
+    "route": "/industry/custom-wine-packaging/liquor-boxes",
+    "live": "https://dylign.com/industry/custom-wine-packaging/liquor-boxes",
+    "slug": "liquor-boxes",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "liquor-boxes/index.html"
+  },
+  "Beer Boxes": {
+    "route": "/industry/custom-wine-packaging/beer-boxes",
+    "live": "https://dylign.com/industry/custom-wine-packaging/beer-boxes",
+    "slug": "beer-boxes",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材，首图加渐变以保留文字对比度",
+    "html": "beer-boxes/index.html"
+  },
+  "View all wine packaging": {
+    "route": "/industry/custom-wine-packaging",
+    "live": "https://dylign.com/industry/custom-wine-packaging",
+    "slug": "custom-wine-packaging",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-wine-packaging/index.html"
+  },
+  "Serum Boxes": {
+    "route": "/industry/custom-skincare-packaging/serum-boxes",
+    "live": "https://dylign.com/industry/custom-skincare-packaging/serum-boxes",
+    "slug": "serum-boxes",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "serum-boxes/index.html"
+  },
+  "Lipstick Boxes": {
+    "route": "/industry/custom-skincare-packaging/lipstick-boxes",
+    "live": "https://dylign.com/industry/custom-skincare-packaging/lipstick-boxes",
+    "slug": "lipstick-boxes",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "lipstick-boxes/index.html"
+  },
+  "View all skincare packaging": {
+    "route": "/industry/custom-skincare-packaging",
+    "live": "https://dylign.com/industry/custom-skincare-packaging",
+    "slug": "custom-skincare-packaging",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "custom-skincare-packaging/index.html"
+  },
+  "Bakery Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Cake Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Cinnamon Roll Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Cookie Bags": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Cookie Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Cupcake Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Donut Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Pastry Bags": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "View all bakery packaging": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Dog Soap Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Dog Food Bags": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Dog Treat Bags": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Pet Food Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "View all pet food packaging": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Burger Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "French Fry Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Hot Dog Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Restaurant Paper Bags": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Greaseproof Paper": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Taco Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Takeout Boxes": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "View all restaurant packaging": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Blind Box": {
+    "route": "/markets/custom-blind-box",
+    "live": "https://dylign.com/markets/custom-blind-box",
+    "slug": "custom-blind-box",
+    "status": "ok",
+    "note": "按 section 截断，部分原图缺失，使用本地同类素材",
+    "html": "custom-blind-box/index.html"
+  },
+  "Gift Box": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "PR Box": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Subscription Box": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Wild Flower customer story": {
+    "route": "/story/wildflower-story",
+    "live": "https://dylign.com/story/wildflower-story",
+    "slug": "wildflower-story",
+    "status": "ok",
+    "note": "11 个故事共用同一份 fixture，非品牌原文",
+    "html": "wildflower-story/index.html"
+  },
+  "SRL Chocolatiers customer story": {
+    "route": "/story/srl-chocolatiers-story",
+    "live": "https://dylign.com/story/srl-chocolatiers-story",
+    "slug": "srl-chocolatiers-story",
+    "status": "ok",
+    "note": "11 个故事共用同一份 fixture，非品牌原文",
+    "html": "srl-chocolatiers-story/index.html"
+  },
+  "Morning Lover customer story": {
+    "route": "/story/morning-lover-story",
+    "live": "https://dylign.com/story/morning-lover-story",
+    "slug": "morning-lover-story",
+    "status": "ok",
+    "note": "11 个故事共用同一份 fixture，非品牌原文",
+    "html": "morning-lover-story/index.html"
+  },
+  "Confusion Snacks customer story": {
+    "route": "/story/confusion-snack-story",
+    "live": "https://dylign.com/story/confusion-snack-story",
+    "slug": "confusion-snack-story",
+    "status": "ok",
+    "note": "11 个故事共用同一份 fixture，非品牌原文",
+    "html": "confusion-snack-story/index.html"
+  },
+  "Zuqueso Zuliano customer story": {
+    "route": "/story/zuquesozuliano-story",
+    "live": "https://dylign.com/story/zuquesozuliano-story",
+    "slug": "zuquesozuliano-story",
+    "status": "ok",
+    "note": "11 个故事共用同一份 fixture，非品牌原文",
+    "html": "zuquesozuliano-story/index.html"
+  },
+  "Goldholly customer story": {
+    "route": "/story/goldholly-story",
+    "live": "https://dylign.com/story/goldholly-story",
+    "slug": "goldholly-story",
+    "status": "ok",
+    "note": "11 个故事共用同一份 fixture，非品牌原文",
+    "html": "goldholly-story/index.html"
+  },
+  "KOOK customer story": {
+    "route": "/story/kook-story",
+    "live": "https://dylign.com/story/kook-story",
+    "slug": "kook-story",
+    "status": "ok",
+    "note": "11 个故事共用同一份 fixture，非品牌原文",
+    "html": "kook-story/index.html"
+  },
+  "The Baking Coach customer story": {
+    "route": "/story/baking-coach-story",
+    "live": "https://dylign.com/story/baking-coach-story",
+    "slug": "baking-coach-story",
+    "status": "ok",
+    "note": "11 个故事共用同一份 fixture，非品牌原文",
+    "html": "baking-coach-story/index.html"
+  },
+  "KYUNU customer story": {
+    "route": "/story/kyunu-story",
+    "live": "https://dylign.com/story/kyunu-story",
+    "slug": "kyunu-story",
+    "status": "ok",
+    "note": "11 个故事共用同一份 fixture，非品牌原文",
+    "html": "kyunu-story/index.html"
+  },
+  "Dieline Generator": {
+    "route": "/tools/dieline-generator",
+    "live": "https://dylign.com/tools/dieline-generator",
+    "slug": "dieline-generator",
+    "status": "ok",
+    "note": "",
+    "html": "dieline-generator/index.html"
+  },
+  "Package Cost Calculator": {
+    "route": "/tools/package-cost-calculator",
+    "live": "https://dylign.com/tools/package-cost-calculator",
+    "slug": "package-cost-calculator",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "package-cost-calculator/index.html"
+  },
+  "Packaging in California": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Packaging in Illinois": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Packaging for growing brands": {
+    "route": "/packaging-for-growing-brands",
+    "live": "https://dylign.com/packaging-for-growing-brands",
+    "slug": "packaging-for-growing-brands",
+    "status": "ok",
+    "note": "",
+    "html": "packaging-for-growing-brands/index.html"
+  },
+  "Our story": {
+    "route": "/our-story",
+    "live": "https://dylign.com/our-story",
+    "slug": "our-story",
+    "status": "ok",
+    "note": "11 个故事共用同一份 fixture，非品牌原文",
+    "html": "our-story/index.html"
+  },
+  "Blog": {
+    "route": "/blog",
+    "live": "https://dylign.com/blog",
+    "slug": "blog",
+    "status": "ok",
+    "note": "文章为 fixture，移动端箭头用内嵌 SVG 补齐",
+    "html": "blog/index.html"
+  },
+  "FAQ": {
+    "route": "/faq",
+    "live": "https://dylign.com/faq",
+    "slug": "faq",
+    "status": "ok",
+    "note": "",
+    "html": "faq/index.html"
+  },
+  "Recyclable packaging": {
+    "route": "/recyclable-packaging",
+    "live": "https://dylign.com/recyclable-packaging",
+    "slug": "recyclable-packaging",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "recyclable-packaging/index.html"
+  },
+  "Compostable packaging": {
+    "route": "/compostable-packaging",
+    "live": "https://dylign.com/compostable-packaging",
+    "slug": "compostable-packaging",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "compostable-packaging/index.html"
+  },
+  "Contact us": {
+    "route": "/contact-us",
+    "live": "https://dylign.com/contact-us",
+    "slug": "contact-us",
+    "status": "ok",
+    "note": "",
+    "html": "contact-us/index.html"
+  },
+  "Log in": {
+    "route": "/login",
+    "live": "https://dylign.com/login",
+    "slug": "login",
+    "status": "ok",
+    "note": "",
+    "html": "login/index.html"
+  },
+  "Sign up": {
+    "route": "/register",
+    "live": "https://dylign.com/register",
+    "slug": "register",
+    "status": "ok",
+    "note": "",
+    "html": "register/index.html"
+  },
+  "All packaging": {
+    "route": "/products",
+    "live": "https://dylign.com/products",
+    "slug": "products",
+    "status": "ok",
+    "note": "",
+    "html": "products/index.html"
+  },
+  "All industries": {
+    "route": "/industry",
+    "live": "https://dylign.com/industry",
+    "slug": "industry",
+    "status": "ok",
+    "note": "部分原图缺失，使用本地同类素材",
+    "html": "industry/index.html"
+  },
+  "Sustainability": {
+    "route": "/accessible-sustainability",
+    "live": "https://dylign.com/accessible-sustainability",
+    "slug": "accessible-sustainability",
+    "status": "ok",
+    "note": "按 section 截断",
+    "html": "accessible-sustainability/index.html"
+  },
+  "Knowledge Base": {
+    "route": "",
+    "live": "",
+    "slug": "",
+    "status": "missing",
+    "note": "a3c0466 未找到对应独立页面",
+    "html": ""
+  },
+  "Privacy policy": {
+    "route": "/privacy-policy",
+    "live": "https://dylign.com/privacy-policy",
+    "slug": "privacy-policy",
+    "status": "ok",
+    "note": "",
+    "html": "privacy-policy/index.html"
+  },
+  "Terms & conditions": {
+    "route": "/terms-of-service",
+    "live": "https://dylign.com/terms-of-service",
+    "slug": "terms-of-service",
+    "status": "ok",
+    "note": "",
+    "html": "terms-of-service/index.html"
+  },
+  "View all packaging": {
+    "route": "/products",
+    "live": "https://dylign.com/products",
+    "slug": "products",
+    "status": "ok",
+    "note": "",
+    "html": "products/index.html"
+  },
+  "View all industries": {
+    "route": "/industry",
+    "live": "https://dylign.com/industry",
+    "slug": "industry",
+    "status": "ok",
+    "note": "部分原图缺失，使用本地同类素材",
+    "html": "industry/index.html"
+  }
+}
