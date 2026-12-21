@@ -315,7 +315,7 @@ const story = (src, brand, pack, pos='50% 50%') => ({kind:'story', src, title:br
 const missing = {kind:'missing'};
 const indImg = (src, name, pos) => ({kind:'product', src, title:name+' Packaging', sub:'View all '+name.toLowerCase()+' packaging', to:name+' Packaging', pos});
 const allImg = (src, title, sub, to, pos='50% 50%') => ({kind:'product', src, title, sub, to, pos});
-/* 没有客户故事的行业：推荐其中一个子项「Explore new xxx →」，作为新品推荐位，图用该子项页面主图（demo 暂用行业页图） */
+/* 没有客户故事的分类（不论子项数量）：推荐其中一个子项「Explore new xxx →」，作为新品推荐位，图用该子项页面主图（demo 暂用行业页图） */
 const explore = (src, sub, pos='50% 50%') => ({kind:'single', src, title:'Explore new '+sub.toLowerCase(), to:sub, pos});
 const single = (src, name, pos='50% 50%') => ({kind:'single', src, title:name, to:name, pos});
 /* mimg：手机卡片 = 分类总览入口（View all）；只有一个子项时桌面、手机都用子项名 + 子项图 */
@@ -328,9 +328,9 @@ const NAV = [
     {id:'pouches', label:'Pouches', subs:['Stand Up Pouches','Flat Bottom Pouches','Flat Pouches','Stick Packs'],
       img:story(A.joonS,'JOON','Stand Up Pouches','50% 50%'), mimg:allImg(A.mPouches,'Pouches','View all pouches','Pouches catalog','50% 40%')},
     {id:'boxes', label:'Boxes', subs:['Mailer Boxes','Folding Cartons'], img:story(A.bigpies,'Big Little Pies','Mailer Boxes'), mimg:allImg(A.mBoxes,'Boxes','View all boxes','Boxes catalog','82% 50%')},
-    {id:'bags', label:'Bags & Wrap', subs:['Shopping Bags'], img:single(A.shoppingbags,'Shopping Bags','50% 62%')},
+    {id:'bags', label:'Bags & Wrap', subs:['Shopping Bags'], img:explore(A.shoppingbags,'Shopping Bags','50% 62%')},
     {id:'rollstock', label:'Rollstock', subs:['Printed Rollstock'],
-      img:single(A.rollstock,'Printed Rollstock','40% 50%')}
+      img:explore(A.rollstock,'Printed Rollstock','40% 50%')}
   ]},
   {id:'ind', label:'Industries', type:'mega', imgH:232, mimg:allImg(A.mIndustry,'Industries','View all industries','All industries','20% 50%'), cats:[
     {id:'candy', label:'Candy', subs:['Candy Boxes','Candy Bags'], img:story(A.wildflower,'Wild Flower','Stand Up Pouches','50% 50%'), mimg:indImg(A.mCandy,'Candy')},
@@ -343,7 +343,7 @@ const NAV = [
     {id:'wine', label:'Wine', subs:['Wine Bottle Boxes','Liquor Boxes','Beer Boxes'], img:explore(A.wine,'Wine Bottle Boxes','52% 50%')},
     {id:'skincare', label:'Skincare', subs:['Serum Boxes','Lipstick Boxes'], img:story(A.kook,'KOOK','Folding Cartons','55% 50%'), mimg:indImg(A.mSkincare,'Skincare')},
     {id:'bakery', label:'Bakery', subs:['Bakery Boxes','Cake Boxes','Cinnamon Roll Boxes','Cookie Bags','Cookie Boxes','Cupcake Boxes','Donut Boxes','Pastry Bags'], img:story(A.bakingcoach,'The Baking Coach','Stand Up Pouches','42% 50%'), mimg:indImg(A.mBakery,'Bakery')},
-    {id:'petcare', label:'Pet Care', subs:['Dog Soap Boxes'], img:single(A.dogsoap,'Dog Soap Boxes')},
+    {id:'petcare', label:'Pet Care', subs:['Dog Soap Boxes'], img:explore(A.dogsoap,'Dog Soap Boxes')},
     {id:'petfood', label:'Pet Food', subs:['Dog Food Bags','Dog Treat Bags','Pet Food Boxes'], img:explore(A.petfood,'Dog Food Bags','52% 50%')},
     {id:'restaurant', label:'Restaurant', subs:['Burger Boxes','French Fry Boxes','Hot Dog Boxes','Restaurant Paper Bags','Greaseproof Paper','Taco Boxes','Takeout Boxes'], img:explore(A.restaurant,'Restaurant Paper Bags','38% 50%')},
     {id:'markets', label:'Markets', subs:['Blind Box','Gift Box','PR Box','Subscription Box'], img:story(A.kyunu,'KYUNU','PR Box','50% 50%'), mimg:indImg(A.mMarkets,'Market')}
