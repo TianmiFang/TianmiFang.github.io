@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Interactive prototype of a packaging website header and footer navigation. Hover or tap Custom Packaging, Industries, Tools and other menus to see dropdowns with category lists and customer story images; on a phone the menu opens full screen and drills in level by level. A demo switch toggles logged in and logged out headers. Also called a mega menu or site navigation mock-up.">
 <style>
 @font-face{font-family:"Roboto";src:url(assets/Roboto.ttf) format("truetype");font-weight:100 900;font-display:swap}
-:root{--ink:#1c1c1c;--green:#195c21;--tint:#ebf5eb;--line:#e8e8e8;--warm:#f9f8f7;--ease:cubic-bezier(.2,.7,.2,1);--out:cubic-bezier(.16,1,.3,1);--push:cubic-bezier(.32,.72,0,1)}
+:root{--ink:#1c1c1c;--green:#195c21;--tint:#ebf5eb;--line:#e8e8e8;--warm:#f9f8f7;--ease:cubic-bezier(.2,.7,.2,1);--out:cubic-bezier(.16,1,.3,1);--push:cubic-bezier(.32,.72,0,1);--soft:cubic-bezier(.25,.8,.3,1)}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:"Roboto",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -79,13 +79,16 @@ body:not(.out) .out-only{display:none}
 .mega{left:-32px;width:776px;height:var(--h);border-radius:0 0 16px 16px}
 .cats{position:absolute;left:16px;top:16px;width:200px;height:calc(var(--h) - 32px)}
 .cats::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:1px;background:var(--line)}
-.cats .hl{position:absolute;left:-16px;top:0;width:216px;height:36px;background:var(--tint);transform:translateY(calc(var(--i) * 36px));transition:transform .3s var(--out);pointer-events:none;z-index:1}
+.cats .hl{position:absolute;left:-16px;top:0;width:216px;height:36px;background:var(--tint);transform:translateY(calc(var(--i) * 36px));transition:transform .42s var(--soft);pointer-events:none;z-index:1}
 .cats .hl::after{content:"";position:absolute;left:0;top:0;width:2px;height:36px;background:var(--green)}
 .cat{position:relative;z-index:2;display:flex;align-items:center;width:200px;height:36px;padding-left:16px;font-size:16px;line-height:24px;font-weight:400;transition:color .15s}
 .cat.sel{color:var(--green)}
 .content{position:absolute;left:216px;top:0;width:560px;height:100%;padding:16px 16px 16px 28px}
-.subs{position:absolute;left:28px;top:16px;width:200px;opacity:0;visibility:hidden;transform:translateY(calc(var(--dy,0px) * -1));transition:opacity .12s ease,transform .24s var(--ease),visibility 0s linear .24s}
-.subs.on{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease .05s,transform .34s var(--out) .03s,visibility 0s}
+/* 左侧切换：旧的一列先整体淡出（往移动方向让开一点），新的一列再逐行进来 */
+.subs{position:absolute;left:28px;top:16px;width:200px;opacity:0;visibility:hidden;transform:translateY(calc(var(--dy,0px) * -.4));transition:opacity .14s ease,transform .22s ease,visibility 0s linear .22s}
+.subs.on{opacity:1;visibility:visible;transform:none;transition:none}
+@keyframes sub-in{from{opacity:0;transform:translateY(var(--dy,10px))}}
+.subs.in li{animation:sub-in .5s var(--soft) calc(.11s + var(--n,0) * .035s) backwards}
 .subs a{display:flex;align-items:center;height:36px;font-size:16px;line-height:24px;transition:color .12s}
 .subs a:hover,.subs a:focus-visible{color:var(--green)}
 .subs a.kid{padding-left:16px;color:#5c5c5c}
@@ -95,8 +98,11 @@ body:not(.out) .out-only{display:none}
 .no-anim *,.no-anim *::after{transition:none !important;animation:none !important}
 
 /* feature card (shared by desktop + mobile) */
-.shot{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
-.shot.on{opacity:1;visibility:visible;transform:none;transition:opacity .34s ease,transform .7s var(--out),visibility 0s}
+/* 图片叠化：新图盖在旧图上面淡入并慢慢落定，旧图等新图盖住以后才撤，中间不露底色；图上的文案先淡出、后上浮进来 */
+.shot{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transform:scale(1.06);transition:opacity .24s ease .56s,transform 0s linear .8s,visibility 0s linear .8s}
+.shot.on{opacity:1;visibility:visible;transform:none;transition:opacity .56s cubic-bezier(.4,0,.2,1),transform 1.1s var(--soft),visibility 0s}
+.shots .shot .cap{opacity:0;transform:translateY(8px);transition:opacity .14s ease,transform 0s linear .8s}
+.shots .shot.on .cap{opacity:1;transform:none;transition:opacity .45s ease .16s,transform .6s var(--soft) .16s}
 .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
 .shot:hover img{transform:scale(1.03)}
 .shot .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62))}
@@ -448,22 +454,19 @@ menu.innerHTML = NAV.map(t => {
 }).join('');
 
 const T = {open:120, close:220, switchAim:280, switchFast:60};   // 防误触时间，见 PRD 12/14 更新第 2 节
-let openEl=null, openT=0, closeT=0, lastPointer='mouse';
+let openEl=null, openT=0, closeT=0, lastPointer='mouse', shotZ=1;
 addEventListener('pointerdown', e => lastPointer = e.pointerType, true);
 
 function selectCat(mega, i, instant){
   if(instant){ mega.classList.add('no-anim'); }
-  const from = +mega.dataset.i || 0;
-  if(!instant && from!==i){                                   // 子项跟着高亮的方向进出
-    const dy = (i>from ? 8 : -8);
-    mega.style.setProperty('--dy', dy+'px');
-    const inc = mega.querySelector('.subs[data-i="'+i+'"]');
-    if(inc){ inc.style.transition='none'; inc.style.transform='translateY('+dy+'px)'; inc.offsetWidth; inc.style.transition=''; inc.style.transform=''; }
-  }
+  const from = +mega.dataset.i || 0, move = !instant && from!==i;
+  if(move) mega.style.setProperty('--dy', (i>from ? 10 : -10)+'px');     // 子项跟着高亮的方向进出
+  if(instant) mega.querySelectorAll('.subs.in').forEach(s=>s.classList.remove('in'));
   mega.style.setProperty('--i', i);
   mega.querySelectorAll('.cat').forEach((c,k)=>c.classList.toggle('sel', k===i));
   mega.querySelectorAll('.subs').forEach((s,k)=>{ s.classList.toggle('on', k===i); s.querySelectorAll('a').forEach(a=>a.tabIndex = k===i?0:-1); });
-  mega.querySelectorAll('.shot').forEach((s,k)=>{ s.classList.toggle('on', k===i); if(s.tabIndex!==undefined && s.tagName==='A') s.tabIndex = k===i?0:-1; });
+  if(move){ const inc = mega.querySelector('.subs[data-i="'+i+'"]'); if(inc){ [...inc.children].forEach((li,k)=>li.style.setProperty('--n', Math.min(k,7))); inc.classList.remove('in'); inc.offsetWidth; inc.classList.add('in'); } }   // 新的一列逐行进场，每次重播
+  mega.querySelectorAll('.shot').forEach((s,k)=>{ if(move && k===i) s.style.zIndex = ++shotZ; s.classList.toggle('on', k===i); if(s.tabIndex!==undefined && s.tagName==='A') s.tabIndex = k===i?0:-1; });
   mega.dataset.i = i;
   if(instant){ mega.offsetWidth; mega.classList.remove('no-anim'); }
 }
