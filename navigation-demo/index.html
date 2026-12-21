@@ -311,7 +311,7 @@ const A = {
   mPouches:'assets/m-pouches.jpg', mBoxes:'assets/m-boxes.jpg', mProducts:'assets/m-products.jpg', mIndustry:'assets/m-industry.jpg',
   mCandy:'assets/m-candy.jpg', mChocolate:'assets/m-chocolate.jpg', mCoffee:'assets/m-coffee.jpg', mSnack:'assets/m-snack.jpg', mFrozen:'assets/m-frozen-food.jpg', mTea:'assets/m-tea.jpg',
   mSkincare:'assets/m-skincare.jpg', mBakery:'assets/m-bakery.jpg', mMarkets:'assets/m-markets.jpg',
-  wine:'assets/p-wine.jpg', petcare:'assets/p-petcare.jpg', petfood:'assets/p-petfood.jpg', restaurant:'assets/p-restaurant.jpg'
+  wine:'assets/p-wine.jpg', coffeebags:'assets/p-coffeebags.jpg', petcare:'assets/p-petcare.jpg', petfood:'assets/p-petfood.jpg', restaurant:'assets/p-restaurant.jpg'
 };
 /* img.kind: final = 稿里已有的图（字已在图上）; story = 线上客户故事图（品牌 + 包装）; product = 线上商品图; missing = 暂无对应客户故事 */
 const packPhrase = p => ({'PR Box':'PR boxes'})[p] || p.toLowerCase();
@@ -331,7 +331,7 @@ const viewAll = (t, c) => t.id==='cp' ? 'View all '+c.label.toLowerCase() : 'Vie
 const NAV = [
   {id:'cp', label:'Custom Packaging', type:'mega', imgH:232, mimg:allImg(A.mProducts,'Custom Packaging','View all packaging','All packaging','50% 45%'), cats:[
     {id:'pouches', label:'Pouches', subs:['Stand Up Pouches','Flat Bottom Pouches','Flat Pouches','Stick Packs'],
-      img:story(A.joonS,'JOON','Stand Up Pouches','50% 50%'), mimg:allImg(A.mPouches,'Pouches','View all pouches','Pouches catalog','50% 40%')},
+      img:story(A.goldholly,'Goldholly','Stand Up Pouches','50% 50%'), mimg:allImg(A.mPouches,'Pouches','View all pouches','Pouches catalog','50% 40%')},
     {id:'boxes', label:'Boxes', subs:['Mailer Boxes','Folding Cartons'], img:story(A.bigpies,'Big Little Pies','Mailer Boxes'), mimg:allImg(A.mBoxes,'Boxes','View all boxes','Boxes catalog','82% 50%')},
     {id:'bags', label:'Bags & Wrap', subs:['Shopping Bags'], img:explore(A.shoppingbags,'Shopping Bags','50% 62%')},
     {id:'rollstock', label:'Rollstock', subs:['Printed Rollstock'],
@@ -340,7 +340,7 @@ const NAV = [
   {id:'ind', label:'Industries', type:'mega', imgH:232, mimg:allImg(A.mIndustry,'Industries','View all industries','All industries','20% 50%'), cats:[
     {id:'candy', label:'Candy', subs:['Candy Boxes','Candy Bags'], img:story(A.wildflower,'Wild Flower','Pouches','50% 50%'), mimg:indImg(A.mCandy,'Candy')},
     {id:'chocolate', label:'Chocolate', subs:['Chocolate Boxes','Truffle Boxes'], img:story(A.srl,'SRL Chocolatiers','Gift Boxes','62% 50%'), mimg:indImg(A.mChocolate,'Chocolate')},
-    {id:'coffee', label:'Coffee', subs:['Coffee Bags','Coffee Pod Boxes','Coffee Mug Boxes'], img:story(A.morninglover,'Morning Lover','Pouches','58% 50%'), mimg:indImg(A.mCoffee,'Coffee')},
+    {id:'coffee', label:'Coffee', subs:['Coffee Bags','Coffee Pod Boxes','Coffee Mug Boxes'], img:explore(A.coffeebags,'Coffee Bags','40% 50%'), mimg:indImg(A.mCoffee,'Coffee')},
     {id:'snacks', label:'Snacks', subs:['Popcorn Bags','Chip Bags','Cereal Boxes','Ice Cream Cups'],
       img:story(A.confusionS,'Confusion Snacks','Pouches','50% 50%'), mimg:indImg(A.mSnack,'Snack')},
     {id:'frozen', label:'Frozen Food', subs:['Frozen Food Boxes','Frozen Food Bags'], img:story(A.zuqueso,'Zuqueso Zuliano','Stand Up Pouches','48% 50%'), mimg:indImg(A.mFrozen,'Frozen Food')},
