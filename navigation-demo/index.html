@@ -51,7 +51,7 @@ body:not(.out) .out-only{display:none}
 /* ---------- panels ---------- */
 /* 底板只有一块（.navbg），从导航条下沿往下展开；换一级菜单时底板挪过去并改大小，里面的内容交替。
    各面板自己没有底色和阴影，只管内容。 */
-.navbg{position:absolute;left:0;top:100%;width:0;height:0;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08);border-radius:0 0 16px 16px;pointer-events:none;opacity:0;clip-path:inset(0 -40px 100% -40px);transition:opacity .16s ease,clip-path .2s cubic-bezier(.4,0,1,1)}
+.navbg{position:absolute;left:0;top:100%;width:0;height:0;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08);border-radius:0 0 20px 20px;pointer-events:none;opacity:0;clip-path:inset(0 -40px 100% -40px);transition:opacity .16s ease,clip-path .2s cubic-bezier(.4,0,1,1)}
 .navbg.on{opacity:1;clip-path:inset(0 -40px -60px -40px);transition:opacity .16s ease,clip-path .36s var(--out),transform .36s var(--out),width .36s var(--out),height .36s var(--out),border-radius .36s var(--out)}
 .navbg.jump{transition:none !important}
 .panel{position:absolute;top:100%;opacity:0;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);transition:opacity .14s ease,clip-path .2s cubic-bezier(.4,0,1,1),visibility 0s linear .2s}
@@ -77,16 +77,16 @@ body:not(.out) .out-only{display:none}
 
 
 /* two level */
-.mega{left:-32px;width:776px;height:var(--h);border-radius:0 0 16px 16px}
+.mega{left:-32px;width:772px;height:var(--h);border-radius:0 0 20px 20px}
 .cats{position:absolute;left:16px;top:16px;width:200px;height:calc(var(--h) - 32px)}
 .cats::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:1px;background:var(--line)}
 .cats .hl{position:absolute;left:-16px;top:0;width:216px;height:36px;background:var(--tint);transform:translateY(calc(var(--i) * 36px));transition:transform .42s var(--soft);pointer-events:none;z-index:1}
 .cats .hl::after{content:"";position:absolute;left:0;top:0;width:2px;height:36px;background:var(--green)}
-.cat{position:relative;z-index:2;display:flex;align-items:center;width:200px;height:36px;padding-left:16px;font-size:16px;line-height:24px;font-weight:400;transition:color .15s}
+.cat{position:relative;z-index:2;display:flex;align-items:center;width:200px;height:36px;padding-left:8px;font-size:16px;line-height:24px;font-weight:400;transition:color .15s}
 .cat.sel{color:var(--green)}
-.content{position:absolute;left:216px;top:0;width:560px;height:100%;padding:16px 16px 16px 28px}
+.content{position:absolute;left:216px;top:0;width:556px;height:100%;padding:16px 16px 16px 24px}
 /* 左侧切换：旧的一列先整体淡出（往移动方向让开一点），新的一列再逐行进来 */
-.subs{position:absolute;left:28px;top:16px;width:200px;opacity:0;visibility:hidden;transform:translateY(calc(var(--dy,0px) * -.4));transition:opacity .14s ease,transform .22s ease,visibility 0s linear .22s}
+.subs{position:absolute;left:24px;top:16px;width:192px;opacity:0;visibility:hidden;transform:translateY(calc(var(--dy,0px) * -.4));transition:opacity .14s ease,transform .22s ease,visibility 0s linear .22s}
 .subs.on{opacity:1;visibility:visible;transform:none;transition:none}
 @keyframes sub-in{from{opacity:0;transform:translateY(var(--dy,10px))}}
 .subs.in li{animation:sub-in .5s var(--soft) calc(.11s + var(--n,0) * .035s) backwards}
@@ -96,7 +96,7 @@ body:not(.out) .out-only{display:none}
 .subs li.kid-li + li:not(.kid-li){margin-top:12px}
 .subs li.va .va-arr{margin-left:4px;transition:transform .3s var(--ease)}
 .subs li.va a:hover .va-arr{transform:translateX(3px)}
-.shots{position:absolute;right:16px;top:16px;width:300px;height:232px;border-radius:12px;overflow:hidden;background:var(--warm)}
+.shots{position:absolute;right:16px;top:16px;width:300px;height:225px;border-radius:12px;overflow:hidden;background:var(--warm)}
 .no-anim *,.no-anim *::after{transition:none !important;animation:none !important}
 
 /* feature card (shared by desktop + mobile) */
@@ -107,11 +107,11 @@ body:not(.out) .out-only{display:none}
 .shots .shot.on .cap{opacity:1;transform:none;transition:opacity .45s ease .16s,transform .6s var(--soft) .16s}
 .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
 .shot:hover img{transform:scale(1.03)}
-.shot .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62))}
+.shot .shade{position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.65))}
 .shot .cap{position:absolute;left:16px;right:16px;bottom:16px;color:#fff}
 .shot .cap b{display:block;font-size:16px;line-height:24px;font-weight:600}
 .shot .cap span{display:block;font-size:14px;line-height:18px;margin-top:2px}
-.shot .cap.story>span{display:block;font-size:16px;line-height:22px;margin:0;font-weight:400}
+.shot .cap.story>span{display:block;font-size:16px;line-height:24px;margin:0;font-weight:400}
 .shot .cap.story>span b{display:inline;font-size:inherit;line-height:inherit;font-weight:400}
 .shot .cap.story .nw{display:inline;white-space:nowrap;font-size:inherit;line-height:inherit;margin:0}
 .shot .cap.story .arr{display:inline-block;margin-left:4px;vertical-align:-5px;transition:transform .3s var(--ease)}
@@ -357,7 +357,7 @@ const A = {
   zuqueso:'assets/s-zuqueso.jpg', goldholly:'assets/s-goldholly.jpg', kook:'assets/s-kook.jpg',
   bakingcoach:'assets/s-bakingcoach.jpg', kyunu:'assets/s-kyunu.jpg',
   dogsoap:'assets/p-dogsoap.jpg',
-  mPouches:'assets/m-pouches.jpg', mBoxes:'assets/m-boxes.jpg', mProducts:'assets/m-products.jpg', mIndustry:'assets/m-industry.jpg',
+  mPouches:'assets/m-pouches.jpg', mBoxes:'assets/m-boxes.jpg', mProducts:'assets/m-products.jpg', mIndustry:'assets/m-industry.jpg', mLocations:'assets/m-locations.jpg',
   mCandy:'assets/m-candy.jpg', mChocolate:'assets/m-chocolate.jpg', mCoffee:'assets/m-coffee.jpg', mSnack:'assets/m-snack.jpg', mFrozen:'assets/m-frozen-food.jpg', mTea:'assets/m-tea.jpg',
   mSkincare:'assets/m-skincare.jpg', mBakery:'assets/m-bakery.jpg', mMarkets:'assets/m-markets.jpg',
   wine:'assets/p-wine.jpg', coffeebags:'assets/p-coffeebags.jpg', petcare:'assets/p-petcare.jpg', petfood:'assets/p-petfood.jpg', restaurant:'assets/p-restaurant.jpg'
@@ -378,7 +378,7 @@ const ARROW_INK = '<svg class="va-arr" width="20" height="20" viewBox="0 0 20 20
 const noAll = c => c.subs.length<2 || c.id==='promo' || c.id==='loc';  /* Marketing、Locations 没有总览页 */
 const viewAll = (t, c) => t.id==='cp' ? 'View all '+c.label.toLowerCase() : 'View all '+({snacks:'snack', markets:'market'}[c.id] || c.label.toLowerCase())+' packaging';
 const NAV = [
-  {id:'cp', label:'Custom Packaging', type:'mega', imgH:232, mimg:allImg(A.mProducts,'Custom Packaging','View all packaging','All packaging','50% 45%'), cats:[
+  {id:'cp', label:'Custom Packaging', type:'mega', imgH:225, mimg:allImg(A.mProducts,'Custom Packaging','View all packaging','All packaging','50% 45%'), cats:[
     {id:'pouches', label:'Pouches', subs:['Stand Up Pouches','Flat Bottom Pouches','Flat Pouches','Stick Packs'],
       img:story(A.goldholly,'Goldholly','Stand Up Pouches','50% 50%'), mimg:allImg(A.mPouches,'Pouches','View all pouches','Pouches catalog','50% 40%')},
     {id:'boxes', label:'Boxes', subs:['Mailer Boxes','Folding Cartons'], img:story(A.bigpies,'Big Little Pies','Mailer Boxes'), mimg:allImg(A.mBoxes,'Boxes','View all boxes','Boxes catalog','82% 50%')},
@@ -386,7 +386,7 @@ const NAV = [
     {id:'rollstock', label:'Rollstock', subs:['Printed Rollstock'],
       img:explore(A.rollstock,'Printed Rollstock','40% 50%')}
   ]},
-  {id:'ind', label:'Industries', type:'mega', imgH:232, mimg:allImg(A.mIndustry,'Industries','View all industries','All industries','20% 50%'), cats:[
+  {id:'ind', label:'Industries', type:'mega', imgH:225, mimg:allImg(A.mIndustry,'Industries','View all industries','All industries','20% 50%'), cats:[
     {id:'candy', label:'Candy', subs:['Candy Boxes','Candy Bags'], img:story(A.wildflower,'Wild Flower','Pouches','50% 50%'), mimg:indImg(A.mCandy,'Candy')},
     {id:'chocolate', label:'Chocolate', subs:['Chocolate Boxes','Truffle Boxes'], img:story(A.srl,'SRL Chocolatiers','Gift Boxes','62% 50%'), mimg:indImg(A.mChocolate,'Chocolate')},
     {id:'coffee', label:'Coffee', subs:['Coffee Bags','Coffee Pod Boxes','Coffee Mug Boxes'], img:explore(A.coffeebags,'Coffee Bags','40% 50%'), mimg:indImg(A.mCoffee,'Coffee')},
@@ -402,9 +402,9 @@ const NAV = [
     {id:'restaurant', label:'Restaurant', subs:['Burger Boxes','French Fry Boxes','Hot Dog Boxes','Restaurant Paper Bags','Greaseproof Paper','Taco Boxes','Takeout Boxes'], img:explore(A.restaurant,'Restaurant Paper Bags','38% 50%')}
   ]},
   /* Solutions（12/21 和 Lucas 确认）：GTM 导向的页面。Marketing（原 Markets，slug 仍是 markets）、Locations（州 + 城市；城市缩进挂在州下面）。都没有总览页，所以没有 View all */
-  {id:'sol', label:'Solutions', type:'mega', imgH:232, cats:[
+  {id:'sol', label:'Solutions', type:'mega', imgH:225, cats:[
     {id:'promo', label:'Marketing', subs:['Blind Box','Gift Box','PR Box','Subscription Box'], img:story(A.kyunu,'KYUNU','PR Box','50% 50%')},
-    {id:'loc', label:'Locations', subs:[{label:'Packaging in California', kids:['Los Angeles']},{label:'Packaging in Illinois', kids:['Chicago']}], img:{kind:'single', src:A.mIndustry, title:'Explore packaging in California', to:'Packaging in California', pos:'20% 50%'}}
+    {id:'loc', label:'Locations', subs:[{label:'Packaging in California', kids:['Los Angeles']},{label:'Packaging in Illinois', kids:['Chicago']}], img:{kind:'single', src:A.mLocations, title:'Explore packaging in California', to:'Packaging in California', pos:'50% 50%', mpos:'87% 50%'}}
   ]},
   {id:'tools', label:'Tools', type:'simple', items:['Dieline Generator','Package Cost Calculator','AI Dieline']},
   {id:'sust', label:'Sustainability', type:'simple', items:['Recyclable packaging','Compostable packaging']},
@@ -435,14 +435,14 @@ function shotHTML(cat, on, mobile){
   if(m.kind==='final')
     return `<a class="${cls}" tabindex="${on?0:-1}" role="link" data-leaf="${esc(m.to)}"><img src="${mobile&&m.msrc?m.msrc:m.src}" alt="${esc(m.alt)}"></a>`;
   if(m.kind==='story')
-    return `<a class="${cls}" tabindex="${on?0:-1}" role="link" data-leaf="${esc(m.to)}"><img src="${m.src}" alt="${esc(m.title)} ${esc(m.phrase)}" style="object-position:${m.pos}"><i class="shade"></i><span class="cap story"><span>See how ${esc(m.title)} made ${esc(m.phrase)} with <span class="nw">Dylign${ARROW}</span></span></span></a>`;
+    return `<a class="${cls}" tabindex="${on?0:-1}" role="link" data-leaf="${esc(m.to)}"><img src="${m.src}" alt="${esc(m.title)} ${esc(m.phrase)}" style="object-position:${mobile&&m.mpos?m.mpos:m.pos}"><i class="shade"></i><span class="cap story"><span>See how ${esc(m.title)} made ${esc(m.phrase)} with <span class="nw">Dylign${ARROW}</span></span></span></a>`;
   if(m.kind==='single')
-    return `<a class="${cls}" tabindex="${on?0:-1}" role="link" data-leaf="${esc(m.to)}"><img src="${m.src}" alt="${esc(m.title)}" style="object-position:${m.pos}"><i class="shade"></i><span class="cap story"><span><b>${esc(m.title)}</b>${ARROW}</span></span></a>`;
+    return `<a class="${cls}" tabindex="${on?0:-1}" role="link" data-leaf="${esc(m.to)}"><img src="${m.src}" alt="${esc(m.title)}" style="object-position:${mobile&&m.mpos?m.mpos:m.pos}"><i class="shade"></i><span class="cap story"><span><b>${esc(m.title)}</b>${ARROW}</span></span></a>`;
   /* View all 卡片（手机各级、桌面无客户故事的行业）：一行「View all xx →」，标题已在返回栏或左侧 Selected */
   if(m.kind==='product')
-    return `<a class="${cls}" tabindex="${on?0:-1}" role="link" data-leaf="${esc(m.to)}" aria-label="${esc(m.sub)}"><img src="${m.src}" alt="" style="object-position:${m.pos}"><i class="shade"></i><span class="cap story"><span><b>${esc(m.sub)}</b>${ARROW}</span></span></a>`;
+    return `<a class="${cls}" tabindex="${on?0:-1}" role="link" data-leaf="${esc(m.to)}" aria-label="${esc(m.sub)}"><img src="${m.src}" alt="" style="object-position:${mobile&&m.mpos?m.mpos:m.pos}"><i class="shade"></i><span class="cap story"><span><b>${esc(m.sub)}</b>${ARROW}</span></span></a>`;
   if(m.kind==='product')
-    return `<a class="${cls}" tabindex="${on?0:-1}" role="link" data-leaf="${esc(m.to)}"><img src="${m.src}" alt="${esc(m.title)} · ${esc(m.sub)}" style="object-position:${m.pos}"><i class="shade"></i><span class="cap"><b>${esc(m.title)}</b><span>${esc(m.sub)}</span></span></a>`;
+    return `<a class="${cls}" tabindex="${on?0:-1}" role="link" data-leaf="${esc(m.to)}"><img src="${m.src}" alt="${esc(m.title)} · ${esc(m.sub)}" style="object-position:${mobile&&m.mpos?m.mpos:m.pos}"><i class="shade"></i><span class="cap"><b>${esc(m.title)}</b><span>${esc(m.sub)}</span></span></a>`;
   return `<div class="${cls} missing"><span class="cap"><b>${esc(cat.label)}</b><span>暂无对应客户故事</span></span></div>`;
 }
 
@@ -489,7 +489,7 @@ function placeBg(pn, animate, rect){
   navbg.classList.toggle('jump', !animate);
   navbg.style.transform = 'translate3d(' + pxs(r.left-b.left) + ',0,0)';
   navbg.style.width = pxs(r.width); navbg.style.height = pxs(r.height);
-  navbg.style.borderRadius = pn.classList.contains('simple') ? '0 0 12px 12px' : '0 0 16px 16px';
+  navbg.style.borderRadius = pn.classList.contains('simple') ? '0 0 12px 12px' : '0 0 20px 20px';
   if(!animate){ navbg.offsetWidth; navbg.classList.remove('jump'); }
 }
 function tidy(el){ clearTimeout(el._t); const pn = $('.panel', el); el.classList.remove('leaving','opening'); pn.classList.remove('pre'); pn.style.clipPath=''; pn.style.removeProperty('--dx'); }
