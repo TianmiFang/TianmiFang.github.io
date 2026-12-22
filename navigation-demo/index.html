@@ -249,10 +249,11 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   .demo-ctl .lbl{display:none}
   body.menu-open .demo-ctl{display:none}
 }
-/* < 760：链接两列（Products | Tools，Sustainability | About us，Support），付款方式折成两行 */
+/* < 760：链接两列，顺着往下排不留空：Products | Tools + Sustainability，About us | Support；付款方式折成两行 */
 @media (max-width:759px){
-  .f-cols{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
-  .f-cols .f-col{grid-area:auto}
+  .f-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f-cols .f-col:nth-child(4){grid-area:3/1/4/2}
+  .f-cols .f-col:nth-child(5){grid-area:3/2/4/3}
   .f-pay{display:none}
   .f-pay-m{display:block;flex:none;width:108px}
   .f-pay-m i{display:block;width:108px;height:15px;background-size:216px auto;background-repeat:no-repeat}
