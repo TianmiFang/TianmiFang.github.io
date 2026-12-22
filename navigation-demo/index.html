@@ -123,21 +123,35 @@ body:not(.out) .out-only{display:none}
 .hero-m{display:none}
 
 /* ---------- footer ---------- */
+/* DOM 顺序 = 窄屏顺序：社交 → 链接 → 付款方式 + logo → 地址。>=1280 时社交和地址放到右上角 */
 .footer{background:#fff;border-top:1px solid var(--line)}
-.f-in{position:relative;max-width:1440px;margin:0 auto;height:500px;padding:60px 48px 0}
-.f-top{display:flex;justify-content:space-between;gap:40px}
-.f-cols{display:flex;flex:none;gap:32px}
-.f-col{flex:none}
-@media (min-width:1100px){.f-col:last-child{margin-left:16px}}
-.f-col h3{margin:0 0 52px;font-size:20px;line-height:28px;font-weight:600;letter-spacing:.19em;color:#000}
-.f-col li{height:18px;margin-bottom:16px;font-size:14px;line-height:18px;white-space:nowrap}
+.f-in{position:relative;max-width:1440px;margin:0 auto;padding:48px 48px 40px}
+.f-social{display:block;width:296px;height:auto;margin-bottom:48px}
+.f-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:24px;row-gap:40px}
+.f-col:nth-child(1){grid-area:1/1/3/2}
+.f-col:nth-child(2){grid-area:1/2/2/3}
+.f-col:nth-child(3){grid-area:2/2/3/3}
+.f-col:nth-child(4){grid-area:1/3/3/4}
+.f-col:nth-child(5){grid-area:1/4/3/5}
+.f-col h3{margin:0 0 32px;font-size:20px;line-height:28px;font-weight:600;letter-spacing:.2em;color:#000}
+.f-col li{font-size:14px;line-height:18px}
+.f-col li+li{margin-top:16px}
 .f-col a:hover{color:var(--green)}
-.f-side{flex:0 1 365px;min-width:296px}
-.f-social{display:block;width:296px;max-width:100%;height:auto}
-.f-addr{display:flex;gap:8px;align-items:flex-start;margin-top:48px;font-size:14px;line-height:20px}
-.f-addr svg{flex:none;margin-top:0}
-.f-pay{position:absolute;left:48px;top:426px;width:440px;height:38px}
-.f-mark{position:absolute;right:12px;bottom:45px;width:clamp(240px,calc(100vw - 814px),626px);height:auto}
+.f-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:48px}
+.f-pay{display:block;flex:none;width:440px;height:38px}
+.f-pay-m{display:none}
+.f-mark{display:block;flex:none;width:360px;height:auto;margin-right:-35px}
+.f-addr{display:flex;gap:8px;align-items:center;margin-top:40px;font-size:14px;line-height:18px}
+.f-addr svg{flex:none}
+@media (min-width:1280px){
+  .f-in{height:520px;padding:60px 48px 0}
+  .f-social{position:absolute;top:61px;left:calc(100% - 391px);margin:0}
+  .f-cols{grid-template-columns:repeat(3,minmax(0,260px)) max-content;column-gap:0;margin-right:375px}
+  .f-addr{position:absolute;top:120px;left:calc(100% - 391px);width:343px;margin:0}
+  .f-bottom{display:contents}
+  .f-pay{position:absolute;left:48px;top:446px}
+  .f-mark{position:absolute;right:2px;bottom:46px;width:449px;margin:0}
+}
 
 /* ---------- demo chrome ---------- */
 .demo-ctl{position:fixed;left:16px;bottom:16px;z-index:80;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.08);font-size:12px;line-height:16px;color:#5c5c5c}
@@ -221,28 +235,32 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   .hero-m .btn.pri{background:var(--green);color:#fff}
   .hero-m .btn.sec{background:#fff;border:1px solid var(--line)}
 
-  .f-in{height:auto;padding:20px 20px 20px}
-  .f-top{flex-direction:column-reverse;gap:32px}
-  .f-side{flex:none;min-width:0;margin:0}
-  .f-addr{margin-top:20px;font-size:12px;line-height:16px}
-  .f-cols{flex:none;flex-wrap:wrap;row-gap:32px;column-gap:0}
-  .f-col{flex:0 0 50% !important;padding-right:24px}
-  .f-col h3{margin-bottom:26px;font-size:14px;line-height:18px;letter-spacing:.14em}
-  .f-col li{height:auto;margin-bottom:8px;font-size:12px;line-height:16px;white-space:normal}
-  .f-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:24px}
-  .f-pay{position:static;width:108px;height:auto}
-  .f-pay-m{display:block;width:108px}
-  .f-pay-m i{display:block;width:108px;height:15px;background-size:216px auto;background-repeat:no-repeat;margin-top:12px}
-  .f-mark{position:static;width:188px}
+  .f-in{padding:20px}
+  .f-social{margin-bottom:32px}
+  .f-cols{row-gap:32px}
+  .f-col h3{margin-bottom:20px;font-size:14px;line-height:18px;letter-spacing:.14em}
+  .f-col li{font-size:12px;line-height:16px}
+  .f-col li+li{margin-top:8px}
+  .f-bottom{align-items:center;margin-top:32px}
+  .f-mark{width:260px;margin-right:-22px}
+  .f-addr{margin-top:32px;font-size:12px;line-height:16px}
+  body:not(.embed) .f-in{padding-bottom:64px} /* demo 右下角的「看桌面版」按钮不挡住地址 */
   .demo-ctl{left:auto;right:12px;bottom:12px;padding:4px}
   .demo-ctl .lbl{display:none}
   body.menu-open .demo-ctl{display:none}
 }
-@media (min-width:1100px){.f-bottom{display:contents}.f-pay-m{display:none}}
-/* 1100–1279：五列 + 右侧放不下，社交和地址移到各列下面一行，logo 和付款方式放最下面 */
-@media (min-width:1100px) and (max-width:1279px){.f-in{height:auto;padding-bottom:40px}.f-top{flex-direction:column;gap:40px}.f-side{display:flex;align-items:center;gap:40px;flex:none;min-width:0}.f-addr{margin-top:0}.f-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:48px}.f-pay{position:static}.f-mark{position:static;width:440px}}
+/* < 760：链接两列（Products | Tools，Sustainability | About us，Support），付款方式折成两行 */
+@media (max-width:759px){
+  .f-cols{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+  .f-cols .f-col{grid-area:auto}
+  .f-pay{display:none}
+  .f-pay-m{display:block;flex:none;width:108px}
+  .f-pay-m i{display:block;width:108px;height:15px;background-size:216px auto;background-repeat:no-repeat}
+  .f-pay-m i+i{margin-top:12px}
+  .f-mark{width:188px;margin-right:-15px}
+}
 
-@media (min-width:1100px) and (max-width:1359px){.left{gap:40px}.menu{gap:24px}.f-side{margin-right:0}.f-top,.f-cols{gap:24px}.f-col:last-child{margin-left:24px}}
+@media (min-width:1100px) and (max-width:1359px){.left{gap:40px}.menu{gap:24px}}
 @media (prefers-reduced-motion:reduce){*,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-delay:0s !important}}
 </style>
 </head>
@@ -302,23 +320,19 @@ body.menu-open .page-live,body.embed .page-live{display:none}
 
 <footer class="footer">
   <div class="f-in">
-    <div class="f-top">
-      <div class="f-cols" id="fcols"></div>
-      <div class="f-side">
-        <img class="f-social" src="assets/socials.png" alt="Instagram, LinkedIn, YouTube, phone, email, Add to favorites">
-        <div class="f-addr">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="5.5" r="2" stroke="#1c1c1c" stroke-width="1.2"/><path d="M10 7.5v9M5 11.5c0 2.8 2.2 5 5 5s5-2.2 5-5M7.5 10h5" stroke="#1c1c1c" stroke-width="1.2" stroke-linecap="round"/></svg>
-          <span>Harvard Innovation Labs, Batten Hall, 125 Western Ave, Allston, MA 02134</span>
-        </div>
-      </div>
-    </div>
+    <img class="f-social" src="assets/socials.png" alt="Instagram, LinkedIn, YouTube, phone, email, Add to favorites">
+    <div class="f-cols" id="fcols"></div>
     <div class="f-bottom">
-      <img class="f-pay only-d" src="assets/payments.png" alt="PayPal, Visa, American Express, Mastercard, JCB, Klarna, Google Pay, Apple Pay">
+      <img class="f-pay" src="assets/payments.png" alt="PayPal, Visa, American Express, Mastercard, JCB, Klarna, Google Pay, Apple Pay">
       <div class="f-pay-m" role="img" aria-label="PayPal, Visa, American Express, Mastercard, JCB, Klarna, Google Pay, Apple Pay">
         <i style="background-image:url(assets/payments.png);background-position:0 -2px"></i>
         <i style="background-image:url(assets/payments.png);background-position:-110px -2px"></i>
       </div>
       <img class="f-mark" src="assets/wordmark.png" alt="Dylign">
+    </div>
+    <div class="f-addr">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="#1c1c1c" fill-rule="evenodd" d="M10 1.7a6.3 6.3 0 0 0-6.3 6.3c0 4.5 6.3 10.3 6.3 10.3s6.3-5.8 6.3-10.3A6.3 6.3 0 0 0 10 1.7Zm0 8.6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z"/></svg>
+      <span>Harvard Innovation Labs, Batten Hall, 125 Western Ave, Allston, MA 02134</span>
     </div>
   </div>
 </footer>
@@ -604,16 +618,6 @@ matchMedia('(min-width:1100px)').addEventListener('change', e => { if(e.matches)
 
 /* ---------------- footer ---------------- */
 $('#fcols').innerHTML = FOOT.map(([h, links]) => `<div class="f-col"><h3>${h}</h3><ul>${links.map(l=>`<li>${leaf(l)}</li>`).join('')}</ul></div>`).join('');
-/* 桌面大 logo：左边和 Support 列对齐，并和 About us 列最长一项保持至少 48px，右边贴齐原位置 */
-function placeMark(){
-  const mk = $('.f-mark'); if(innerWidth<1280){ mk.style.left=mk.style.width=''; return; }
-  const fin = $('.f-in').getBoundingClientRect(), cols = [...document.querySelectorAll('.f-col')];
-  const sup = cols[cols.length-1].getBoundingClientRect().left;
-  const prev = Math.max(...[...cols[cols.length-2].querySelectorAll('a')].map(a=>a.getBoundingClientRect().right));
-  const left = Math.max(sup, prev+48) - fin.left, right = fin.width - 12;
-  mk.style.width = Math.min(626, right-left) + 'px'; mk.style.left = 'auto';
-}
-addEventListener('resize', placeMark); document.fonts.ready.then(placeMark); placeMark();
 
 /* ---------------- demo chrome ---------------- */
 const toast = $('#toast'); let toastT=0;
