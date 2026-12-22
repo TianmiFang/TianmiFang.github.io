@@ -169,20 +169,15 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   .m-header{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 16px 0 20px;background:#fff;position:relative}
   .m-header .logo{position:absolute;left:50%;top:12px;width:64px;height:24px;transform:translateX(-50%)}
   .m-right{display:flex;gap:16px;align-items:center}
-  .burger{width:24px;height:24px;position:relative}
-  .burger i{position:absolute;left:3px;right:3px;height:1.6px;background:var(--ink);border-radius:1px}   /* 不变形成 X：关闭按钮在菜单右上角，和汉堡不在同一个位置，原地变 X 只会被菜单盖住，关闭时又露出来变回去 */
-  .burger i:nth-child(1){top:6px}.burger i:nth-child(2){top:11.2px}.burger i:nth-child(3){top:16.4px}
+  .burger{width:24px;height:24px;display:block}   /* 三条线用 SVG 画，和右边两个图标同一个线宽；原来用 1.6px 的色块摆在小数位置上，中间那条在手机屏上会糊成更粗 */
   .m-promo{display:flex;align-items:center;justify-content:center;gap:12px;height:32px;background:var(--ink);color:#fff;font-size:12px;line-height:16px;font-weight:600}
   .m-promo u{text-underline-offset:2px}
   body.menu-open{overflow:hidden}
 
-  /* 打开：白底从页头往下展开（不透明，不和页面文字叠在一起），一级各行跟着从上往下落位；关闭：往上收回页头，比打开快。汉堡按钮全程不变 */
+  /* 打开：白底从页头往下展开（不透明，不和页面文字叠在一起），各行固定在白底上跟着露出来，不单独做进场；关闭：往上收回页头，比打开快。汉堡按钮全程不变 */
   .mnav{display:block;position:fixed;left:0;right:0;top:0;bottom:0;z-index:80;background:#fff;overflow:hidden;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .3s cubic-bezier(.4,0,.2,1),visibility 0s linear .3s}
   body.menu-open .mnav{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .5s var(--push),visibility 0s}
   .mnav::before{content:"";position:absolute;left:0;right:0;top:52px;height:1px;background:var(--line);z-index:3}   /* 顶栏下面的线固定不动，换级时不跟着滑 */
-  @keyframes m-rise{from{opacity:0;transform:translateY(-8px)}}   /* 菜单从页头往下出现，各行也从上往下落位 */
-  body.menu-open .l1 .row{animation:m-rise .4s var(--soft) backwards}
-  body.menu-open .l1 .row:nth-child(1){animation-delay:.06s}body.menu-open .l1 .row:nth-child(2){animation-delay:.085s}body.menu-open .l1 .row:nth-child(3){animation-delay:.11s}body.menu-open .l1 .row:nth-child(4){animation-delay:.135s}body.menu-open .l1 .row:nth-child(5){animation-delay:.16s}body.menu-open .l1 .row:nth-child(6){animation-delay:.185s}body.menu-open .l1 .row:nth-child(n+7){animation-delay:.21s}
   /* 换级：三层叠放。新一层从右边推入盖住上一层，上一层同时往左退一小段并淡出；返回时反过来 */
   .track{position:relative;height:100%}
   .pane{position:absolute;inset:0;background:#fff;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;transform:translate3d(100%,0,0);transition:transform .46s var(--push),opacity .28s ease}   /* 不在当前层的两层靠 inert 屏蔽，不用 visibility：菜单关着时子元素不能自己变回可见 */
@@ -194,10 +189,7 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   /* 返回标题不跟着整层滑：用反向位移抵掉，留在原位只做淡入淡出（上一层标题淡出、这一层淡入），不会滑到右上角的 X 下面 */
   .pane.cur .back{transform:none;opacity:1;transition:transform .46s var(--push),opacity .26s ease .1s}
   .pane.prev .back{transform:translate3d(26%,0,0)}
-  /* 进下一级：整层作为一整块推入，各行不再各自位移（两种位移叠在一起会抖）；只做从上到下的逐行显现，推荐卡片最后显现。返回不逐行 */
-  @keyframes m-in{from{opacity:0}}
-  .pane.enter .list .row{animation:m-in .36s ease calc(.08s + var(--n,0) * .024s) backwards}
-  .pane.enter .m-card{animation:m-in .42s ease calc(.12s + var(--n,0) * .024s) backwards}
+  /* 进下一级：整层作为一整块推入，各行和推荐卡片跟着这一层一起到位，不单独做进场（Apple、Stripe 的手机菜单换级都是整列一起动） */
   .list{flex:none;padding:12px 0 0}
   .list .row.va{justify-content:flex-start;gap:4px}
   /* 点击态按 Figma「点击颜色」：整行通栏 #F7F7F7，文字和箭头不变色。按下立刻出现，松手后淡出 */
@@ -277,7 +269,7 @@ body.menu-open .page-live,body.embed .page-live{display:none}
 
   <!-- mobile -->
   <div class="m-header">
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3.75 7h16.5M3.75 12h16.5M3.75 17h16.5" stroke="#1c1c1c" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     <a class="logo" data-leaf="Home" aria-label="Dylign home"><img src="assets/logo.svg" alt="Dylign"></a>
     <div class="m-right">
       <button class="icon-btn in-only" aria-label="Notifications">
@@ -579,11 +571,6 @@ function go(newPath){
   track.offsetWidth;                                                              // 新画出来的行先按「还没进来」的状态算一遍样式，标题才会从淡出态过渡进来
   panes.forEach((p,i)=>{ p.classList.toggle('cur', i===path.length); p.classList.toggle('prev', i<path.length); p.inert = i!==path.length; if(i===path.length && !back) p.scrollTop = 0; });
   /* 返回上一层：刚才点过的那一行还亮着，等这一层回到位再淡掉（和 iOS 列表一样，告诉用户是从哪一行进去的） */
-  if(!back && path.length && !document.querySelector('.no-anim')){              // 进下一级：各行逐行进场，每次重播；直达链接和复位不播
-    const cur = panes[path.length], rows = cur.querySelectorAll('.list .row'), card = cur.querySelector('.m-card');
-    rows.forEach((r,k)=>r.style.setProperty('--n', Math.min(k,8))); if(card) card.style.setProperty('--n', Math.min(rows.length,8));
-    cur.classList.remove('enter'); cur.offsetWidth; cur.classList.add('enter');
-  }
   if(back){ const cur = panes[path.length]; setTimeout(()=>cur.querySelectorAll('.picked').forEach(r=>r.classList.remove('picked')), 220); }
 }
 function resetMenu(){ clearTimeout(resetT); resetT = 0; mnav.classList.add('no-anim'); go([]); mnav.querySelectorAll('.picked,.pressed').forEach(r=>r.classList.remove('picked','pressed')); mnav.offsetWidth; mnav.classList.remove('no-anim'); }
