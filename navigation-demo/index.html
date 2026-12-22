@@ -375,7 +375,7 @@ const single = (src, name, pos='50% 50%') => ({kind:'single', src, title:name, t
 /* mimg：手机卡片 = 分类总览入口（View all）；只有一个子项时桌面、手机都用子项名 + 子项图 */
 /* 桌面子项列最后一项：分类总览入口，显示「View all」，读屏用完整名称 */
 const ARROW_INK = '<svg class="va-arr" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M16.25 10H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11.25 5L16.25 10L11.25 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const noAll = c => c.subs.length<2 || c.id==='promo' || c.id==='loc';  /* Marketing、Locations 没有总览页 */
+const noAll = c => c.subs.length<2 || ['pouches','boxes','promo','loc'].includes(c.id);  /* Custom Packaging 的分类、Marketing、Locations 没有分类页 */
 const viewAll = (t, c) => t.id==='cp' ? 'View all '+c.label.toLowerCase() : 'View all '+({snacks:'snack', markets:'market'}[c.id] || c.label.toLowerCase())+' packaging';
 const NAV = [
   {id:'cp', label:'Custom Packaging', type:'mega', imgH:225, mimg:allImg(A.mProducts,'Custom Packaging','View all packaging','All packaging','50% 45%'), cats:[
@@ -456,7 +456,7 @@ menu.innerHTML = NAV.map(t => {
   const h = Math.max(t.cats.length*36, t.imgH) + 32;
   return `<li class="top" data-id="${t.id}">${btn}
     <div class="panel mega" style="--h:${h}px;--i:0">
-      <ul class="cats"><li class="hl" aria-hidden="true"></li>${t.cats.map((c,i)=>`<li><a class="cat${i?'':' sel'}" tabindex="0" role="link" data-i="${i}"${t.id==='sol'?'':` data-cat="${esc(c.label)}"`}>${esc(c.label)}</a></li>`).join('')}</ul>
+      <ul class="cats"><li class="hl" aria-hidden="true"></li>${t.cats.map((c,i)=>`<li><a class="cat${i?'':' sel'}" tabindex="0" role="link" data-i="${i}"${t.id!=='ind'?'':` data-cat="${esc(c.label)}"`}>${esc(c.label)}</a></li>`).join('')}</ul>
       <div class="content">
         ${t.cats.map((c,i)=>`<ul class="subs${i?'':' on'}" data-i="${i}">${c.subs.map(s=>typeof s==='string'?`<li>${leaf(s)}</li>`:`<li>${leaf(s.label)}</li>`+s.kids.map(k=>`<li class="kid-li">${leaf(k,'kid')}</li>`).join('')).join('')}${noAll(c)?'':`<li class="va"><a tabindex="-1" role="link" data-leaf="${esc(viewAll(t,c))}" aria-label="${esc(viewAll(t,c))}">View all</a></li>`}</ul>`).join('')}
         <div class="shots">${t.cats.map((c,i)=>shotHTML(c,!i,false)).join('')}</div>
@@ -652,7 +652,7 @@ function follow(el){
   if(!showPage(key, true)) say('Demo：进入 ' + (el.dataset.cat ? key+' collection' : key));
 }
 document.addEventListener('click', e => { const el = e.target.closest('[data-leaf],[data-cat]'); if(el) follow(el); });
-/* Solutions 左侧没有总览页：点击只切换右侧 */
+/* Custom Packaging、Solutions 左侧没有分类页：点击只切换右侧 */
 document.addEventListener('click', e => { const c = e.target.closest('.cat:not([data-cat])'); if(c) selectCat(c.closest('.mega'), +c.dataset.i); });
 document.addEventListener('keydown', e => { if(e.key==='Enter' && e.target.matches('a[data-leaf],a[data-cat]')) e.target.click(); });
 function setAuth(out){ document.body.classList.toggle('out', out); }
