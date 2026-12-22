@@ -226,7 +226,7 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   .m-card .shot:hover img{transform:none}
   .m-card .shot .shade{display:none}
   .m-card .shot .cap{position:static;color:var(--ink)}
-  .m-card .shot .cap.story>span{font-size:14px;line-height:18px}
+  .m-card .shot .cap.story>span{font-size:14px;line-height:18px;text-wrap:balance}
   .m-card .shot .cap.story .arr{vertical-align:-6px}
   .m-card .shot .arr path{stroke:currentColor}
 
@@ -360,7 +360,7 @@ const A = {
   mPouches:'assets/m-pouches.jpg', mBoxes:'assets/m-boxes.jpg', mProducts:'assets/m-products.jpg', mIndustry:'assets/m-industry.jpg', mLocations:'assets/m-locations.jpg',
   mCandy:'assets/m-candy.jpg', mChocolate:'assets/m-chocolate.jpg', mCoffee:'assets/m-coffee.jpg', mSnack:'assets/m-snack.jpg', mFrozen:'assets/m-frozen-food.jpg', mTea:'assets/m-tea.jpg',
   mSkincare:'assets/m-skincare.jpg', mBakery:'assets/m-bakery.jpg', mMarkets:'assets/m-markets.jpg',
-  wine:'assets/p-wine.jpg', coffeebags:'assets/p-coffeebags.jpg', petcare:'assets/p-petcare.jpg', petfood:'assets/p-petfood.jpg', restaurant:'assets/p-restaurant.jpg'
+  wine:'assets/p-wine.jpg', coffeebags:'assets/p-coffeebags.jpg', petcare:'assets/p-petcare.jpg', dogfoodbags:'assets/p-dogfoodbags.jpg', restaurant:'assets/p-restaurant.jpg'
 };
 /* img.kind: final = 稿里已有的图（字已在图上）; story = 线上客户故事图（品牌 + 包装）; product = 线上商品图; missing = 暂无对应客户故事 */
 const packPhrase = p => ({'PR Box':'PR boxes'})[p] || p.toLowerCase();
@@ -398,7 +398,7 @@ const NAV = [
     {id:'skincare', label:'Skincare', subs:['Serum Boxes','Lipstick Boxes'], img:story(A.kook,'KOOK','Boxes','55% 50%'), mimg:indImg(A.mSkincare,'Skincare')},
     {id:'bakery', label:'Bakery', subs:['Bakery Boxes','Cake Boxes','Cinnamon Roll Boxes','Cookie Bags','Cookie Boxes','Cupcake Boxes','Donut Boxes','Pastry Bags'], img:story(A.bakingcoach,'The Baking Coach','Pouches','42% 50%'), mimg:indImg(A.mBakery,'Bakery')},
     {id:'petcare', label:'Pet Care', subs:['Dog Soap Boxes'], img:explore(A.dogsoap,'Dog Soap Boxes')},
-    {id:'petfood', label:'Pet Food', subs:['Dog Food Bags','Dog Treat Bags','Pet Food Boxes'], img:explore(A.petfood,'Dog Food Bags','52% 50%')},
+    {id:'petfood', label:'Pet Food', subs:['Dog Food Bags','Dog Treat Bags','Pet Food Boxes'], img:explore(A.dogfoodbags,'Dog Food Bags','46% 50%')},
     {id:'restaurant', label:'Restaurant', subs:['Burger Boxes','French Fry Boxes','Hot Dog Boxes','Restaurant Paper Bags','Greaseproof Paper','Taco Boxes','Takeout Boxes'], img:explore(A.restaurant,'Restaurant Paper Bags','38% 50%')}
   ]},
   /* Solutions（12/21 和 Lucas 确认）：GTM 导向的页面。Marketing（原 Markets，slug 仍是 markets）、Locations（州 + 城市；城市缩进挂在州下面）。都没有总览页，所以没有 View all */
