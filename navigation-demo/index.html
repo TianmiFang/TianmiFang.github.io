@@ -170,22 +170,19 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   .m-header .logo{position:absolute;left:50%;top:12px;width:64px;height:24px;transform:translateX(-50%)}
   .m-right{display:flex;gap:16px;align-items:center}
   .burger{width:24px;height:24px;position:relative}
-  .burger i{position:absolute;left:3px;right:3px;height:1.6px;background:var(--ink);border-radius:1px;transition:transform .22s var(--ease),opacity .15s}
+  .burger i{position:absolute;left:3px;right:3px;height:1.6px;background:var(--ink);border-radius:1px}   /* 不变形成 X：关闭按钮在菜单右上角，和汉堡不在同一个位置，原地变 X 只会被菜单盖住，关闭时又露出来变回去 */
   .burger i:nth-child(1){top:6px}.burger i:nth-child(2){top:11.2px}.burger i:nth-child(3){top:16.4px}
-  body.menu-open .burger i:nth-child(1){transform:translateY(5.2px) rotate(45deg)}
-  body.menu-open .burger i:nth-child(2){opacity:0}
-  body.menu-open .burger i:nth-child(3){transform:translateY(-5.2px) rotate(-45deg)}
   .m-promo{display:flex;align-items:center;justify-content:center;gap:12px;height:32px;background:var(--ink);color:#fff;font-size:12px;line-height:16px;font-weight:600}
   .m-promo u{text-underline-offset:2px}
   body.menu-open{overflow:hidden}
 
-  /* 打开：整屏淡入，一级各行依次上浮到位；关闭只淡出，比打开快 */
-  .mnav{display:block;position:fixed;left:0;right:0;top:0;bottom:0;z-index:80;background:#fff;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s}
-  body.menu-open .mnav{opacity:1;visibility:visible;transition:opacity .24s ease,visibility 0s}
+  /* 打开：白底从页头往下展开（不透明，不和页面文字叠在一起），一级各行跟着从上往下落位；关闭：往上收回页头，比打开快。汉堡按钮全程不变 */
+  .mnav{display:block;position:fixed;left:0;right:0;top:0;bottom:0;z-index:80;background:#fff;overflow:hidden;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .3s cubic-bezier(.4,0,.2,1),visibility 0s linear .3s}
+  body.menu-open .mnav{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .5s var(--push),visibility 0s}
   .mnav::before{content:"";position:absolute;left:0;right:0;top:52px;height:1px;background:var(--line);z-index:3}   /* 顶栏下面的线固定不动，换级时不跟着滑 */
-  @keyframes m-rise{from{opacity:0;transform:translateY(12px)}}
-  body.menu-open .l1 .row{animation:m-rise .55s var(--soft) backwards}
-  body.menu-open .l1 .row:nth-child(1){animation-delay:.04s}body.menu-open .l1 .row:nth-child(2){animation-delay:.07s}body.menu-open .l1 .row:nth-child(3){animation-delay:.1s}body.menu-open .l1 .row:nth-child(4){animation-delay:.13s}body.menu-open .l1 .row:nth-child(5){animation-delay:.16s}body.menu-open .l1 .row:nth-child(6){animation-delay:.19s}body.menu-open .l1 .row:nth-child(n+7){animation-delay:.22s}
+  @keyframes m-rise{from{opacity:0;transform:translateY(-8px)}}   /* 菜单从页头往下出现，各行也从上往下落位 */
+  body.menu-open .l1 .row{animation:m-rise .4s var(--soft) backwards}
+  body.menu-open .l1 .row:nth-child(1){animation-delay:.06s}body.menu-open .l1 .row:nth-child(2){animation-delay:.085s}body.menu-open .l1 .row:nth-child(3){animation-delay:.11s}body.menu-open .l1 .row:nth-child(4){animation-delay:.135s}body.menu-open .l1 .row:nth-child(5){animation-delay:.16s}body.menu-open .l1 .row:nth-child(6){animation-delay:.185s}body.menu-open .l1 .row:nth-child(n+7){animation-delay:.21s}
   /* 换级：三层叠放。新一层从右边推入盖住上一层，上一层同时往左退一小段并淡出；返回时反过来 */
   .track{position:relative;height:100%}
   .pane{position:absolute;inset:0;background:#fff;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;transform:translate3d(100%,0,0);transition:transform .46s var(--push),opacity .28s ease}   /* 不在当前层的两层靠 inert 屏蔽，不用 visibility：菜单关着时子元素不能自己变回可见 */
@@ -197,11 +194,10 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   /* 返回标题不跟着整层滑：用反向位移抵掉，留在原位只做淡入淡出（上一层标题淡出、这一层淡入），不会滑到右上角的 X 下面 */
   .pane.cur .back{transform:none;opacity:1;transition:transform .46s var(--push),opacity .26s ease .1s}
   .pane.prev .back{transform:translate3d(26%,0,0)}
-  /* 进下一级：整层推入的同时，各行从右边逐行跟进来，一行比一行稍晚；推荐卡片最后浮上来。返回不逐行，直接回到位 */
-  @keyframes m-in{from{opacity:0;transform:translate3d(28px,0,0)}}
-  @keyframes m-card-in{from{opacity:0;transform:translate3d(0,14px,0)}}
-  .pane.enter .list .row{animation:m-in .52s var(--soft) calc(.07s + var(--n,0) * .032s) backwards}
-  .pane.enter .m-card{animation:m-card-in .6s var(--soft) calc(.14s + var(--n,0) * .032s) backwards}
+  /* 进下一级：整层作为一整块推入，各行不再各自位移（两种位移叠在一起会抖）；只做从上到下的逐行显现，推荐卡片最后显现。返回不逐行 */
+  @keyframes m-in{from{opacity:0}}
+  .pane.enter .list .row{animation:m-in .36s ease calc(.08s + var(--n,0) * .024s) backwards}
+  .pane.enter .m-card{animation:m-in .42s ease calc(.12s + var(--n,0) * .024s) backwards}
   .list{flex:none;padding:12px 0 0}
   .list .row.va{justify-content:flex-start;gap:4px}
   /* 点击态按 Figma「点击颜色」：整行通栏 #F7F7F7，文字和箭头不变色。按下立刻出现，松手后淡出 */
@@ -459,8 +455,9 @@ menu.innerHTML = NAV.map(t => {
 }).join('');
 
 const T = {open:120, close:220, switchAim:280, switchFast:60};   // 防误触时间，见 PRD 12/14 更新第 2 节
-let openEl=null, openT=0, closeT=0, lastPointer='mouse', shotZ=1;
-addEventListener('pointerdown', e => lastPointer = e.pointerType, true);
+let openEl=null, openT=0, closeT=0, lastPointer='mouse', shotZ=1, byKey=false;
+addEventListener('pointerdown', e => { lastPointer = e.pointerType; byKey = false; }, true);
+addEventListener('keydown', () => byKey = true, true);                    // 只有键盘操作才把焦点（和焦点框）还给汉堡按钮
 
 function selectCat(mega, i, instant){
   if(instant){ mega.classList.add('no-anim'); }
@@ -550,7 +547,7 @@ menu.querySelectorAll('.top').forEach(el => {
   $('.content', mega).addEventListener('pointerenter', () => clearTimeout(swT));
   cats.addEventListener('pointerleave', () => { vx=vy=0; });
 });
-addEventListener('keydown', e => { if(e.key==='Escape'){ if(openEl){ const b=$('.top-btn',openEl); shutTop(openEl); b.focus(); } if(document.body.classList.contains('menu-open')) setMenu(false); } });
+addEventListener('keydown', e => { if(e.key==='Escape'){ if(openEl){ const b=$('.top-btn',openEl); shutTop(openEl); b.focus(); } if(document.body.classList.contains('menu-open')){ setMenu(false); burger.focus(); } } });
 addEventListener('pointerdown', e => { if(openEl && !openEl.contains(e.target)) shutTop(openEl); });
 menu.addEventListener('focusout', e => { if(openEl && !openEl.contains(e.relatedTarget) && e.relatedTarget) shutTop(openEl); });
 
@@ -594,7 +591,7 @@ function setMenu(on){
   if(on && resetT) resetMenu();
   document.body.classList.toggle('menu-open', on);
   burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on?'Close menu':'Menu');
-  if(!on){ clearTimeout(resetT); resetT = setTimeout(resetMenu, 220); }        // 淡出结束后再回到一级，关闭过程中内容不跳
+  if(!on){ clearTimeout(resetT); resetT = setTimeout(resetMenu, 320); }        // 淡出结束后再回到一级，关闭过程中内容不跳
 }
 /* 按下反馈：手指一碰到就亮，滑走或取消就灭；点成功的那一行保持到换级结束 */
 let pressEl = null;
@@ -606,7 +603,7 @@ mnav.addEventListener('pointerdown', e => {
 });
 ['pointerup','pointercancel','pointerleave'].forEach(ev => mnav.addEventListener(ev, () => setTimeout(release, 0)));
 mnav.addEventListener('scroll', release, true);
-document.getElementById('mclose').addEventListener('click', () => { setMenu(false); burger.focus(); });
+document.getElementById('mclose').addEventListener('click', () => { setMenu(false); if(byKey) burger.focus(); else if(document.activeElement) document.activeElement.blur(); });
 burger.addEventListener('click', () => { setMenu(!document.body.classList.contains('menu-open')); lockUntil = 0; });
 mnav.addEventListener('click', e => {
   if(performance.now() < lockUntil){ e.stopPropagation(); return; }
