@@ -72,7 +72,8 @@ body:not(.out) .out-only{display:none}
 .simple a{display:flex;align-items:center;height:36px;font-size:16px;line-height:24px}
 .simple a{margin:0 -24px;padding:0 24px;border-radius:0;transition:color .12s,background-color .12s}
 .simple a:hover,.simple a:focus-visible{color:var(--green);background:var(--tint)}
-.simple a.kid{padding-left:16px;color:#5c5c5c}
+.simple a.kid{padding-left:16px;font-size:14px;line-height:18px}
+.simple a.kid + a:not(.kid){margin-top:12px}
 
 
 /* two level */
@@ -91,7 +92,8 @@ body:not(.out) .out-only{display:none}
 .subs.in li{animation:sub-in .5s var(--soft) calc(.11s + var(--n,0) * .035s) backwards}
 .subs a{display:flex;align-items:center;height:36px;font-size:16px;line-height:24px;transition:color .12s}
 .subs a:hover,.subs a:focus-visible{color:var(--green)}
-.subs a.kid{padding-left:16px;color:#5c5c5c}
+.subs a.kid{padding-left:16px;font-size:14px;line-height:18px}
+.subs li.kid-li + li:not(.kid-li){margin-top:12px}
 .subs li.va .va-arr{margin-left:4px;transition:transform .3s var(--ease)}
 .subs li.va a:hover .va-arr{transform:translateX(3px)}
 .shots{position:absolute;right:16px;top:16px;width:300px;height:232px;border-radius:12px;overflow:hidden;background:var(--warm)}
@@ -209,7 +211,8 @@ body.menu-open .page-live,body.embed .page-live{display:none}
   /* 点击态按 Figma「点击颜色」：整行通栏 #F7F7F7，文字和箭头不变色。按下立刻出现，松手后淡出 */
   .mnav .row{flex:none;display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;padding:0 20px;font-size:16px;line-height:24px;text-align:left;background-color:rgba(247,247,247,0);transition:background-color .36s ease}
   .mnav .row.pressed,.mnav .row.picked{background-color:#f7f7f7;transition:none}
-  .mnav .row.kid{padding-left:36px;color:#5c5c5c}
+  .mnav .row.kid{padding-left:36px;font-size:14px;line-height:18px}
+  .mnav .row.kid + .row:not(.kid){margin-top:12px}
   .pane.cur .back.pressed,.m-close.pressed{opacity:.45;transition:none}
   .row svg path,.back svg path,.m-close svg path{stroke:currentColor}
   /* 推荐卡片按 Figma 12.20 设计师画板（Snacks 那张，12/21 评论确认）：描边圆角卡片，上面没有分割线 */
@@ -455,7 +458,7 @@ menu.innerHTML = NAV.map(t => {
     <div class="panel mega" style="--h:${h}px;--i:0">
       <ul class="cats"><li class="hl" aria-hidden="true"></li>${t.cats.map((c,i)=>`<li><a class="cat${i?'':' sel'}" tabindex="0" role="link" data-i="${i}"${t.id==='sol'?'':` data-cat="${esc(c.label)}"`}>${esc(c.label)}</a></li>`).join('')}</ul>
       <div class="content">
-        ${t.cats.map((c,i)=>`<ul class="subs${i?'':' on'}" data-i="${i}">${c.subs.map(s=>typeof s==='string'?`<li>${leaf(s)}</li>`:`<li>${leaf(s.label)}</li>`+s.kids.map(k=>`<li>${leaf(k,'kid')}</li>`).join('')).join('')}${noAll(c)?'':`<li class="va"><a tabindex="-1" role="link" data-leaf="${esc(viewAll(t,c))}" aria-label="${esc(viewAll(t,c))}">View all</a></li>`}</ul>`).join('')}
+        ${t.cats.map((c,i)=>`<ul class="subs${i?'':' on'}" data-i="${i}">${c.subs.map(s=>typeof s==='string'?`<li>${leaf(s)}</li>`:`<li>${leaf(s.label)}</li>`+s.kids.map(k=>`<li class="kid-li">${leaf(k,'kid')}</li>`).join('')).join('')}${noAll(c)?'':`<li class="va"><a tabindex="-1" role="link" data-leaf="${esc(viewAll(t,c))}" aria-label="${esc(viewAll(t,c))}">View all</a></li>`}</ul>`).join('')}
         <div class="shots">${t.cats.map((c,i)=>shotHTML(c,!i,false)).join('')}</div>
       </div>
     </div></li>`;
