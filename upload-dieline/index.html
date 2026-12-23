@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <link rel="icon" href="data:,"><title>Upload dieline · Landing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -373,97 +372,1006 @@ small{font-size:14px;line-height:20px;color:var(--muted)}
 .pouchArt .body{filter:drop-shadow(0 2px 3px #233b2214) drop-shadow(0 9px 10px #233b221f)}
 .pouchArt .tag{filter:drop-shadow(0 1px 1.5px #5a2a0c1a) drop-shadow(0 5px 7px #5a2a0c1f)}
 
-/* ===== homepage modules: order steps, price + stories, brand wall (12/22) ===== */
-.hp-order{margin-block:var(--section)}
-.hp-orderGrid{display:grid;grid-template-columns:minmax(0,592fr) minmax(0,464fr);column-gap:clamp(40px,10vw,144px);align-items:center}
-.hp-list{margin-top:32px}
-.hp-it{display:grid;grid-template-columns:76px minmax(0,1fr);width:100%;padding:0 24px;border-radius:12px;text-align:left;font-size:20px;line-height:28px;-webkit-tap-highlight-color:transparent}
-.hp-it .b{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
-.hp-it .n{padding:16px 0}
-.hp-it b{display:block;font-weight:400}
-.hp-it .d{display:none;font-size:16px;line-height:24px;margin-top:8px;text-wrap:pretty}
-.hp-it.on{background:#f9f8f7;padding-block:8px;margin-block:12px}
-.hp-it.on:first-child{margin-top:0}
-.hp-it.on .b{border-color:transparent}
-.hp-it.on .n,.hp-it.on b{font-size:24px;line-height:32px;font-weight:700}
-.hp-it.on .d{display:block}
-.hp-sample{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1;background:#eee9e1}
-.hp-sample img{display:block;width:100%;height:100%;object-fit:cover}
-.hp-sample div{position:absolute;inset:auto 0 0 0;padding:80px 24px 24px;color:#fff;background:linear-gradient(to top,rgba(28,28,28,.72),rgba(28,28,28,0))}
-.hp-sample h3{color:#fff}
-.hp-sample p{margin-top:4px;text-wrap:pretty}
-
-.hp-save{background:#f9f8f7}
-.hp-saveGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,552px);column-gap:var(--gap);align-items:center;padding-block:80px}
-.hp-saveCopy>p{margin-top:16px;max-width:52ch;text-wrap:pretty}
-.hp-stats{display:flex;margin:40px 0 32px}
-.hp-stats>div+div{margin-left:24px;padding-left:24px;border-left:1px solid var(--line)}
-.hp-stats small{display:block;font-size:14px;line-height:20px;color:var(--ink)}
-.hp-stats p{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
-.hp-stats b{font-size:60px;line-height:66px;font-weight:900;color:var(--green);letter-spacing:-.02em}
-.hp-stats span{font-size:14px;line-height:20px}
-.hp-voice{position:relative;height:404px}
-.hp-photo{position:absolute;right:0;top:0;width:322px;height:322px;border-radius:12px;overflow:hidden;background:#eee9e1}
-.hp-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-.hp-quote{position:absolute;left:0;bottom:0;width:398px;max-width:100%;min-height:170px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;transition:opacity .25s}
-.hp-voice.sw .hp-photo img,.hp-voice.sw blockquote,.hp-voice.sw figcaption{opacity:0}
-.hp-quote blockquote{font-size:20px;line-height:28px;font-weight:600;text-wrap:pretty;transition:opacity .25s}
-.hp-quote figcaption{margin-top:8px;padding-right:80px;transition:opacity .25s}
-.hp-nav{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
-.hp-nav button{width:32px;height:32px;border-radius:8px;display:grid;place-items:center}
-.hp-nav button:before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateX(-2px) rotate(-45deg)}
-.hp-nav button:first-child:before{transform:translateX(2px) rotate(135deg)}
-@media(hover:hover){.hp-nav button:hover{background:#f4f4f4}.hp-it:hover b{color:var(--green)}.hp-it.on:hover b{color:inherit}.hp-more:hover{color:var(--green)}}
-
-.hp-wall{margin-block:var(--section);text-align:center;overflow:hidden}
-.hp-wall h2{padding-inline:var(--gutter)}
-.hp-rows{margin-top:40px;display:grid;gap:12px}
-.hp-row{display:flex;width:max-content;animation:hp-slide 70s linear infinite}
-.hp-row:nth-child(2){animation-duration:84s;animation-direction:reverse}
-.hp-row:nth-child(3){animation-duration:76s}
-.hp-rows:hover .hp-row{animation-play-state:paused}
-.hp-row ul{display:flex;gap:12px;padding-right:12px;list-style:none}
-.hp-row li{position:relative;width:220px;height:125px;border-radius:12px;overflow:hidden;background:#eee9e1}
-.hp-row img{display:block;width:100%;height:100%;object-fit:cover}
-.hp-row span{position:absolute;inset:auto 0 0 0;padding:32px 8px 8px;color:#fff;font-size:20px;line-height:28px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(to top,rgba(28,28,28,.6),rgba(28,28,28,0))}
-@keyframes hp-slide{to{transform:translateX(-50%)}}
-.hp-more{display:inline-flex;align-items:center;gap:8px;margin-top:32px;font-size:20px;line-height:28px;font-weight:600}
-a.hp-more[href]:hover{text-decoration:none}
-@media(prefers-reduced-motion:reduce){.hp-row{animation:none}}
-
-@media(max-width:1199px){
- .hp-orderGrid{column-gap:40px}
- .hp-saveGrid{grid-template-columns:1fr;row-gap:40px;padding-block:60px}
- .hp-voice{max-width:552px}
+/* ===== homepage modules, from the site source (origin/master 49a7d75, 2026-12-19) ===== */
+.homepage{--color-site-action:#195c21;--color-site-action-hover:#407d47;--color-site-action-pressed:#093f10;--color-site-surface:#f9f8f7;--color-site-panel:#fff;--color-site-border:#e8e8e8;--color-site-text:#1c1c1c;--radius-component-sm:8px;--font-sans:Roboto,Arial,sans-serif;
+ --customer-type-h1:700 44px/52px var(--font-sans);--customer-type-label-md:600 16px/24px var(--font-sans)}
+.customer-type-h1{font:var(--customer-type-h1);letter-spacing:0}
+.customer-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:8px;cursor:pointer;font:var(--customer-type-label-md);letter-spacing:0;text-align:center;text-decoration:none;transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease;min-height:40px;padding:0 24px}
+.customer-button--primary{background-color:var(--color-site-action);color:var(--color-site-panel)}
+.customer-button--primary:hover{background-color:var(--color-site-action-hover)}
+.customer-button--primary:active{background-color:var(--color-site-action-pressed)}
+.customer-button:focus-visible{outline:2px solid var(--color-site-action);outline-offset:1px}
+.customer-text-button{display:inline-flex;align-items:center;gap:8px;color:var(--color-site-text);font-size:16px;line-height:24px;font-weight:600}
+.customer-text-button--large{font-size:20px;line-height:28px}
+.customer-text-button--small{font-size:14px;line-height:18px;font-weight:700}
+.home-text-arrow{display:inline-block;width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20width%3D%2214%22%20height%3D%2211.5%22%20viewBox%3D%220%200%2014%2011.5%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M13.25%205.75H0.75%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%231C1C1C%22%2F%3E%3Cpath%20d%3D%22M8.25%200.75L13.25%205.75L8.25%2010.75%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%231C1C1C%22%2F%3E%3C%2Fsvg%3E") center/14px 11.5px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20width%3D%2214%22%20height%3D%2211.5%22%20viewBox%3D%220%200%2014%2011.5%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M13.25%205.75H0.75%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%231C1C1C%22%2F%3E%3Cpath%20d%3D%22M8.25%200.75L13.25%205.75L8.25%2010.75%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%231C1C1C%22%2F%3E%3C%2Fsvg%3E") center/14px 11.5px no-repeat}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.scrollbar-none{scrollbar-width:none}.scrollbar-none::-webkit-scrollbar{display:none}
+.home-band {
+  padding-block: 32px;
 }
-@media(max-width:767px){
- .hp-orderGrid{grid-template-columns:1fr;row-gap:32px}
- .hp-list{margin-top:24px}
- .hp-it{grid-template-columns:44px minmax(0,1fr);padding:0 16px;font-size:16px;line-height:24px}
- .hp-it.on .n,.hp-it.on b{font-size:20px;line-height:28px}
- .hp-it .d{font-size:14px;line-height:20px;margin-top:4px}
- .hp-sample{aspect-ratio:4/3}
- .hp-sample div{padding:60px 16px 16px}
- .hp-sample p{font-size:14px;line-height:20px}
- .hp-saveGrid{padding-block:48px;row-gap:32px}
- .hp-saveCopy>p{margin-top:12px}
- .hp-stats{margin:24px 0}
- .hp-stats>div+div{margin-left:16px;padding-left:16px}
- .hp-stats p{flex-direction:column;gap:0;align-items:flex-start;white-space:normal}
- .hp-stats b{font-size:44px;line-height:52px}
- .hp-saveCopy .btn{width:100%}
- .hp-voice{height:auto;padding-top:calc(60% - 24px)}
- .hp-photo{width:60%;height:auto;aspect-ratio:1}
- .hp-quote{position:relative;width:calc(100% - 40px);min-height:0;padding:16px}
- .hp-quote blockquote{font-size:16px;line-height:24px}
- .hp-quote figcaption{font-size:14px;line-height:20px;padding-right:80px}
- .hp-nav{right:8px;bottom:8px}
- .hp-rows{margin-top:24px;gap:8px}
- .hp-row ul{gap:8px;padding-right:8px}
- .hp-row li{width:160px;height:91px;border-radius:8px}
- .hp-row span{font-size:14px;line-height:20px;padding:24px 8px 8px}
- .hp-more{margin-top:24px;font-size:16px;line-height:24px}
+.home-container {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+  padding-inline: 20px;
 }
+.home-container.home-wide {
+  width: min(100%, 1440px);
+}
+.home-heading {
+  margin: 0;
+}
+.home-text-link {
+  color: inherit;
+  transition: color 160ms;
+}
+.homepage a:is(:hover, :focus-visible) .home-text-link,
+.homepage a.home-text-link:is(:hover, :focus-visible) {
+  color: var(--color-site-action);
+}
+.homepage a:active .home-text-link,
+.homepage a.home-text-link:active {
+  color: var(--color-site-action-pressed);
+}
+.homepage a.home-text-link:focus-visible,
+.home-material a:focus-visible,
+.home-industries > div > a.home-desktop-label:focus-visible {
+  outline: 2px solid var(--color-site-action);
+  outline-offset: 3px;
+}
+.homepage .home-desktop-label {
+  display: none;
+}
+@media (width < 768px){
+.homepage .home-hero-actions .customer-button,
+  .homepage .home-button,
+  .homepage .home-founder .customer-button {
+    font-size: 16px;
+    line-height: 24px;
+  }
+.homepage .home-button {
+    width: 180px;
+  }
+.homepage .holiday-home-cta,
+  .homepage .home-faq .home-text-link,
+  .homepage #sample .home-text-link,
+  .homepage .home-material-copy .home-text-link,
+  .homepage .home-stories > .home-text-link {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18px;
+  }
+.home-testimonial-quote figcaption .home-testimonial-fade {
+    align-self: stretch;
+    text-align: right;
+  }
+.home-faq-grid .home-desktop-label {
+    display: inline-flex;
+    order: 1;
+    justify-self: center;
+  }
+.homepage .home-affordability-stats p {
+    line-height: 16px;
+  }
+}
+.home-affordability {
+  background: var(--color-site-surface);
+}
+.home-affordability-grid {
+  display: grid;
+  align-items: center;
+  gap: 32px;
+}
+.home-affordability-copy {
+  text-align: center;
+}
+.home-affordability-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 32px auto;
+  text-align: left;
+}
+.home-affordability-stats p,
+.home-affordability-stats div > div {
+  font-size: 12px;
+  line-height: 18px;
+}
+.home-affordability-stats div > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.home-number {
+  display: inline-flex;
+  color: var(--color-site-action);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.home-number-digits,
+.home-number-window {
+  display: inline-flex;
+  align-items: flex-start;
+}
+.home-number-window {
+  height: 1em;
+  overflow: hidden;
+}
+.home-number-strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(var(--number-travel));
+}
+.home-number[data-playing='true'] .home-number-strip {
+  animation: home-roll-number 850ms cubic-bezier(0.2, 0.85, 0.25, 1) var(--number-delay) both;
+}
+.home-testimonials {
+  --testimonial-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --testimonial-spring: cubic-bezier(0.3, 1.5, 0.45, 1);
+  position: relative;
+  min-width: 0;
+}
+.home-testimonial-photos {
+  --testimonial-front: translate(0, 0) rotate(0deg) scale(1);
+  --testimonial-left: translate(-7.32%, -2.04%) rotate(-7.27deg) scale(1.0333);
+  --testimonial-right: translate(0, 0) rotate(8.13deg) scale(1);
+  position: relative;
+  isolation: isolate;
+  width: 85%;
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+.home-testimonial-photos,
+.home-testimonial-quote {
+  touch-action: pan-y;
+}
+.home-testimonial-photo {
+  --photo-wash: 0.4;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 12px;
+  transform: var(--testimonial-right);
+  transition: transform 432ms var(--testimonial-spring);
+  user-select: none;
+}
+.home-testimonial-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid white;
+  border-radius: inherit;
+  object-fit: cover;
+  pointer-events: none;
+}
+.home-testimonial-photo::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: white;
+  opacity: var(--photo-wash);
+  transition: opacity 432ms ease;
+  pointer-events: none;
+  content: '';
+}
+.home-testimonial-photo[data-slot='0'] {
+  --photo-wash: 0;
+  z-index: 3;
+  transform: var(--testimonial-drag, var(--testimonial-front));
+}
+.home-testimonial-photo[data-slot='1'] {
+  --photo-wash: 0.3;
+  z-index: 2;
+  transform: var(--testimonial-left);
+}
+.home-testimonial-photo[data-slot='2'] {
+  z-index: 1;
+}
+.home-testimonial-photo[data-moving='true'],
+.home-testimonial-photos[data-dragging='true'] .home-testimonial-photo[data-slot='0'] {
+  transition: none;
+}
+.home-testimonial-pick {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.home-testimonial-photo:has(.home-testimonial-pick:is(:hover, :focus-visible)) {
+  --photo-wash: 0.12;
+}
+@media (prefers-reduced-motion: no-preference){
+.home-testimonials[data-entered='false'][data-switched='false'] .home-testimonial-photo {
+    transform: var(--testimonial-front);
+    transition: none;
+  }
+.home-testimonials[data-entered='true'][data-switched='false'] .home-testimonial-photo {
+    animation: home-testimonial-fan 800ms var(--testimonial-spring) backwards;
+  }
+}
+.home-testimonial-quote {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  margin: 24px 0 0;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  background: white;
+}
+.home-testimonial-fade {
+  display: grid;
+  min-width: 0;
+}
+.home-testimonial-fade > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 120ms ease,
+    visibility 0s 120ms;
+}
+.home-testimonial-fade > [aria-hidden='false'] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: none;
+}
+.home-testimonial-quote blockquote {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.home-testimonial-quote blockquote > span {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.home-testimonials[data-switched='true'] blockquote[aria-hidden='false'] > span {
+  animation: home-testimonial-reveal-word 360ms var(--testimonial-ease)
+    calc(130ms + var(--word-index) * 16ms) backwards;
+}
+.home-testimonials[data-switched='true'] .home-testimonial-fade > p[aria-hidden='false'] {
+  animation: home-testimonial-reveal-author 400ms var(--testimonial-ease) 340ms backwards;
+}
+.home-testimonial-quote figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 18px;
+}
+.home-testimonial-arrows {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.home-testimonial-arrows button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.home-testimonial-arrows button:enabled:hover {
+  color: var(--color-site-action);
+}
+.home-testimonial-arrows button:enabled:active {
+  color: var(--color-site-action-pressed);
+}
+.home-testimonial-arrows button:focus-visible {
+  outline: 2px solid var(--color-site-action);
+  outline-offset: 2px;
+}
+.home-testimonial-arrows button:disabled {
+  color: #89898c;
+  cursor: default;
+}
+.home-stories {
+  padding-inline: 0;
+  text-align: center;
+}
+@media (min-width: 768px){
+.home-benefits + .home-stories {
+    padding-block-start: 0;
+  }
+}
+.home-stories > h2 {
+  padding-inline: 20px;
+}
+.home-story-wall,
+.home-stories > .home-text-link {
+  margin-top: 20px;
+}
+.home-story-wall {
+  position: relative;
+}
+.home-story-rows {
+  display: grid;
+  gap: 8px;
+}
+.home-story-row {
+  --story-gap: 8px;
+  overflow: hidden;
+}
+.home-story-track {
+  display: flex;
+  width: max-content;
+  animation: home-story-loop var(--story-duration) linear infinite;
+}
+.home-story-track[data-reverse='true'] {
+  animation-direction: reverse;
+}
+.home-story-wall[data-paused='true'] .home-story-track {
+  animation-play-state: paused;
+}
+.home-story-group {
+  display: flex;
+  gap: var(--story-gap);
+  padding-inline-end: var(--story-gap);
+}
+.home-story-tile {
+  position: relative;
+  display: block;
+  width: 150px;
+  aspect-ratio: 220 / 125;
+  flex: none;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-site-surface);
+  color: white;
+  cursor: pointer;
+}
+.home-story-tile img,
+.home-industry-card img,
+.home-delivery-sample img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+.home-story-tile:hover img,
+.home-story-tile[aria-expanded='true'] img,
+.home-industry-card:is(:hover, :focus-visible) img {
+  transform: scale(1.05);
+}
+.home-story-tile span,
+.home-industry-card span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 16px 8px 8px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.68));
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+@media (max-width: 768px){
+.home-band.home-stories {
+    padding-block-end: 32px;
+  }
+.home-stories > h2 {
+    max-width: 360px;
+    margin-inline: auto;
+    font-size: 28px;
+    line-height: 36px;
+    text-wrap: balance;
+  }
+.home-story-row {
+    overflow-x: auto;
+  }
+.home-story-track {
+    animation: none;
+  }
+.home-story-tile {
+    aspect-ratio: 150 / 86;
+    border-radius: 8px;
+  }
+.home-story-tile:focus-visible {
+    outline: 2px solid var(--color-site-action);
+    outline-offset: -2px;
+  }
+.home-story-tile > span {
+    overflow: hidden;
+    padding: 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference){
+.home-story-row {
+    touch-action: pan-y pinch-zoom;
+  }
+.home-story-rows[data-story-entered='false'] .home-story-row {
+    opacity: 0;
+  }
+.home-story-rows[data-story-entered='true'] .home-story-row {
+    animation: home-story-row-enter 900ms ease var(--story-enter-delay, 0ms) both;
+  }
+.home-story-row[data-story-row='1'] {
+    --story-enter-delay: 120ms;
+  }
+.home-story-row[data-story-row='2'] {
+    --story-enter-delay: 240ms;
+  }
+.home-story-rows .home-story-row:focus-within {
+    --story-enter-opacity: 1;
+    opacity: 1;
+  }
+@keyframes home-story-row-enter {
+    from {
+      opacity: var(--story-enter-opacity, 0);
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+.home-story-rows::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: rgb(255 255 255 / 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms;
+  content: '';
+}
+.home-story-rows[data-preview='true']::after {
+  opacity: 1;
+}
+.home-story-preview {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100% - 32px), 387px);
+  max-height: calc(100% + 40px);
+  overflow: auto;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.12);
+  text-align: left;
+  animation: home-story-preview-in 220ms ease-out both;
+}
+.home-story-preview > img {
+  width: 100%;
+  max-height: 140px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.home-story-preview > div {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px 16px;
+}
+.home-story-preview h3 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.home-story-preview p {
+  font-size: 12px;
+  line-height: 16px;
+}
+.home-story-preview .home-text-link {
+  margin-top: 4px;
+}
+@media not all and (max-width: 768px){
+.home-story-wall,
+  .home-stories > .home-text-link {
+    margin-top: 32px;
+  }
+.home-story-rows {
+    gap: 12px;
+  }
+.home-story-row {
+    --story-gap: 12px;
+  }
+.home-story-tile {
+    width: 220px;
+  }
+.home-story-tile span {
+    padding: 24px 8px 12px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+.home-story-preview > img {
+    max-height: 290px;
+  }
+.home-story-preview h3 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+.home-story-preview p {
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+.home-delivery-grid {
+  display: grid;
+  gap: 24px;
+}
+.home-delivery .home-heading {
+  text-align: center;
+}
+.home-delivery .home-heading span {
+  display: block;
+}
+.home-delivery-list {
+  --home-delivery-duration: 130ms;
+  --home-delivery-transition: var(--home-delivery-duration) ease-out;
+}
+.home-delivery-steps {
+  display: grid;
+  padding: 0;
+  margin: 20px 0 0;
+  list-style: none;
+}
+.home-delivery-step-measurements {
+  display: none;
+}
+.home-delivery-step {
+  position: relative;
+  display: grid;
+  align-items: start;
+  transition:
+    padding-block var(--home-delivery-transition),
+    margin-block var(--home-delivery-transition),
+    background-color var(--home-delivery-transition);
+}
+.home-delivery-steps li::after {
+  position: absolute;
+  height: 1px;
+  background: var(--color-site-border);
+  content: '';
+  pointer-events: none;
+  transition: transform var(--home-delivery-transition);
+}
+.home-delivery-steps li[data-open='true']::after {
+  transform: translateY(16px);
+}
+.home-step-number,
+.home-step-title {
+  color: inherit;
+  font-weight: 400;
+  transition:
+    font-size var(--home-delivery-transition),
+    font-weight var(--home-delivery-transition),
+    line-height var(--home-delivery-transition);
+}
+.home-step-title {
+  display: block;
+  text-align: left;
+}
+.home-step-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--home-delivery-transition),
+    opacity var(--home-delivery-transition),
+    visibility 0s var(--home-delivery-duration);
+}
+.home-step-details > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.home-delivery-steps li[data-open='true'] .home-step-details {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.home-sample-intro h3 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.home-step-description,
+.home-sample-intro p {
+  padding-top: 8px;
+  font-size: 14px;
+  line-height: 18px;
+}
+@media (width < 768px){
+.home-delivery-step {
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+    border-radius: var(--radius-component-sm);
+  }
+.home-delivery-step:first-child[data-open='false'] {
+    grid-template-columns: 16px minmax(0, 1fr);
+    padding-block-start: 0;
+  }
+.home-delivery-steps li::after {
+    inset: auto 0 -0.5px 48px;
+  }
+.home-delivery-steps li:last-child::after {
+    inset-inline-start: 51px;
+  }
+.home-delivery-step[data-open='true'] {
+    grid-template-columns: 19px minmax(0, 1fr);
+    margin-block: 16px;
+    background: var(--color-site-surface);
+  }
+.home-delivery-step:first-child[data-open='true'] {
+    margin-block-start: 0;
+  }
+.home-step-number,
+  .home-step-title {
+    font-size: 16px;
+    line-height: 24px;
+  }
+.home-delivery-step:first-child[data-open='false'] .home-step-number {
+    align-self: start;
+    margin-block-start: 4px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+.home-delivery-step[data-open='true'] :is(.home-step-number, .home-step-title) {
+    font-weight: 700;
+  }
+.home-step-title::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+.home-step-title:focus-visible {
+    outline: 2px solid var(--color-site-action);
+    outline-offset: 3px;
+  }
+}
+.home-delivery-sample,
+.home-material {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-site-surface);
+  text-align: left;
+}
+.home-delivery-sample img {
+  display: block;
+  height: auto;
+  aspect-ratio: 1;
+}
+.home-sample-copy {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+.home-sample-copy .home-mobile-label {
+  line-height: 0;
+}
+.home-closing .home-heading {
+  width: min(100%, 702px);
+}
+@media (min-width: 768px){
+.homepage .home-desktop-label {
+    display: inline-flex;
+  }
+.homepage .home-mobile-label {
+    display: none;
+  }
+.home-band {
+    padding-block: clamp(40px, calc(9vw - 28px), 80px);
+  }
+.home-container {
+    padding-inline: 40px;
+  }
+.home-affordability-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.97fr);
+    gap: clamp(16px, 2.65vw, 32px);
+  }
+.home-affordability-copy {
+    text-align: left;
+  }
+.home-affordability-stats {
+    justify-content: flex-start;
+    gap: 24px;
+    margin-block: clamp(30px, 5.8vw, 82px) 32px;
+  }
+.home-affordability-stats > div + div {
+    padding-left: 24px;
+    border-left: 1px solid #e8e8e8;
+  }
+.home-affordability-stats p,
+  .home-affordability-stats div > div {
+    font-size: 14px;
+  }
+.home-number {
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+.home-number-digits {
+    min-height: 1.1em;
+    align-items: center;
+  }
+.home-number-strip {
+    line-height: 1;
+  }
+.home-testimonials {
+    padding-bottom: 60px;
+  }
+.home-testimonial-photos {
+    --testimonial-left: translate(-8.33%, -2.325%) rotate(-7.27deg) scale(1);
+    width: 56%;
+    margin-inline: auto 4%;
+  }
+.home-testimonial-quote {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: clamp(210px, 34vw, 398px);
+    gap: 12px;
+    padding: clamp(14px, 2vw, 24px);
+  }
+.home-testimonial-quote blockquote {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+  }
+.home-testimonial-quote figcaption {
+    flex-direction: row;
+    justify-content: space-between;
+    font-size: 16px;
+    line-height: 24px;
+  }
+@supports (width: 1cqw) {
+    .home-benefit {
+      --home-benefit-row-width: calc(100cqw - 2 * var(--home-benefit-gap));
+    }
+
+    .home-benefit-summary {
+      width: var(--home-benefit-narrow);
+    }
+
+    .home-benefit-image,
+    .home-benefit-copy {
+      width: var(--home-benefit-wide);
+    }
+  }
+.homepage a.home-benefit-desktop-link .home-text-link {
+    color: var(--color-site-panel);
+    white-space: nowrap;
+  }
+.home-delivery-grid {
+    grid-template-columns: minmax(0, 1.276fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(32px, 10vw, 144px);
+  }
+.home-delivery .home-heading {
+    text-align: left;
+  }
+.home-delivery-list {
+    --home-step-column-gap: clamp(20px, 3.34vw, 48px);
+    position: relative;
+    margin-top: 32px;
+  }
+.home-delivery-steps {
+    position: absolute;
+    inset: 0 0 auto;
+    gap: 0;
+    margin: 0;
+  }
+.home-delivery-step-measurements {
+    display: grid;
+    visibility: hidden;
+  }
+.home-delivery-step-measurements > div {
+    display: grid;
+    grid-area: 1 / 1;
+    align-content: start;
+  }
+.home-delivery-step {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: var(--home-step-column-gap);
+    padding: 16px 24px;
+    border-radius: 12px;
+  }
+.home-delivery-steps li::after {
+    inset: auto 0 0 calc(52px + var(--home-step-column-gap));
+  }
+.home-delivery-step[data-open='true'] {
+    margin-block: 16px;
+    padding-block: 24px;
+    background: var(--color-site-surface);
+  }
+.home-step-number,
+  .home-step-title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+.home-delivery-step[data-open='true'] .home-step-number,
+  .home-delivery-step[data-open='true'] .home-step-title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+  }
+.home-step-description,
+  .home-sample-intro p {
+    padding-top: 12px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+.home-sample-intro h3 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+.home-delivery-sample {
+    --home-sample-transition: 260ms ease-out;
+    position: relative;
+    color: white;
+  }
+.home-sample-copy {
+    position: absolute;
+    inset: auto 0 0;
+    min-height: 38.8%;
+    align-content: end;
+    padding: 24px;
+    background: linear-gradient(180deg, transparent 0.56%, rgb(0 0 0 / 0.8) 119%);
+  }
+.home-sample-copy .home-desktop-label {
+    position: absolute;
+    inset: auto 24px 24px;
+    display: inline-flex;
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+    text-align: center;
+  }
+.homepage .home-delivery-sample .home-desktop-label .home-text-link {
+    color: var(--color-site-panel);
+  }
+.home-sample-copy .home-desktop-label,
+  .home-sample-intro {
+    transition:
+      opacity var(--home-sample-transition),
+      visibility var(--home-sample-transition);
+  }
+.home-delivery-sample:is(:hover, :focus-visible) .home-sample-intro {
+    visibility: hidden;
+    opacity: 0;
+  }
+.home-delivery-sample:is(:hover, :focus-visible) .home-sample-copy .home-desktop-label {
+    visibility: visible;
+    opacity: 1;
+  }
+.home-delivery-sample img {
+    transition: transform var(--home-sample-transition);
+  }
+.home-delivery-sample:is(:hover, :focus-visible) img {
+    transform: scale(1.125);
+  }
+}
+@media (min-width: 768px) and (hover: none){
+.home-sample-copy .home-desktop-label {
+    position: static;
+    justify-content: start;
+    opacity: 1;
+    visibility: visible;
+  }
+.home-delivery-sample:is(:hover, :focus-visible) .home-sample-intro {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce){
+.home-benefit,
+  .home-benefit[data-expanded]::after,
+  .home-benefit[data-expanded]
+    :is(.home-benefit-image, .home-benefit-copy, .home-benefit-summary, .home-benefit-desktop-link),
+  .home-testimonial-photo,
+  .home-testimonial-photo::after,
+  .home-testimonial-fade > *,
+  .home-delivery-steps li,
+  .home-delivery-steps li::after,
+  .home-step-number,
+  .home-delivery-steps button,
+  .home-step-details,
+  .home-sample-copy .home-desktop-label,
+  .home-sample-intro,
+  .home-delivery-sample img,
+  .home-material-media img {
+    transition: none;
+  }
+.home-number[data-playing='true'] .home-number-strip,
+  .home-testimonials[data-switched='true'] blockquote[aria-hidden='false'] > span,
+  .home-testimonials[data-switched='true'] .home-testimonial-fade > p[aria-hidden='false'],
+  .home-story-track,
+  .home-dieline-art[data-seen='true'] {
+    animation: none;
+  }
+.home-testimonial-photo[data-slot='0'] {
+    transform: var(--testimonial-front);
+  }
+.home-story-row {
+    overflow-x: auto;
+  }
+.home-story-group[aria-hidden='true'],
+  .home-story-tile[aria-hidden='true'] {
+    display: none;
+  }
+.home-story-preview {
+    animation-duration: 1ms;
+  }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: reduce){
+.home-story-row {
+    overflow: visible;
+  }
+.home-story-track {
+    width: 100%;
+  }
+.home-story-group {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline-end: 0;
+  }
+}
+@keyframes home-roll-number {
+  from {
+    transform: translateY(0);
+  }
+}
+@keyframes home-testimonial-fan {
+  from {
+    transform: var(--testimonial-front);
+  }
+}
+@keyframes home-testimonial-reveal-word {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes home-testimonial-reveal-author {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes home-story-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes home-story-preview-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+/* landing-only adjustments: same content width as the other landing sections, no link underline, subtitle */
+.homepage .home-container{width:min(1320px,100% - 2*var(--gutter));padding-inline:0}
+.homepage a[href]:hover{text-decoration:none}
+.homepage .home-heading{letter-spacing:0}
+.homepage .home-delivery-sample{cursor:pointer}.homepage .home-delivery-step h3{font:inherit;color:inherit;margin:0}.homepage .home-sample-intro h3{color:inherit}
+.homepage .home-stories + .answers{margin-top:0}
+/* sample card hover: copy stays, CTA appears under it (as the homepage Get samples card) */
+@media (min-width:768px) and (hover:hover){.homepage .home-delivery-sample:is(:hover,:focus-visible) .home-sample-intro{visibility:visible;opacity:1}
+.homepage .home-sample-copy .home-desktop-label{position:static;justify-content:flex-start;max-height:0;margin-top:-16px;overflow:hidden;transition:max-height 260ms ease-out,margin-top 260ms ease-out,opacity 260ms ease-out,visibility 260ms}
+.homepage .home-delivery-sample:is(:hover,:focus-visible) .home-sample-copy .home-desktop-label{max-height:28px;margin-top:0}}
+@media (min-width:768px){.homepage .home-sample-copy{padding-top:60px;background:linear-gradient(180deg,transparent,rgb(0 0 0/.5) 40%,rgb(0 0 0/.78))}}
+@media (min-width:1200px){.homepage .home-number{font-size:60px}}
+.lp-sub{margin-top:16px;max-width:52ch;text-wrap:pretty}
+@media (width < 768px){.homepage .home-heading{font-size:28px;line-height:36px}.lp-sub{margin:12px auto 0;font-size:14px;line-height:20px}.homepage .home-stories > h2{padding-inline:var(--gutter)}}
 
 /* ===== nav + footer from navigation-demo ===== */
 .header,.mnav,.footer{--tint:#ebf5eb;--ease:cubic-bezier(.2,.7,.2,1);--out:cubic-bezier(.16,1,.3,1);--push:cubic-bezier(.32,.72,0,1);--soft:cubic-bezier(.25,.8,.3,1)}
@@ -739,7 +1647,7 @@ body:not(.out) .out-only{display:none}
   <div class="pane" id="p3"></div>
 </div></nav>
 
-<main>
+<main class="homepage">
 <div class="hero"><div class="wrap heroGrid">
 <div class="intro"><h1><span>Upload your dieline.</span> <span>Get your price.</span> <span>Order online.</span></h1>
 <p>Specs are detected from your dieline and can be customized as you need.</p>
@@ -950,7 +1858,7 @@ body:not(.out) .out-only{display:none}
       </div>
     </div>
     <div class="step">
-      <h3>See your price instantly</h3><p>Your price updates as you choose your options.</p>
+      <h3>See your price</h3><p>Your price updates as you choose your options.</p>
 
       <div class="tile priceArt" role="img" aria-label="A finished pouch with its price tag.">
         <svg class="pouchArt" viewBox="0 0 400 282" fill="none" aria-hidden="true">
@@ -993,7 +1901,7 @@ body:not(.out) .out-only{display:none}
   </div>
 </section>
 <section class="team"><div class="wrap teamInner">
-<div class="tcopy"><h2><span>Need something custom?</span> We’ll confirm your price within 24 hours.</h2>
+<div class="tcopy"><h2>Custom price within 24&nbsp;hours</h2>
 <p>Most files get a price right away. For a custom design, material, finish or add-on, our team reviews your file.</p></div>
 <div class="review">
   <div class="ring">
@@ -1012,53 +1920,62 @@ body:not(.out) .out-only{display:none}
   </ol>
 </div>
 </div></section>
-<section class="hp-order wrap">
- <div class="hp-orderGrid">
+<section class="home-band home-delivery" id="how-it-works">
+ <div class="home-container home-delivery-grid">
   <div>
-   <h2>From order to delivery in three steps</h2>
-   <div class="hp-list">
-    <button class="hp-it on" aria-expanded="true"><span class="n">01</span><span class="b"><b>Order online</b><span class="d">Check out with the price you see.</span></span></button>
-    <button class="hp-it" aria-expanded="false"><span class="n">02</span><span class="b"><b>Approve your proof</b><span class="d">We check your file and send a digital proof before production.</span></span></button>
-    <button class="hp-it" aria-expanded="false"><span class="n">03</span><span class="b"><b>Receive your packaging</b><span class="d">Bulk delivery takes 9–16 business&nbsp;days. You’ll see an estimated delivery date before you pay.</span></span></button>
+   <h2 class="home-heading customer-type-h1">From your file to delivery <span>in four steps</span></h2>
+   <div class="home-delivery-list">
+    <ol class="home-delivery-steps"><li class="home-delivery-step" data-open="true"><span aria-hidden="true" class="home-step-number">01</span><div><h3><button aria-controls="home-step-0" aria-expanded="true" class="home-step-title" type="button">Upload your dieline</button></h3><div aria-hidden="false" class="home-step-details" id="home-step-0"><div><p class="home-step-description">Your specs are filled in from your file. Customize them as you like.</p></div></div></div></li><li class="home-delivery-step" data-open="false"><span aria-hidden="true" class="home-step-number">02</span><div><h3><button aria-controls="home-step-1" aria-expanded="false" class="home-step-title" type="button">See your price</button></h3><div aria-hidden="true" class="home-step-details" id="home-step-1"><div><p class="home-step-description">Your price updates as you change options. Custom requests take up to 24&nbsp;hours.</p></div></div></div></li><li class="home-delivery-step" data-open="false"><span aria-hidden="true" class="home-step-number">03</span><div><h3><button aria-controls="home-step-2" aria-expanded="false" class="home-step-title" type="button">Approve your proof</button></h3><div aria-hidden="true" class="home-step-details" id="home-step-2"><div><p class="home-step-description">We review your design within 24&nbsp;hours and send a digital proof before production.</p></div></div></div></li><li class="home-delivery-step" data-open="false"><span aria-hidden="true" class="home-step-number">04</span><div><h3><button aria-controls="home-step-3" aria-expanded="false" class="home-step-title" type="button">Receive your packaging</button></h3><div aria-hidden="true" class="home-step-details" id="home-step-3"><div><p class="home-step-description">Samples in 11&nbsp;business&nbsp;days, bulk orders in 9–16. You’ll see your delivery date before you pay.</p></div></div></div></li></ol>
+    <div aria-hidden="true" class="home-delivery-step-measurements"><div><div class="home-delivery-step" data-open="true"><span class="home-step-number">01</span><div><span class="home-step-title">Upload your dieline</span><p class="home-step-description">Your specs are filled in from your file. Customize them as you like.</p></div></div><div class="home-delivery-step" data-open="false"><span class="home-step-number">02</span><div><span class="home-step-title">See your price</span></div></div><div class="home-delivery-step" data-open="false"><span class="home-step-number">03</span><div><span class="home-step-title">Approve your proof</span></div></div><div class="home-delivery-step" data-open="false"><span class="home-step-number">04</span><div><span class="home-step-title">Receive your packaging</span></div></div></div><div><div class="home-delivery-step" data-open="false"><span class="home-step-number">01</span><div><span class="home-step-title">Upload your dieline</span></div></div><div class="home-delivery-step" data-open="true"><span class="home-step-number">02</span><div><span class="home-step-title">See your price</span><p class="home-step-description">Your price updates as you change options. Custom requests take up to 24&nbsp;hours.</p></div></div><div class="home-delivery-step" data-open="false"><span class="home-step-number">03</span><div><span class="home-step-title">Approve your proof</span></div></div><div class="home-delivery-step" data-open="false"><span class="home-step-number">04</span><div><span class="home-step-title">Receive your packaging</span></div></div></div><div><div class="home-delivery-step" data-open="false"><span class="home-step-number">01</span><div><span class="home-step-title">Upload your dieline</span></div></div><div class="home-delivery-step" data-open="false"><span class="home-step-number">02</span><div><span class="home-step-title">See your price</span></div></div><div class="home-delivery-step" data-open="true"><span class="home-step-number">03</span><div><span class="home-step-title">Approve your proof</span><p class="home-step-description">We review your design within 24&nbsp;hours and send a digital proof before production.</p></div></div><div class="home-delivery-step" data-open="false"><span class="home-step-number">04</span><div><span class="home-step-title">Receive your packaging</span></div></div></div><div><div class="home-delivery-step" data-open="false"><span class="home-step-number">01</span><div><span class="home-step-title">Upload your dieline</span></div></div><div class="home-delivery-step" data-open="false"><span class="home-step-number">02</span><div><span class="home-step-title">See your price</span></div></div><div class="home-delivery-step" data-open="false"><span class="home-step-number">03</span><div><span class="home-step-title">Approve your proof</span></div></div><div class="home-delivery-step" data-open="true"><span class="home-step-number">04</span><div><span class="home-step-title">Receive your packaging</span><p class="home-step-description">Samples in 11&nbsp;business&nbsp;days, bulk orders in 9–16. You’ll see your delivery date before you pay.</p></div></div></div></div>
    </div>
   </div>
-  <div class="hp-sample">
-   <img src="hp/sample.jpg" alt="Printed sample pouches and boxes" loading="lazy" width="464" height="464">
-   <div><h3>Try a sample first</h3><p>Order a printed sample of your own design. See the print and feel the material before your bulk order.</p></div>
+  <a class="home-delivery-sample" href="#">
+   <img alt="Printed Dylign samples in three packaging formats" loading="lazy" src="hp/sample.jpg">
+   <div class="home-sample-copy">
+    <div class="home-sample-intro"><h3>Get samples in 11&nbsp;business&nbsp;days</h3><p>Bulk delivery in 9–16 business&nbsp;days.</p></div>
+    <span class="home-desktop-label"><span class="home-text-link customer-text-button customer-text-button--large">Upload dieline<span aria-hidden="true" class="home-text-arrow"></span></span></span>
+    <span class="home-mobile-label"><span class="home-text-link customer-text-button customer-text-button--small">Upload dieline<span aria-hidden="true" class="home-text-arrow"></span></span></span>
+   </div>
+  </a>
+ </div>
+</section>
+
+<section class="home-affordability home-band" aria-labelledby="home-affordability-heading">
+ <div class="home-container home-affordability-grid">
+  <div class="home-affordability-copy">
+   <h2 class="home-heading customer-type-h1" id="home-affordability-heading">Stop overpaying for packaging</h2>
+   <p class="lp-sub">Upload your dieline and see your price. Lower prices, lower minimums.</p>
+   <div class="home-affordability-stats">
+    <div><p>Prices</p><div><strong class="home-number" data-playing="false"><span class="sr-only">30%</span><span class="home-number-digits" aria-hidden="true"><span class="home-number-window"><span class="home-number-strip" style="--number-travel:-3em;--number-delay:0ms"><span>0</span><span>1</span><span>2</span><span>3</span></span></span><span class="home-number-window"><span class="home-number-strip" style="--number-travel:-4em;--number-delay:80ms"><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span>%</span></span></strong> below the market average</div></div>
+    <div><p>Start with</p><div><strong class="home-number" data-playing="false"><span class="sr-only">100</span><span class="home-number-digits" aria-hidden="true"><span class="home-number-window"><span class="home-number-strip" style="--number-travel:-3em;--number-delay:0ms"><span>8</span><span>9</span><span>0</span><span>1</span></span></span><span class="home-number-window"><span class="home-number-strip" style="--number-travel:-4em;--number-delay:80ms"><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="home-number-window"><span class="home-number-strip" style="--number-travel:-5em;--number-delay:160ms"><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span></span></strong> units</div></div>
+   </div>
+   <button class="home-button customer-button customer-button--primary" type="button">Upload dieline</button>
+  </div>
+  <div aria-label="Customer testimonials" class="home-testimonials" data-entered="false" data-switched="false" role="group" tabindex="-1">
+   <div class="home-testimonial-photos"><div class="home-testimonial-photo" data-index="0" data-moving="false" data-slot="0"><img alt="Gato founders Gabi and Tonya against a dark red backdrop" draggable="false" loading="lazy" src="hp/t-gato.jpg" data-alt="Gato founders Gabi and Tonya against a dark red backdrop"><button aria-label="Show next testimonial" class="home-testimonial-pick" type="button" hidden></button></div><div class="home-testimonial-photo" data-index="1" data-moving="false" data-slot="1"><img alt="" draggable="false" loading="lazy" src="hp/t-joon.jpg" data-alt="Joon Pistachio founders with their packaging"><button aria-label="Show next testimonial" class="home-testimonial-pick" type="button"></button></div><div class="home-testimonial-photo" data-index="2" data-moving="false" data-slot="2"><img alt="" draggable="false" loading="lazy" src="hp/t-phistik.jpg" data-alt="PHiSTiK founder with their packaging"><button aria-label="Show next testimonial" class="home-testimonial-pick" type="button"></button></div></div>
+   <figure class="home-testimonial-quote">
+    <div class="home-testimonial-fade"><blockquote aria-hidden="false"><span style="--word-index:0">“We</span> <span style="--word-index:1">recommend</span> <span style="--word-index:2">Dylign</span> <span style="--word-index:3">to</span> <span style="--word-index:4">every</span> <span style="--word-index:5">CPG</span> <span style="--word-index:6">founder</span> <span style="--word-index:7">we</span> <span style="--word-index:8">know.</span> <span style="--word-index:9">They’re</span> <span style="--word-index:10">incredibly</span> <span style="--word-index:11">easy</span> <span style="--word-index:12">to</span> <span style="--word-index:13">work</span> <span style="--word-index:14">with.”</span></blockquote><blockquote aria-hidden="true"><span style="--word-index:0">“It</span> <span style="--word-index:1">sets</span> <span style="--word-index:2">up</span> <span style="--word-index:3">in</span> <span style="--word-index:4">three</span> <span style="--word-index:5">minutes</span> <span style="--word-index:6">and</span> <span style="--word-index:7">holds</span> <span style="--word-index:8">a</span> <span style="--word-index:9">full</span> <span style="--word-index:10">load</span> <span style="--word-index:11">without</span> <span style="--word-index:12">bowing.”</span></blockquote><blockquote aria-hidden="true"><span style="--word-index:0">“The</span> <span style="--word-index:1">part</span> <span style="--word-index:2">we</span> <span style="--word-index:3">didn’t</span> <span style="--word-index:4">pay</span> <span style="--word-index:5">to</span> <span style="--word-index:6">print</span> <span style="--word-index:7">became</span> <span style="--word-index:8">the</span> <span style="--word-index:9">best</span> <span style="--word-index:10">feature</span> <span style="--word-index:11">on</span> <span style="--word-index:12">our</span> <span style="--word-index:13">packaging.”</span></blockquote></div>
+    <figcaption>
+     <div class="home-testimonial-fade"><p aria-hidden="false">— Gabi &amp; Tonya, Co-Founders of Gato</p><p aria-hidden="true">— Alex and Cody, Co-Founders of Joon Pistachio</p><p aria-hidden="true">— Serdar Sinaci, Founder of PHiSTiK</p></div>
+     <div class="home-testimonial-arrows"><button aria-label="Previous testimonial" disabled type="button"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M31 36L19 24L31 12" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button aria-label="Next testimonial" type="button"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M19 12L31 24L19 36" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </figcaption>
+   </figure>
   </div>
  </div>
 </section>
 
-<section class="hp-save"><div class="wrap hp-saveGrid">
- <div class="hp-saveCopy">
-  <h2>Stop overpaying for packaging</h2>
-  <p>Upload your dieline to see your price, then compare it with your current supplier.</p>
-  <div class="hp-stats">
-   <div><small>Prices</small><p><b>30%</b><span>below the market average</span></p></div>
-   <div><small>Start with</small><p><b>100</b><span>units</span></p></div>
-  </div>
-  <button class="btn">Upload dieline</button>
+<section class="home-band home-stories" id="about">
+ <h2 class="home-heading customer-type-h1">See what brands are making with Dylign</h2>
+ <div class="home-story-wall" data-paused="false">
+  <div class="home-story-rows" data-preview="false"><div class="home-story-row scrollbar-none" data-story-row="0"><div class="home-story-track" data-reverse="false" style="--story-duration:80s" data-tiles='<a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-beest.jpg"><span>BEEST</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-confusion.jpg"><span>Confusion Snacks</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-slowstreet.jpg"><span>Slow Street</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-nur.jpg"><span>NUR</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-tuyyo.jpg"><span>Tuyyo</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-toast.jpg"><span>Toast! Supplements</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-salon.jpg"><span>Salon Metropolitan</span></a>' data-n="7"></div></div><div class="home-story-row scrollbar-none" data-story-row="1"><div class="home-story-track" data-reverse="true" style="--story-duration:80s" data-tiles='<a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-bakingcoach.jpg"><span>The Baking Coach</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-bonetta.jpg"><span>Bonetta</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-gato.jpg"><span>Gato</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-joon.jpg"><span>Joon Pistachio</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-phistik.jpg"><span>PHiSTiK</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-goldholly.jpg"><span>Goldholly</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-seagems.jpg"><span>Seagems</span></a>' data-n="7"></div></div><div class="home-story-row scrollbar-none" data-story-row="2"><div class="home-story-track" data-reverse="false" style="--story-duration:80s" data-tiles='<a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-lebongarcon.jpg"><span>Le Bon Garçon</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-getgolden.jpg"><span>Get Golden</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-zuqueso.jpg"><span>Zuqueso Zuliano</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-kyunu.jpg"><span>Kyunu</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-kettlery.jpg"><span>Kettlery</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-uncracked.jpg"><span>UNCRACKED</span></a><a class="home-story-tile" href="https://dylign.com/stories" draggable="false"><img alt="" loading="lazy" src="hp/w-kook.jpg"><span>KOOK</span></a>' data-n="7"></div></div></div>
  </div>
- <div class="hp-voice" role="group" aria-label="Customer stories">
-  <div class="hp-photo"><img src="hp/t-gato.jpg" alt="Gato founders Gabi and Tonya" width="322" height="322"></div>
-  <figure class="hp-quote">
-   <blockquote>“We recommend Dylign to every CPG founder we know. They’re incredibly easy to work with.”</blockquote>
-   <figcaption>— Gabi &amp; Tonya, Co-Founders of Gato</figcaption>
-   <div class="hp-nav"><button aria-label="Previous story" data-d="-1"></button><button aria-label="Next story" data-d="1"></button></div>
-  </figure>
- </div>
-</div></section>
-
-<section class="hp-wall">
- <h2>See what brands are making with&nbsp;Dylign</h2>
- <div class="hp-rows"><div class="hp-row"><ul><li><img src="hp/w-beest.jpg" alt="" loading="lazy" width="220" height="125"><span>BEEST</span></li><li><img src="hp/w-confusion.jpg" alt="" loading="lazy" width="220" height="125"><span>Confusion Snacks</span></li><li><img src="hp/w-slowstreet.jpg" alt="" loading="lazy" width="220" height="125"><span>Slow Street</span></li><li><img src="hp/w-nur.jpg" alt="" loading="lazy" width="220" height="125"><span>NUR</span></li><li><img src="hp/w-tuyyo.jpg" alt="" loading="lazy" width="220" height="125"><span>Tuyyo</span></li><li><img src="hp/w-toast.jpg" alt="" loading="lazy" width="220" height="125"><span>Toast! Supplements</span></li><li><img src="hp/w-salon.jpg" alt="" loading="lazy" width="220" height="125"><span>Salon Metropolitan</span></li></ul><ul aria-hidden="true"><li><img src="hp/w-beest.jpg" alt="" loading="lazy" width="220" height="125"><span>BEEST</span></li><li><img src="hp/w-confusion.jpg" alt="" loading="lazy" width="220" height="125"><span>Confusion Snacks</span></li><li><img src="hp/w-slowstreet.jpg" alt="" loading="lazy" width="220" height="125"><span>Slow Street</span></li><li><img src="hp/w-nur.jpg" alt="" loading="lazy" width="220" height="125"><span>NUR</span></li><li><img src="hp/w-tuyyo.jpg" alt="" loading="lazy" width="220" height="125"><span>Tuyyo</span></li><li><img src="hp/w-toast.jpg" alt="" loading="lazy" width="220" height="125"><span>Toast! Supplements</span></li><li><img src="hp/w-salon.jpg" alt="" loading="lazy" width="220" height="125"><span>Salon Metropolitan</span></li></ul></div><div class="hp-row"><ul><li><img src="hp/w-bakingcoach.jpg" alt="" loading="lazy" width="220" height="125"><span>The Baking Coach</span></li><li><img src="hp/w-bonetta.jpg" alt="" loading="lazy" width="220" height="125"><span>Bonetta</span></li><li><img src="hp/w-gato.jpg" alt="" loading="lazy" width="220" height="125"><span>Gato</span></li><li><img src="hp/w-joon.jpg" alt="" loading="lazy" width="220" height="125"><span>Joon Pistachio</span></li><li><img src="hp/w-phistik.jpg" alt="" loading="lazy" width="220" height="125"><span>PHiSTiK</span></li><li><img src="hp/w-goldholly.jpg" alt="" loading="lazy" width="220" height="125"><span>Goldholly</span></li><li><img src="hp/w-seagems.jpg" alt="" loading="lazy" width="220" height="125"><span>Seagems</span></li></ul><ul aria-hidden="true"><li><img src="hp/w-bakingcoach.jpg" alt="" loading="lazy" width="220" height="125"><span>The Baking Coach</span></li><li><img src="hp/w-bonetta.jpg" alt="" loading="lazy" width="220" height="125"><span>Bonetta</span></li><li><img src="hp/w-gato.jpg" alt="" loading="lazy" width="220" height="125"><span>Gato</span></li><li><img src="hp/w-joon.jpg" alt="" loading="lazy" width="220" height="125"><span>Joon Pistachio</span></li><li><img src="hp/w-phistik.jpg" alt="" loading="lazy" width="220" height="125"><span>PHiSTiK</span></li><li><img src="hp/w-goldholly.jpg" alt="" loading="lazy" width="220" height="125"><span>Goldholly</span></li><li><img src="hp/w-seagems.jpg" alt="" loading="lazy" width="220" height="125"><span>Seagems</span></li></ul></div><div class="hp-row"><ul><li><img src="hp/w-lebongarcon.jpg" alt="" loading="lazy" width="220" height="125"><span>Le Bon Garçon</span></li><li><img src="hp/w-getgolden.jpg" alt="" loading="lazy" width="220" height="125"><span>Get Golden</span></li><li><img src="hp/w-zuqueso.jpg" alt="" loading="lazy" width="220" height="125"><span>Zuqueso Zuliano</span></li><li><img src="hp/w-kyunu.jpg" alt="" loading="lazy" width="220" height="125"><span>Kyunu</span></li><li><img src="hp/w-kettlery.jpg" alt="" loading="lazy" width="220" height="125"><span>Kettlery</span></li><li><img src="hp/w-uncracked.jpg" alt="" loading="lazy" width="220" height="125"><span>UNCRACKED</span></li><li><img src="hp/w-kook.jpg" alt="" loading="lazy" width="220" height="125"><span>KOOK</span></li></ul><ul aria-hidden="true"><li><img src="hp/w-lebongarcon.jpg" alt="" loading="lazy" width="220" height="125"><span>Le Bon Garçon</span></li><li><img src="hp/w-getgolden.jpg" alt="" loading="lazy" width="220" height="125"><span>Get Golden</span></li><li><img src="hp/w-zuqueso.jpg" alt="" loading="lazy" width="220" height="125"><span>Zuqueso Zuliano</span></li><li><img src="hp/w-kyunu.jpg" alt="" loading="lazy" width="220" height="125"><span>Kyunu</span></li><li><img src="hp/w-kettlery.jpg" alt="" loading="lazy" width="220" height="125"><span>Kettlery</span></li><li><img src="hp/w-uncracked.jpg" alt="" loading="lazy" width="220" height="125"><span>UNCRACKED</span></li><li><img src="hp/w-kook.jpg" alt="" loading="lazy" width="220" height="125"><span>KOOK</span></li></ul></div></div>
- <a class="hp-more" href="https://dylign.com/stories">View all stories <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+ <a class="home-text-link customer-text-button customer-text-button--large" href="https://dylign.com/stories">View all stories <span aria-hidden="true" class="home-text-arrow"></span></a>
 </section>
 
 <section class="answers wrap" id="faq"><h2>FAQ</h2>
  <div class="faq">
   <div class="qa on"><button>What files can I upload?</button><div class="a"><div><p>PDF or AI files that include your dieline and artwork. If a file contains several products, you can choose which pages to use.</p></div></div></div>
-  <div class="qa"><button>What if my file doesn’t show every detail?</button><div class="a"><div><p>We fill in what we can read from your file, and you choose the rest. If you’re unsure about an option, add a note. Our team will review it and confirm your price within 24 hours.</p></div></div></div>
+  <div class="qa"><button>What if my file doesn’t show every detail?</button><div class="a"><div><p>Specs are filled in from your file, and you choose the rest. If you’re unsure about an option, add a note. Our team will review it and confirm your price within 24 hours.</p></div></div></div>
   <div class="qa"><button>Can I edit my design after uploading?</button><div class="a"><div><p>We print the file exactly as uploaded. To make changes, update your design file and upload it again. You’ll get a new price.</p></div></div></div>
   <div class="qa"><button>Do I need an account to upload?</button><div class="a"><div><p>Yes. A free account keeps your file and your price saved, so you can return to them at any time.</p></div></div></div>
   <div class="qa"><button>Where can I find my uploaded files?</button><div class="a"><div><p>Your uploads are saved in <b style="font-weight:500">My Orders</b>. Where to find them depends on the order status:</p><ul>
@@ -1374,25 +2291,63 @@ init().catch(()=>{pouch=null})
 render()
 requestAnimationFrame(tick)
 
-// Homepage modules: order steps and customer stories.
+// Homepage modules (ported from HomeDelivery, HomeAffordability and HomeStoryWall).
 ;(()=>{
- const items=[...document.querySelectorAll('.hp-it')]
- const pick=it=>items.forEach(x=>{const on=x===it;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)})
- items.forEach(it=>{it.addEventListener('click',()=>pick(it))
-  if(matchMedia('(hover:hover)').matches)it.addEventListener('mouseenter',()=>pick(it))})
- const stories=[
-  ['hp/t-gato.jpg','Gato founders Gabi and Tonya','“We recommend Dylign to every CPG founder we know. They’re incredibly easy to work with.”','— Gabi & Tonya, Co-Founders of Gato'],
-  ['hp/t-joon.jpg','Joon Pistachio packaging','“It sets up in three minutes and holds a full load without bowing.”','— Alex and Cody, Co-Founders of Joon Pistachio'],
-  ['hp/t-phistik.jpg','PHiSTiK packaging','“The part we didn’t pay to print became the best feature on our packaging.”','— Serdar Sinaci, Founder of PHiSTiK']]
- const box=document.querySelector('.hp-voice'); if(!box)return
- const img=box.querySelector('img'),q=box.querySelector('blockquote'),c=box.querySelector('figcaption')
- stories.forEach(s=>{new Image().src=s[0]})
- let i=0,t
- box.querySelectorAll('.hp-nav button').forEach(b=>b.addEventListener('click',()=>{
-  i=(i+ +b.dataset.d+stories.length)%stories.length
-  box.classList.add('sw');clearTimeout(t)
-  t=setTimeout(()=>{const s=stories[i];img.src=s[0];img.alt=s[1];q.textContent=s[2];c.textContent=s[3];box.classList.remove('sw')},250)
- }))
+ const mq=matchMedia('(width < 768px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ // HomeDelivery: hover previews a step, click selects it, steps advance every 5 s.
+ const list=document.querySelector('.home-delivery-steps')
+ if(list){
+  const lis=[...list.children];let sel={index:0,expanded:true},hovered=null,kb=false,pt,auto
+  const paint=()=>{const prev=mq.matches?null:hovered,s=mq.matches||sel.expanded?sel.index:null,act=prev??s
+   lis.forEach((li,i)=>{const on=act===i;li.dataset.open=on;li.querySelector('.home-step-title').setAttribute('aria-expanded',on);li.querySelector('.home-step-details').setAttribute('aria-hidden',!on)})
+   clearTimeout(auto);if(kb||prev!==null||document.hidden||reduce.matches)return
+   auto=setTimeout(()=>{sel={index:(sel.index+1)%lis.length,expanded:true};paint()},5000)}
+  lis.forEach((li,i)=>{
+   li.addEventListener('pointermove',e=>{if(mq.matches||e.pointerType!=='mouse'||li._t)return;li._t=1;clearTimeout(pt);pt=setTimeout(()=>{hovered=i;paint()},70)})
+   li.addEventListener('pointerleave',()=>{li._t=0})
+   li.querySelector('.home-step-title').addEventListener('click',()=>{clearTimeout(pt);const s=mq.matches||sel.expanded?sel.index:null;hovered=null;sel={index:i,expanded:mq.matches||s!==i};paint()})})
+  list.addEventListener('pointerleave',()=>{clearTimeout(pt);if(!mq.matches)pt=setTimeout(()=>{hovered=null;paint()},140)})
+  list.addEventListener('focusin',e=>{kb=e.target.matches(':focus-visible');paint()})
+  list.addEventListener('focusout',e=>{if(!list.contains(e.relatedTarget)){kb=false;paint()}})
+  document.addEventListener('visibilitychange',paint);mq.addEventListener('change',()=>{hovered=null;paint()});paint()
+ }
+ // HomeAffordability: numbers roll in once, testimonial photos fan and swap.
+ const sec=document.querySelector('.home-affordability'),box=document.querySelector('.home-testimonials')
+ if(sec&&box){
+  const check=()=>{const b=sec.getBoundingClientRect();if(b.top<innerHeight*.62&&b.bottom>innerHeight*.3){sec.querySelectorAll('.home-number').forEach(n=>n.dataset.playing=true);box.dataset.entered=true;removeEventListener('scroll',check);removeEventListener('resize',check)}}
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);check()
+  const wrap=box.querySelector('.home-testimonial-photos'),photos=[...wrap.children],quotes=[...box.querySelectorAll('blockquote')],names=[...box.querySelectorAll('figcaption p')],[prevB,nextB]=box.querySelectorAll('.home-testimonial-arrows button')
+  const count=photos.length;let active=0,motion,swipe=null,noPick=0
+  const animate=(photo,dir,drag)=>{const fwd=dir===1,back=count===2?'var(--testimonial-left)':'var(--testimonial-right)',bl=String(Math.max(0,4-count)),fl='4',peak=fwd?.34:.6,side='translate('+(drag?'-36.875%':'36.875%')+', -1.875%) rotate(10deg) scale(0.97)'
+   return photo.animate&&photo.animate([{transform:fwd?(drag||'var(--testimonial-front)'):back,zIndex:fwd?fl:bl,easing:'cubic-bezier(0.3, 0.6, 0.4, 1)'},{transform:side,zIndex:fwd?fl:bl,offset:peak},{transform:side,zIndex:fwd?bl:fl,offset:peak+.001,easing:'cubic-bezier(0.3, 1.35, 0.5, 1)'},{transform:fwd?back:'var(--testimonial-front)',zIndex:fwd?bl:fl}],{duration:540})}
+  const paint=(moving)=>{photos.forEach((p,i)=>{const slot=Math.min(3,(i-active+count)%count);p.dataset.slot=slot;p.dataset.moving=i===moving;p.setAttribute('aria-hidden',slot>2);const im=p.querySelector('img');im.alt=slot===0?im.dataset.alt:'';p.querySelector('button').hidden=!(slot===1||slot===2)})
+   quotes.forEach((q,i)=>q.setAttribute('aria-hidden',i!==active));names.forEach((q,i)=>q.setAttribute('aria-hidden',i!==active));prevB.disabled=active===0;nextB.disabled=active>=count-1}
+  const move=(off,wrapAround,drag)=>{const t=active+off;if(count<2||((t<0||t>=count)&&!wrapAround))return;const next=(t+count)%count,mv=off===1?active:next
+   motion&&motion.cancel();if(!reduce.matches)motion=animate(photos[mv],off,drag);active=next;box.dataset.switched=true;paint(mv)}
+  prevB.addEventListener('click',()=>move(-1));nextB.addEventListener('click',()=>move(1))
+  box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}})
+  photos.forEach(p=>p.querySelector('button').addEventListener('click',e=>{if(e.detail===0)box.focus({preventScroll:true});else if(performance.now()<noPick)return;move(1,true)}))
+  ;[wrap,box.querySelector('.home-testimonial-quote')].forEach(el=>{
+   el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.isPrimary)swipe={id:e.pointerId,x:e.clientX,y:e.clientY,dragging:false}})
+   el.addEventListener('pointermove',e=>{const s=swipe;if(!s||s.id!==e.pointerId||count<2)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;if(!s.dragging&&(Math.abs(dx)<8||Math.abs(dx)<=Math.abs(dy)))return;s.dragging=true
+    if(el===wrap){motion&&motion.cancel();el.dataset.dragging='true';el.style.setProperty('--testimonial-drag','translate('+dx*.6+'px, 0) rotate('+dx*.03+'deg) scale(1)')}})
+   const end=e=>{const s=swipe;if(!s||s.id!==e.pointerId)return;swipe=null;const drag=el.style.getPropertyValue('--testimonial-drag');el.style.removeProperty('--testimonial-drag');delete el.dataset.dragging
+    if(s.dragging){noPick=performance.now()+400;const dx=e.clientX-s.x;if(e.type==='pointerup'&&Math.abs(dx)>36)move(dx<0?1:-1,true,dx<0&&drag?drag:undefined)}}
+   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)})
+ }
+ // HomeStoryWall: rows loop on desktop (speed from the row width, as in the source); on phones the rows scroll by hand.
+ const rows=[...document.querySelectorAll('.home-story-row')]
+ const build=()=>rows.forEach((row,index)=>{const track=row.firstElementChild,n=+track.dataset.n,mobile=matchMedia('(max-width: 768px)').matches,groups=mobile?3:2,primary=mobile?1:0
+  const gap=parseFloat(getComputedStyle(row).getPropertyValue('--story-gap'))||12,step=(mobile?150:220)+gap,repeats=Math.max(1,Math.ceil(row.clientWidth/(n*step)))
+  const key=groups+'-'+repeats;if(track.dataset.key===key)return;track.dataset.key=key
+  track.style.setProperty('--story-duration',(n*repeats*step)/(index===1?24:20)+'s')
+  track.innerHTML=Array.from({length:groups},(_,g)=>'<div class="home-story-group"'+(g!==primary?' aria-hidden="true"':'')+'>'+Array.from({length:repeats},()=>track.dataset.tiles).join('')+'</div>').join('')
+  track.querySelectorAll('.home-story-group[aria-hidden] a').forEach(a=>a.tabIndex=-1)
+  if(mobile)requestAnimationFrame(()=>{row.scrollLeft=track.children[1].offsetLeft+(index===1?step/2:0)})})
+ if(rows.length){build();new ResizeObserver(build).observe(rows[0])
+  const rowsBox=document.querySelector('.home-story-rows');rowsBox.dataset.storyEntered=false
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){rowsBox.dataset.storyEntered=true;o.disconnect()}},{threshold:.12}).observe(rowsBox)}
+ document.querySelector('.home-delivery-sample').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})})
 })()
 
 // Local interactions only.
