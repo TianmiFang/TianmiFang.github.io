@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:,"><title>Upload dieline · Landing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -305,7 +306,7 @@ small{font-size:14px;line-height:20px;color:var(--muted)}
 }
 .answers{margin-block:var(--section)}
 .faq{display:grid;gap:12px;margin-top:32px}
-.qa{border:1px solid var(--line);border-radius:8px;padding:0 24px;background:#fff}
+.qa{border:1px solid var(--line);border-radius:12px;padding:0 24px;background:#fff}
 .qa button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;width:100%;display:flex;gap:24px;justify-content:space-between;align-items:center;padding-block:24px;text-align:left;font-size:20px;font-weight:600;line-height:28px}
 @media(hover:hover){.qa button:hover{color:var(--green)}}
 .qa button:after{content:"";flex:none;width:9px;height:9px;transform:translateY(-3px) rotate(45deg);border:solid currentColor;border-width:0 1.6px 1.6px 0;transition:transform .25s;margin-right:4px}
@@ -371,6 +372,98 @@ small{font-size:14px;line-height:20px;color:var(--muted)}
 .pouchArt{position:absolute;inset:0;width:100%;height:100%}
 .pouchArt .body{filter:drop-shadow(0 2px 3px #233b2214) drop-shadow(0 9px 10px #233b221f)}
 .pouchArt .tag{filter:drop-shadow(0 1px 1.5px #5a2a0c1a) drop-shadow(0 5px 7px #5a2a0c1f)}
+
+/* ===== homepage modules: order steps, price + stories, brand wall (12/22) ===== */
+.hp-order{margin-block:var(--section)}
+.hp-orderGrid{display:grid;grid-template-columns:minmax(0,592fr) minmax(0,464fr);column-gap:clamp(40px,10vw,144px);align-items:center}
+.hp-list{margin-top:32px}
+.hp-it{display:grid;grid-template-columns:76px minmax(0,1fr);width:100%;padding:0 24px;border-radius:12px;text-align:left;font-size:20px;line-height:28px;-webkit-tap-highlight-color:transparent}
+.hp-it .b{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+.hp-it .n{padding:16px 0}
+.hp-it b{display:block;font-weight:400}
+.hp-it .d{display:none;font-size:16px;line-height:24px;margin-top:8px;text-wrap:pretty}
+.hp-it.on{background:#f9f8f7;padding-block:8px;margin-block:12px}
+.hp-it.on:first-child{margin-top:0}
+.hp-it.on .b{border-color:transparent}
+.hp-it.on .n,.hp-it.on b{font-size:24px;line-height:32px;font-weight:700}
+.hp-it.on .d{display:block}
+.hp-sample{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1;background:#eee9e1}
+.hp-sample img{display:block;width:100%;height:100%;object-fit:cover}
+.hp-sample div{position:absolute;inset:auto 0 0 0;padding:80px 24px 24px;color:#fff;background:linear-gradient(to top,rgba(28,28,28,.72),rgba(28,28,28,0))}
+.hp-sample h3{color:#fff}
+.hp-sample p{margin-top:4px;text-wrap:pretty}
+
+.hp-save{background:#f9f8f7}
+.hp-saveGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,552px);column-gap:var(--gap);align-items:center;padding-block:80px}
+.hp-saveCopy>p{margin-top:16px;max-width:52ch;text-wrap:pretty}
+.hp-stats{display:flex;margin:40px 0 32px}
+.hp-stats>div+div{margin-left:24px;padding-left:24px;border-left:1px solid var(--line)}
+.hp-stats small{display:block;font-size:14px;line-height:20px;color:var(--ink)}
+.hp-stats p{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.hp-stats b{font-size:60px;line-height:66px;font-weight:900;color:var(--green);letter-spacing:-.02em}
+.hp-stats span{font-size:14px;line-height:20px}
+.hp-voice{position:relative;height:404px}
+.hp-photo{position:absolute;right:0;top:0;width:322px;height:322px;border-radius:12px;overflow:hidden;background:#eee9e1}
+.hp-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.hp-quote{position:absolute;left:0;bottom:0;width:398px;max-width:100%;min-height:170px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;transition:opacity .25s}
+.hp-voice.sw .hp-photo img,.hp-voice.sw blockquote,.hp-voice.sw figcaption{opacity:0}
+.hp-quote blockquote{font-size:20px;line-height:28px;font-weight:600;text-wrap:pretty;transition:opacity .25s}
+.hp-quote figcaption{margin-top:8px;padding-right:80px;transition:opacity .25s}
+.hp-nav{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
+.hp-nav button{width:32px;height:32px;border-radius:8px;display:grid;place-items:center}
+.hp-nav button:before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateX(-2px) rotate(-45deg)}
+.hp-nav button:first-child:before{transform:translateX(2px) rotate(135deg)}
+@media(hover:hover){.hp-nav button:hover{background:#f4f4f4}.hp-it:hover b{color:var(--green)}.hp-it.on:hover b{color:inherit}.hp-more:hover{color:var(--green)}}
+
+.hp-wall{margin-block:var(--section);text-align:center;overflow:hidden}
+.hp-wall h2{padding-inline:var(--gutter)}
+.hp-rows{margin-top:40px;display:grid;gap:12px}
+.hp-row{display:flex;width:max-content;animation:hp-slide 70s linear infinite}
+.hp-row:nth-child(2){animation-duration:84s;animation-direction:reverse}
+.hp-row:nth-child(3){animation-duration:76s}
+.hp-rows:hover .hp-row{animation-play-state:paused}
+.hp-row ul{display:flex;gap:12px;padding-right:12px;list-style:none}
+.hp-row li{position:relative;width:220px;height:125px;border-radius:12px;overflow:hidden;background:#eee9e1}
+.hp-row img{display:block;width:100%;height:100%;object-fit:cover}
+.hp-row span{position:absolute;inset:auto 0 0 0;padding:32px 8px 8px;color:#fff;font-size:20px;line-height:28px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(to top,rgba(28,28,28,.6),rgba(28,28,28,0))}
+@keyframes hp-slide{to{transform:translateX(-50%)}}
+.hp-more{display:inline-flex;align-items:center;gap:8px;margin-top:32px;font-size:20px;line-height:28px;font-weight:600}
+a.hp-more[href]:hover{text-decoration:none}
+@media(prefers-reduced-motion:reduce){.hp-row{animation:none}}
+
+@media(max-width:1199px){
+ .hp-orderGrid{column-gap:40px}
+ .hp-saveGrid{grid-template-columns:1fr;row-gap:40px;padding-block:60px}
+ .hp-voice{max-width:552px}
+}
+@media(max-width:767px){
+ .hp-orderGrid{grid-template-columns:1fr;row-gap:32px}
+ .hp-list{margin-top:24px}
+ .hp-it{grid-template-columns:44px minmax(0,1fr);padding:0 16px;font-size:16px;line-height:24px}
+ .hp-it.on .n,.hp-it.on b{font-size:20px;line-height:28px}
+ .hp-it .d{font-size:14px;line-height:20px;margin-top:4px}
+ .hp-sample{aspect-ratio:4/3}
+ .hp-sample div{padding:60px 16px 16px}
+ .hp-sample p{font-size:14px;line-height:20px}
+ .hp-saveGrid{padding-block:48px;row-gap:32px}
+ .hp-saveCopy>p{margin-top:12px}
+ .hp-stats{margin:24px 0}
+ .hp-stats>div+div{margin-left:16px;padding-left:16px}
+ .hp-stats p{flex-direction:column;gap:0;align-items:flex-start;white-space:normal}
+ .hp-stats b{font-size:44px;line-height:52px}
+ .hp-saveCopy .btn{width:100%}
+ .hp-voice{height:auto;padding-top:calc(60% - 24px)}
+ .hp-photo{width:60%;height:auto;aspect-ratio:1}
+ .hp-quote{position:relative;width:calc(100% - 40px);min-height:0;padding:16px}
+ .hp-quote blockquote{font-size:16px;line-height:24px}
+ .hp-quote figcaption{font-size:14px;line-height:20px;padding-right:80px}
+ .hp-nav{right:8px;bottom:8px}
+ .hp-rows{margin-top:24px;gap:8px}
+ .hp-row ul{gap:8px;padding-right:8px}
+ .hp-row li{width:160px;height:91px;border-radius:8px}
+ .hp-row span{font-size:14px;line-height:20px;padding:24px 8px 8px}
+ .hp-more{margin-top:24px;font-size:16px;line-height:24px}
+}
 
 /* ===== nav + footer from navigation-demo ===== */
 .header,.mnav,.footer{--tint:#ebf5eb;--ease:cubic-bezier(.2,.7,.2,1);--out:cubic-bezier(.16,1,.3,1);--push:cubic-bezier(.32,.72,0,1);--soft:cubic-bezier(.25,.8,.3,1)}
@@ -919,6 +1012,49 @@ body:not(.out) .out-only{display:none}
   </ol>
 </div>
 </div></section>
+<section class="hp-order wrap">
+ <div class="hp-orderGrid">
+  <div>
+   <h2>From order to delivery in three steps</h2>
+   <div class="hp-list">
+    <button class="hp-it on" aria-expanded="true"><span class="n">01</span><span class="b"><b>Order online</b><span class="d">Check out with the price you see.</span></span></button>
+    <button class="hp-it" aria-expanded="false"><span class="n">02</span><span class="b"><b>Approve your proof</b><span class="d">We check your file and send a digital proof before production.</span></span></button>
+    <button class="hp-it" aria-expanded="false"><span class="n">03</span><span class="b"><b>Receive your packaging</b><span class="d">Bulk delivery takes 9–16 business&nbsp;days. You’ll see an estimated delivery date before you pay.</span></span></button>
+   </div>
+  </div>
+  <div class="hp-sample">
+   <img src="hp/sample.jpg" alt="Printed sample pouches and boxes" loading="lazy" width="464" height="464">
+   <div><h3>Try a sample first</h3><p>Order a printed sample of your own design. See the print and feel the material before your bulk order.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="hp-save"><div class="wrap hp-saveGrid">
+ <div class="hp-saveCopy">
+  <h2>Stop overpaying for packaging</h2>
+  <p>Upload your dieline to see your price, then compare it with your current supplier.</p>
+  <div class="hp-stats">
+   <div><small>Prices</small><p><b>30%</b><span>below the market average</span></p></div>
+   <div><small>Start with</small><p><b>100</b><span>units</span></p></div>
+  </div>
+  <button class="btn">Upload dieline</button>
+ </div>
+ <div class="hp-voice" role="group" aria-label="Customer stories">
+  <div class="hp-photo"><img src="hp/t-gato.jpg" alt="Gato founders Gabi and Tonya" width="322" height="322"></div>
+  <figure class="hp-quote">
+   <blockquote>“We recommend Dylign to every CPG founder we know. They’re incredibly easy to work with.”</blockquote>
+   <figcaption>— Gabi &amp; Tonya, Co-Founders of Gato</figcaption>
+   <div class="hp-nav"><button aria-label="Previous story" data-d="-1"></button><button aria-label="Next story" data-d="1"></button></div>
+  </figure>
+ </div>
+</div></section>
+
+<section class="hp-wall">
+ <h2>See what brands are making with&nbsp;Dylign</h2>
+ <div class="hp-rows"><div class="hp-row"><ul><li><img src="hp/w-beest.jpg" alt="" loading="lazy" width="220" height="125"><span>BEEST</span></li><li><img src="hp/w-confusion.jpg" alt="" loading="lazy" width="220" height="125"><span>Confusion Snacks</span></li><li><img src="hp/w-slowstreet.jpg" alt="" loading="lazy" width="220" height="125"><span>Slow Street</span></li><li><img src="hp/w-nur.jpg" alt="" loading="lazy" width="220" height="125"><span>NUR</span></li><li><img src="hp/w-tuyyo.jpg" alt="" loading="lazy" width="220" height="125"><span>Tuyyo</span></li><li><img src="hp/w-toast.jpg" alt="" loading="lazy" width="220" height="125"><span>Toast! Supplements</span></li><li><img src="hp/w-salon.jpg" alt="" loading="lazy" width="220" height="125"><span>Salon Metropolitan</span></li></ul><ul aria-hidden="true"><li><img src="hp/w-beest.jpg" alt="" loading="lazy" width="220" height="125"><span>BEEST</span></li><li><img src="hp/w-confusion.jpg" alt="" loading="lazy" width="220" height="125"><span>Confusion Snacks</span></li><li><img src="hp/w-slowstreet.jpg" alt="" loading="lazy" width="220" height="125"><span>Slow Street</span></li><li><img src="hp/w-nur.jpg" alt="" loading="lazy" width="220" height="125"><span>NUR</span></li><li><img src="hp/w-tuyyo.jpg" alt="" loading="lazy" width="220" height="125"><span>Tuyyo</span></li><li><img src="hp/w-toast.jpg" alt="" loading="lazy" width="220" height="125"><span>Toast! Supplements</span></li><li><img src="hp/w-salon.jpg" alt="" loading="lazy" width="220" height="125"><span>Salon Metropolitan</span></li></ul></div><div class="hp-row"><ul><li><img src="hp/w-bakingcoach.jpg" alt="" loading="lazy" width="220" height="125"><span>The Baking Coach</span></li><li><img src="hp/w-bonetta.jpg" alt="" loading="lazy" width="220" height="125"><span>Bonetta</span></li><li><img src="hp/w-gato.jpg" alt="" loading="lazy" width="220" height="125"><span>Gato</span></li><li><img src="hp/w-joon.jpg" alt="" loading="lazy" width="220" height="125"><span>Joon Pistachio</span></li><li><img src="hp/w-phistik.jpg" alt="" loading="lazy" width="220" height="125"><span>PHiSTiK</span></li><li><img src="hp/w-goldholly.jpg" alt="" loading="lazy" width="220" height="125"><span>Goldholly</span></li><li><img src="hp/w-seagems.jpg" alt="" loading="lazy" width="220" height="125"><span>Seagems</span></li></ul><ul aria-hidden="true"><li><img src="hp/w-bakingcoach.jpg" alt="" loading="lazy" width="220" height="125"><span>The Baking Coach</span></li><li><img src="hp/w-bonetta.jpg" alt="" loading="lazy" width="220" height="125"><span>Bonetta</span></li><li><img src="hp/w-gato.jpg" alt="" loading="lazy" width="220" height="125"><span>Gato</span></li><li><img src="hp/w-joon.jpg" alt="" loading="lazy" width="220" height="125"><span>Joon Pistachio</span></li><li><img src="hp/w-phistik.jpg" alt="" loading="lazy" width="220" height="125"><span>PHiSTiK</span></li><li><img src="hp/w-goldholly.jpg" alt="" loading="lazy" width="220" height="125"><span>Goldholly</span></li><li><img src="hp/w-seagems.jpg" alt="" loading="lazy" width="220" height="125"><span>Seagems</span></li></ul></div><div class="hp-row"><ul><li><img src="hp/w-lebongarcon.jpg" alt="" loading="lazy" width="220" height="125"><span>Le Bon Garçon</span></li><li><img src="hp/w-getgolden.jpg" alt="" loading="lazy" width="220" height="125"><span>Get Golden</span></li><li><img src="hp/w-zuqueso.jpg" alt="" loading="lazy" width="220" height="125"><span>Zuqueso Zuliano</span></li><li><img src="hp/w-kyunu.jpg" alt="" loading="lazy" width="220" height="125"><span>Kyunu</span></li><li><img src="hp/w-kettlery.jpg" alt="" loading="lazy" width="220" height="125"><span>Kettlery</span></li><li><img src="hp/w-uncracked.jpg" alt="" loading="lazy" width="220" height="125"><span>UNCRACKED</span></li><li><img src="hp/w-kook.jpg" alt="" loading="lazy" width="220" height="125"><span>KOOK</span></li></ul><ul aria-hidden="true"><li><img src="hp/w-lebongarcon.jpg" alt="" loading="lazy" width="220" height="125"><span>Le Bon Garçon</span></li><li><img src="hp/w-getgolden.jpg" alt="" loading="lazy" width="220" height="125"><span>Get Golden</span></li><li><img src="hp/w-zuqueso.jpg" alt="" loading="lazy" width="220" height="125"><span>Zuqueso Zuliano</span></li><li><img src="hp/w-kyunu.jpg" alt="" loading="lazy" width="220" height="125"><span>Kyunu</span></li><li><img src="hp/w-kettlery.jpg" alt="" loading="lazy" width="220" height="125"><span>Kettlery</span></li><li><img src="hp/w-uncracked.jpg" alt="" loading="lazy" width="220" height="125"><span>UNCRACKED</span></li><li><img src="hp/w-kook.jpg" alt="" loading="lazy" width="220" height="125"><span>KOOK</span></li></ul></div></div>
+ <a class="hp-more" href="https://dylign.com/stories">View all stories <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</section>
+
 <section class="answers wrap" id="faq"><h2>FAQ</h2>
  <div class="faq">
   <div class="qa on"><button>What files can I upload?</button><div class="a"><div><p>PDF or AI files that include your dieline and artwork. If a file contains several products, you can choose which pages to use.</p></div></div></div>
@@ -1237,6 +1373,27 @@ new ResizeObserver(()=>{width=art.clientWidth;height=art.clientHeight;render()})
 init().catch(()=>{pouch=null})
 render()
 requestAnimationFrame(tick)
+
+// Homepage modules: order steps and customer stories.
+;(()=>{
+ const items=[...document.querySelectorAll('.hp-it')]
+ const pick=it=>items.forEach(x=>{const on=x===it;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)})
+ items.forEach(it=>{it.addEventListener('click',()=>pick(it))
+  if(matchMedia('(hover:hover)').matches)it.addEventListener('mouseenter',()=>pick(it))})
+ const stories=[
+  ['hp/t-gato.jpg','Gato founders Gabi and Tonya','“We recommend Dylign to every CPG founder we know. They’re incredibly easy to work with.”','— Gabi & Tonya, Co-Founders of Gato'],
+  ['hp/t-joon.jpg','Joon Pistachio packaging','“It sets up in three minutes and holds a full load without bowing.”','— Alex and Cody, Co-Founders of Joon Pistachio'],
+  ['hp/t-phistik.jpg','PHiSTiK packaging','“The part we didn’t pay to print became the best feature on our packaging.”','— Serdar Sinaci, Founder of PHiSTiK']]
+ const box=document.querySelector('.hp-voice'); if(!box)return
+ const img=box.querySelector('img'),q=box.querySelector('blockquote'),c=box.querySelector('figcaption')
+ stories.forEach(s=>{new Image().src=s[0]})
+ let i=0,t
+ box.querySelectorAll('.hp-nav button').forEach(b=>b.addEventListener('click',()=>{
+  i=(i+ +b.dataset.d+stories.length)%stories.length
+  box.classList.add('sw');clearTimeout(t)
+  t=setTimeout(()=>{const s=stories[i];img.src=s[0];img.alt=s[1];q.textContent=s[2];c.textContent=s[3];box.classList.remove('sw')},250)
+ }))
+})()
 
 // Local interactions only.
 all('.qa button').forEach((button,i)=>{
