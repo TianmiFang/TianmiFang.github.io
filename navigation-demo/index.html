@@ -47,7 +47,9 @@ body.out .right{gap:12px}
 .login{font-size:16px;line-height:24px;font-weight:400;color:var(--ink);text-decoration:none;cursor:pointer;transition:color .15s}
 .login:hover{color:var(--green)}
 .login:active{color:#093f10}
-.signup{width:102px;height:40px;border-radius:8px;background:var(--ink);color:#fff;font-size:16px;line-height:24px;font-weight:600}
+.signup{width:102px;height:40px;border-radius:8px;background:var(--ink);color:#fff;font-size:16px;line-height:24px;font-weight:600;transition:background-color .15s}
+.signup:hover{background:#383838}
+.signup:active{background:var(--ink)}
 body.out .in-only{display:none}
 body:not(.out) .out-only{display:none}
 
@@ -138,7 +140,7 @@ body:not(.out) .out-only{display:none}
 .f-ic:hover{color:var(--green)}
 .f-ic svg{display:block}
 .f-fav{display:inline-flex;flex:none;align-items:center;gap:8px;box-sizing:border-box;height:34px;padding:8px 12px;border:0;border-radius:999px;background:#1C1C1C;color:#fff;font:600 14px/18px "Roboto",system-ui,sans-serif;white-space:nowrap;cursor:pointer;text-decoration:none;transition:background-color .15s}
-.f-fav:hover{background:#2A2927}
+.f-fav:hover{background:#383838}
 .f-fav:active{background:#1C1C1C}
 .f-fav svg{display:block;flex:none}
 .f-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:24px;row-gap:40px}
