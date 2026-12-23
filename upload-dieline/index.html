@@ -306,7 +306,7 @@ small{font-size:14px;line-height:20px;color:var(--muted)}
 .answers{margin-block:var(--section)}
 .faq{display:grid;gap:12px;margin-top:32px}
 .qa{border:1px solid var(--line);border-radius:8px;padding:0 24px;background:#fff}
-.qa button{width:100%;display:flex;gap:24px;justify-content:space-between;align-items:center;padding-block:24px;text-align:left;font-size:20px;font-weight:600;line-height:28px}
+.qa button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;width:100%;display:flex;gap:24px;justify-content:space-between;align-items:center;padding-block:24px;text-align:left;font-size:20px;font-weight:600;line-height:28px}
 @media(hover:hover){.qa button:hover{color:var(--green)}}
 .qa button:after{content:"";flex:none;width:9px;height:9px;transform:translateY(-3px) rotate(45deg);border:solid currentColor;border-width:0 1.6px 1.6px 0;transition:transform .25s;margin-right:4px}
 .qa.on button:after{transform:translateY(2px) rotate(-135deg)}
@@ -404,7 +404,7 @@ html{overflow-x:clip}
 body.out .right{gap:12px}
 .hdiv{width:1px;height:24px;background:#e8e8e8}
 .icon-btn{width:24px;height:24px;position:relative;display:grid;place-items:center}
-.count{position:absolute;left:14px;top:-4px;min-width:16px;height:16px;border-radius:8px;background:var(--green);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center}
+.icon-btn .count{position:absolute;left:14px;top:-4px;min-width:16px;height:16px;border-radius:8px;background:var(--green);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center}
 .avatar{width:32px;height:32px;border-radius:50%;background:rgba(255,102,31,.1);color:#ff5800;font-size:13.7px;font-weight:500;display:grid;place-items:center}
 .nv-login{font-size:16px;line-height:24px;font-weight:400;color:var(--ink);text-decoration:none;cursor:pointer;transition:color .15s}
 .nv-login:hover{color:var(--green)}
