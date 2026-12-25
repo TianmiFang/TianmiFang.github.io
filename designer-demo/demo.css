@@ -583,3 +583,12 @@ body.an-on .resv.tbd{border-color:#3F4A54}
 .libc .btn.block{width:calc(100% + 32px)}
 body:not(.an-on) .libc .ltr,body:not(.an-on) #t-more{display:none}
 .fi-rail-labels{-webkit-mask-image:url(assets/rail-labels.svg);mask-image:url(assets/rail-labels.svg)}
+
+/* font button and its list: names in their own font */
+#ftb .fontb{display:flex;align-items:center;gap:2px;width:148px;height:32px;padding:0 2px 0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);flex:none;text-align:left}
+#ftb .fontb>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ftb .fontb:hover{background:var(--fill2)}
+.pop.fontp{width:240px;max-height:min(384px,60vh);overflow:auto;padding:8px}
+.pop.fontp button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:0 12px;border-radius:8px;font-size:18px;line-height:24px;text-align:left}
+.pop.fontp button:hover,.pop.fontp button[aria-selected="true"]{background:var(--fill2)}
+.pop.fontp .pt{padding:8px 12px 4px;font-size:14px;line-height:20px;color:var(--ink2)}

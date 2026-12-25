@@ -336,7 +336,7 @@ function takeFiles(files,to){
     if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type))return no('type');if(f.size>10*1024*1024)return no('size');
     const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{it.src=rd.result;it.nw=im.naturalWidth;it.nh=im.naturalHeight;land(it);navigator.onLine?done():no('net')};im.onerror=()=>no('read');im.src=rd.result};rd.readAsDataURL(f)});
 }
-/* My Assets has three groups. Uploaded in this project: every file uploaded here, saved or not, with the codes made here below it. My Brand: the logos and fonts the
+/* My Assets has three groups. Uploaded in this project: every file uploaded here, saved or not. Codes made here are listed in Labels. My Brand: the logos and fonts the
    customer chose, which the Font list and later the templates read. My Library: pictures and codes saved by hand, sorted by
    type. it.saved is false (this project only), 'lib' or 'logo'. Nothing guesses what a
    logo is: it is a logo because the customer put it in that slot. it.from marks what the account brought from earlier designs. */
@@ -368,17 +368,23 @@ function dropFont(name){
 /* a page inside a panel: opens at the top, and Back returns to where the list was */
 function subOpen(set){const p=$('#panel');S.back=p.scrollTop;set();drawPanel();p.scrollTop=0}
 function subBack(set){set();drawPanel();$('#panel').scrollTop=S.back||0}
+/* tiles that Labels and My Assets share */
+const codeTile=g=>{const nm=esc(nameOf(g));return`<div class="tl up"><button type="button" class="tlb" data-usegen="${g.id}" aria-label="Add ${nm} to the design"><span class="tile">${g.type==='qr'?`<span class="qrt">${qrSvg(g.url,g.color,g.bg||'#FFFFFF')}</span>`:`<span class="qrt bar">${barcodeSvg(g.btype,g.num,{color:g.color,bg:g.bg,hrt:g.hrt})}</span>`}</span><span class="cap small">${nm}</span></button>${svBtn(g,14,' svx')}${g.saved?'':`<button type="button" class="ib rmx" data-rm="${g.id}" aria-label="Remove ${nm}" title="Remove">${I('x',14)}</button>`}</div>`};
+function bindTiles(el){
+  $$('[data-usegen]',el).forEach(b=>b.onclick=()=>placeGen(findIt(b.dataset.usegen)));
+  $$('[data-sv]',el).forEach(b=>b.onclick=()=>markPick(b,findIt(b.dataset.sv)));
+  $$('[data-rm]',el).forEach(b=>b.onclick=()=>{const it=findIt(b.dataset.rm),L=it.type?'generated':'uploads',i=S[L].indexOf(it);S[L].splice(i,1);drawPanel();toast(`Removed “${nameOf(it)}”.`,{act:'Undo',fn:()=>{S[L].splice(i,0,it);drawPanel()},ms:7000})});
+}
 /* logged out, My Library has nothing to list, so a card says what is kept there. It can be closed; the title then keeps the link.
    Label tables (P1) and templates (P2) show only with the notes on */
 const libCard=()=>{const row=(ic,t,id,st)=>`<li${id?` id="${id}"`:''}${st?' class="ltr"':''}>${I(ic,18)}<span>${t}</span>${st?`<span class="ant ${st}">${ST[st][0]}</span>`:''}</li>`;
   return`<div class="card tipc libc" id="u-lib"><b>Log in to see what you’ve saved</b><button type="button" class="ib" id="u-lcx" aria-label="Close" title="Close">${F('close')}</button><ul>${row('image','Images and codes')}${row('table-2','Nutrition and Supplement Facts','u-nfd','p1')}${row('layout-template','Templates','u-tpl','p2')}</ul><button type="button" class="btn block" data-login>Log in</button></div>`};
 function pAssets(el){
   const tile=u=>`<div class="tl up"><button type="button" class="tlb" data-use="${u.id}" aria-label="Add ${esc(u.name)} to the design"><span class="tile"><img src="${u.src}" alt=""></span><span class="cap small">${esc(u.name)}</span></button>${svBtn(u,14,' svx')}${u.saved?'':`<button type="button" class="ib rmx" data-rm="${u.id}" aria-label="Remove ${esc(u.name)}" title="Remove">${I('x',14)}</button>`}</div>`;
-  const code=g=>{const nm=esc(nameOf(g));return`<div class="tl up"><button type="button" class="tlb" data-usegen="${g.id}" aria-label="Add ${nm} to the design"><span class="tile">${g.type==='qr'?`<span class="qrt">${qrSvg(g.url,g.color,g.bg||'#FFFFFF')}</span>`:`<span class="qrt bar">${barcodeSvg(g.btype,g.num,{color:g.color,bg:g.bg,hrt:g.hrt})}</span>`}</span><span class="cap small">${nm}</span></button>${svBtn(g,14,' svx')}${g.saved?'':`<button type="button" class="ib rmx" data-rm="${g.id}" aria-label="Remove ${nm}" title="Remove">${I('x',14)}</button>`}</div>`};
   const at=w=>S.uploads.filter(u=>u.saved===w).map(tile);
-  const mine=(L,f)=>L.filter(x=>!x.from).sort((a,b)=>(b.t||0)-(a.t||0)).map(f),here=mine(S.uploads,tile),made=mine(S.generated,code);
+  const mine=(L,f)=>L.filter(x=>!x.from).sort((a,b)=>(b.t||0)-(a.t||0)).map(f),here=mine(S.uploads,tile);
   /* name, tiles, how many show before See all */
-  const G={here:['Uploaded in this project',here,6],made:['Codes in this project',made,3],logo:['Logo',at('logo'),2],images:['Images',at('lib'),3],codes:['Codes',S.generated.filter(g=>g.saved).map(code),3]};
+  const G={here:['Uploaded in this project',here,6],logo:['Logo',at('logo'),2],images:['Images',at('lib'),3],codes:['Codes',S.generated.filter(g=>g.saved).map(codeTile),3]};
   if(S.aall&&!G[S.aall][1].length)S.aall=null;
   if(S.aall)el.innerHTML=`${PH(`<button type="button" class="ib" id="u-back" aria-label="Back to My Assets" title="Back to My Assets">${I('arrow-left',20)}</button>${G[S.aall][0]}`)}<div class="grid3">${G[S.aall][1].join('')}</div>`;
   else{
@@ -392,7 +398,7 @@ function pAssets(el){
     ${S.tipOff?'':`<div class="card tipc" id="u-fa"><b>Finished artwork?</b><button type="button" class="ib" id="u-fax" aria-label="Close" title="Close">${F('close')}</button><p class="mut">Upload a print-ready dieline to skip designing. Get a 3D preview and a price.</p><button type="button" class="link" id="u-fago">Upload dieline</button></div>`}
     <h3 id="u-here-h"><span>Uploaded in this project</span>${all('here')}</h3>
     ${G.here[1].length?`<div class="grid3" id="u-here">${some('here')}</div>`:'<p class="mut" id="u-here">Files you upload appear here.</p>'}
-    ${made.length?`<div class="subh" id="u-made-h"><span>Codes in this project</span>${all('made')}</div><div class="grid3" id="u-made">${some('made')}</div>`:''}
+    
     <h3 class="cross" id="u-brand-h"><span>My Brand</span>${view}</h3>
     <div class="subh" id="u-logo-h"><span>Logo</span>${all('logo')}</div>
     <div class="grid3" id="u-logo">${some('logo')}<button type="button" class="tl addt" id="u-addlogo"><span class="tile">${F('plus')}</span><span class="cap small">Add logo</span></button></div>
@@ -416,21 +422,14 @@ function pAssets(el){
   $$('[data-login]',el).forEach(b=>b.onclick=()=>needLogin('view',()=>{}));
   $$('[data-frm]',el).forEach(b=>b.onclick=()=>dropFont(b.dataset.frm));
   $$('[data-use]',el).forEach(b=>b.onclick=()=>{const u=findIt(b.dataset.use);addImage(u.src,u.name,u.nw,u.nh)});
-  $$('[data-usegen]',el).forEach(b=>b.onclick=()=>placeGen(findIt(b.dataset.usegen)));
-  $$('[data-sv]',el).forEach(b=>b.onclick=()=>markPick(b,findIt(b.dataset.sv)));
-  $$('[data-rm]',el).forEach(b=>b.onclick=()=>{const it=findIt(b.dataset.rm),L=it.type?'generated':'uploads',i=S[L].indexOf(it);S[L].splice(i,1);drawPanel();toast(`Removed “${nameOf(it)}”.`,{act:'Undo',fn:()=>{S[L].splice(i,0,it);drawPanel()},ms:7000})});
+  bindTiles(el);
 }
 function pText(el){
   el.innerHTML=`${PH('Text')}<button type="button" class="btn block" id="x-add">Add a text box</button>
-  <h3>Text styles</h3><div class="stack">
-    <button type="button" class="li" data-ts="Heading"><span class="nm" style="font-size:24px;line-height:32px;font-weight:700">Heading</span></button>
-    <button type="button" class="li" data-ts="Subheading"><span class="nm" style="font-size:18px;line-height:24px;font-weight:600">Subheading</span></button>
-    <button type="button" class="li" data-ts="Body"><span class="nm">Body text</span></button></div>
   <h3>Fonts</h3><div class="stack"><button type="button" class="btn block" id="x-font">Upload a font</button><button type="button" class="btn block" id="x-man">Manage fonts</button></div>
   <p class="mut" style="margin-top:16px">Select text on the canvas to change its font, size and color. Double-click to edit the words.</p>
   ${RESV('x-req','p3','Styles','艺术字：现成的文字样式，净含量、成分表也在里面。')}`;
   $('#x-add').onclick=()=>addText('Your text here',18,400);
-  $$('[data-ts]',el).forEach(b=>b.onclick=()=>{const k=b.dataset.ts;addText(k==='Body'?'Body text':k,k==='Heading'?30:k==='Subheading'?20:14,k==='Heading'?700:k==='Subheading'?600:400)});
   $('#x-font').onclick=pickFont;
   $('#x-man').onclick=()=>{S.tab='assets';S.aall=null;drawRail();drawPanel();$('#u-fonts-h').scrollIntoView({block:'start'})};
 }
@@ -545,12 +544,13 @@ function pLabels(el){
   const L=S.lab;
   /* first screen: one card per tool. Each tool opens as a full page, so the nutrition table has room when it comes */
   if(!S.ltab){
+    const made=S.generated.filter(g=>!g.from).sort((a,b)=>(b.t||0)-(a.t||0)).map(codeTile);
     el.innerHTML=`${PH('Labels')}
     <div class="stack" style="gap:12px">
       <button type="button" class="lcard" data-lt="qr"><span class="th">${I('qr-code',24)}</span><span class="tx2"><b>QR Code</b><span class="mut">A link or text people can scan</span></span>${I('chevron-right',20)}</button>
       <button type="button" class="lcard" data-lt="barcode"><span class="th">${F('rail-labels')}</span><span class="tx2"><b>Barcode</b><span class="mut">UPC-A or EAN-13 for retail</span></span>${I('chevron-right',20)}</button>
       ${RESV('l-nf','p1','Nutrition Facts, Supplement Facts','营养表也放在这里，点进去是一整页。')}
-    </div>`;
+    </div>${made.length?`<h3 id="l-made-h"><span>Generated in this project</span></h3><div class="grid3" id="l-made">${made.join('')}</div>`:''}`;bindTiles(el);
     $$('[data-lt]',el).forEach(b=>b.onclick=()=>{S.ltab=b.dataset.lt;L.editId=null;drawPanel()});
     return;
   }
@@ -588,9 +588,9 @@ function pLabels(el){
     if(qr){if(!L.url){toast('Enter what the QR code should contain.',{err:true});return}v={url:L.url,color:fg,bg:clear?null:bg}}
     else{const s=upcState();if(!s.ok){toast(s.msg||'Enter the barcode number.',{err:true});return}v={btype:L.btype,num:s.num,color:fg,bg:clear?null:bg,hrt:L.bText}}
     if(ed){commit(()=>{Object.assign(ed,v);if(!qr){ed.name=v.btype;ed.h=Math.round(ed.w*(v.hrt?76:64)/111)}});const g=S.generated.find(x=>x.id===ed.gid);if(g)Object.assign(g,v,{at:today()});toast('Code updated.');drawPanel();return}
-    needLogin('code',()=>{const g=Object.assign({id:uid(),type:kind,at:today(),t:Date.now(),saved:false},v);S.generated.unshift(g);if(placeGen(g))toast('Added to My Assets.',{act:'View',fn:seeHere,ms:7000})})};
+    needLogin('code',()=>{const g=Object.assign({id:uid(),type:kind,at:today(),t:Date.now(),saved:false},v);S.generated.unshift(g);if(placeGen(g))toast('Added to the design.',{act:'View codes',fn:seeMade,ms:7000})})};
 }
-function seeHere(){S.tab='assets';S.aall=null;S.panelOpen=true;drawRail();drawPanel();reflow();$('#u-here-h').scrollIntoView({block:'start'})}
+function seeMade(){S.tab='labels';S.ltab=null;S.lab.editId=null;S.panelOpen=true;drawRail();drawPanel();reflow();$('#l-made-h').scrollIntoView({block:'start'})}
 function placeGen(g){
   const ok=g.type==='qr'?addObj({type:'qr',name:'QR code',url:g.url,color:g.color,bg:g.bg,gid:g.id,w:72,h:72}):addObj({type:'barcode',name:g.btype,btype:g.btype,num:g.num,color:g.color,bg:g.bg,hrt:g.hrt,gid:g.id,w:120,h:g.hrt===false?69:82});
   drawPanel();return ok}
@@ -886,13 +886,13 @@ function drawFtb(){
   if(!so.length||S.editing){t.hidden=true;return}
   /* off: why the button can't be used right now, shown as its tooltip */
   const tb=(a,ic,label,on,off)=>`<button type="button" class="ib${on?' on':''}" data-a="${a}" aria-label="${label}" title="${off||label}"${on!==undefined?` aria-pressed="${!!on}"`:''}${off?' disabled':''}>${ic.startsWith('f:')?F(ic.slice(2)):I(ic,20)}</button>`;
-  const us=units(so),still=so.some(o=>o.lk)?'Unlock it in Layers to move it':'',pos=`<button type="button" class="tx" data-a="pos" aria-haspopup="dialog"${still?` disabled title="${still}"`:''}>Position</button>`;
+  const us=units(so),still=so.some(o=>o.lk)?'Unlock it in Layers to move it':'',pos=tb('pos','move','Position',undefined,still);
   const last=`${tb('order','f:order','Layer order')}${tb('dup','f:dup','Duplicate')}${tb('del','f:del','Delete')}`;
-  const end=(o,pre='')=>`</span><span class="fg">${pre}${tb('fin','stamp','Finish',!!o.fin)}${tb('op','blend','Opacity')}${pos}<span class="vr"></span>${last}</span>`;
+  const end=(o,pre='')=>`</span><span class="fg">${pre}<button type="button" class="tx${o.fin?' on':''}" data-a="fin" aria-haspopup="menu" aria-pressed="${!!o.fin}">Finish</button>${tb('op','blend','Opacity')}${pos}<span class="vr"></span>${last}</span>`;
   let h='<span class="fg">';
   if(so.length>1){const allG=so.every(o=>o.g&&o.g===so[0].g);const off=so.every(o=>o.face===so[0].face)?'':'Select objects on one face to align them';h+=`<span class="cnt">${so.length} selected</span>${us.length>1?`<span class="vr"></span>${AL.map(a=>tb('al-'+a[0],a[1],a[2],undefined,off)).join('')}${us.length>2?`<span class="vr"></span>${tb('dist-x','f:dist-h','Distribute horizontal spacing',undefined,off)}${tb('dist-y','f:dist-v','Distribute vertical spacing',undefined,off)}`:''}`:pos}</span><span class="fg"><button type="button" class="tx" data-a="${allG?'ungroup':'group'}">${allG?'Ungroup':'Group'}</button>${last}</span>`}
   else{const o=so[0];
-    if(o.type==='text')h+=`<select data-a="font" aria-label="Font" style="width:124px">${S.fonts.length?`<optgroup label="My Brand">${S.fonts.map(f=>`<option${o.font===f.name?' selected':''}>${esc(f.name)}</option>`).join('')}</optgroup><optgroup label="All fonts">`:''}${FONTS.map(f=>`<option${o.font===f?' selected':''}>${f}</option>`).join('')}${S.fonts.length?'</optgroup>':''}</select><input type="number" data-a="size" min="6" max="200" value="${o.size}" aria-label="Font size"><select data-a="weight" aria-label="Font weight">${[[400,'Regular'],[500,'Medium'],[600,'Semibold'],[700,'Bold']].map(w=>`<option value="${w[0]}"${+o.weight===w[0]?' selected':''}>${w[1]}</option>`).join('')}</select>
+    if(o.type==='text')h+=`<button type="button" class="fontb" data-a="font" aria-haspopup="listbox" aria-label="Font: ${esc(o.font)}" title="Font"><span style="font-family:${esc(fontCss(o.font))}">${esc(o.font)}</span>${F('chev')}</button><input type="number" data-a="size" min="6" max="200" value="${o.size}" aria-label="Font size"><select data-a="weight" aria-label="Font weight">${[[400,'Regular'],[500,'Medium'],[600,'Semibold'],[700,'Bold']].map(w=>`<option value="${w[0]}"${+o.weight===w[0]?' selected':''}>${w[1]}</option>`).join('')}</select>
       ${tb('upper','case-upper','Uppercase',!!o.upper)}${tb('italic','italic','Italic',!!o.italic)}${tb('under','underline','Underline',!!o.under)}${tb('align','align-'+o.align,'Align')}<button type="button" class="ib" data-a="color" aria-label="Text color" title="Text color"><span class="dot" style="background:${o.color}"></span></button>${tb('fh','flip-horizontal','Flip',!!o.fh)}${end(o)}`;
     else if(o.type==='image'){const low=dpiOf(o)<300;h+=`<button type="button" class="tx${o.crop?' on':''}" data-a="crop">Crop</button>${tb('fh','flip-horizontal','Flip',!!o.fh)}${aiBtn('rmbg','Remove Background','Removing…')}<button type="button" class="tx${o.rw?' on':''}" data-a="rw" aria-pressed="${!!o.rw}">Remove White</button>${end(o,`${low?`<button type="button" class="ib warn" data-a="lowres" aria-label="Low resolution" title="Low resolution">${I('triangle-alert',20)}</button>`:''}${aiBtn('hd','Enhance','Enhancing…',low?'':'Already sharp at this size')}`)}`}
     else if(o.type==='icon')h+=`<button type="button" class="ib" data-a="color" aria-label="Icon color" title="Icon color"><span class="dot" style="background:${o.color}"></span></button>${tb('fh','flip-horizontal','Flip',!!o.fh)}${end(o)}`;
@@ -915,7 +915,7 @@ $('#ftb').addEventListener('click',e=>{
   if(a==='del')delSel();else if(a==='dup')dupSel();else if(a==='group')groupSel();else if(a==='ungroup')ungroupSel();
   else if(a==='upper')set(x=>x.upper=!x.upper);else if(a==='italic')set(x=>x.italic=!x.italic);else if(a==='under')set(x=>x.under=!x.under);
   else if(a==='align')menuPop(b,[['Align left',()=>set(x=>x.align='left')],['Align center',()=>set(x=>x.align='center')],['Align right',()=>set(x=>x.align='right')]]);
-  else if(a==='pos')posPop(b);else if(a.startsWith('al-'))alignSel(a.slice(3));else if(a.startsWith('dist-'))distributeSel(a.slice(5));
+  else if(a==='font')fontPop(b,o);else if(a==='pos')posPop(b);else if(a.startsWith('al-'))alignSel(a.slice(3));else if(a.startsWith('dist-'))distributeSel(a.slice(5));
   else if(a==='order'){const up=canMove(1),dn=canMove(-1);menuPop(b,[['Bring to front',up?()=>reorder('front'):null],['Bring forward',up?()=>reorder('up'):null],['Send backward',dn?()=>reorder('down'):null],['Send to back',dn?()=>reorder('back'):null]])}
   else if(a==='small')toast(scanRisk(o)==='small'?'This code may be too small to scan. Make it larger.':'This code may not scan. Use a darker code or a lighter background.',{ms:7000});
   else if(a==='fh')set(x=>x.fh=!x.fh);else if(a==='rw')set(x=>x.rw=!x.rw);
@@ -932,8 +932,18 @@ $('#ftb').addEventListener('click',e=>{
 });
 $('#ftb').addEventListener('change',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,o=selObjs()[0],v=b.value;
-  if(a==='font')commit(()=>o.font=v);else if(a==='size')commit(()=>o.size=clamp(+v||12,6,200));else if(a==='weight')commit(()=>o.weight=+v);
+  if(a==='size')commit(()=>o.size=clamp(+v||12,6,200));else if(a==='weight')commit(()=>o.weight=+v);
 });
+/* fonts: each name is shown in its own font. Uploaded fonts come first. Up and Down move through the list */
+function fontPop(anchor,o){
+  if(popEl&&popEl.classList.contains('fontp'))return closePop();
+  const row=n=>`<button type="button" role="option" aria-selected="${n===o.font}" data-f="${esc(n)}"><span style="font-family:${esc(fontCss(n))}">${esc(n)}</span>${n===o.font?I('check',18):''}</button>`;
+  const p=openPop(anchor,`${S.fonts.length?`<div class="pt">My Brand</div>${S.fonts.map(f=>row(f.name)).join('')}<div class="pt">All fonts</div>`:''}${FONTS.map(row).join('')}`,null,'fontp');
+  p.setAttribute('role','listbox');p.setAttribute('aria-label','Font');const L=$$('[data-f]',p);
+  L.forEach(b=>b.onclick=()=>{closePop();commit(()=>{o.font=b.dataset.f});const n=$('#ftb [data-a="font"]');if(n)n.focus()});
+  p.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')return e.stopPropagation();if(e.key==='Escape'){e.stopPropagation();closePop();anchor.focus();return}const i=L.indexOf(document.activeElement),d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();e.stopPropagation();L[clamp(i+d,0,L.length-1)].focus()}};
+  const on=L.find(b=>b.dataset.f===o.font);if(on){on.focus({preventScroll:true});p.scrollTop=on.offsetTop-p.clientHeight/2}
+}
 /* Position: line up with the face, then exact place and size. X and Y count from the face's top left corner */
 const isCode=o=>o.type==='qr'||o.type==='barcode';
 function posPop(anchor){
@@ -969,7 +979,7 @@ function placePop(p,r){const w=p.offsetWidth,hh=p.offsetHeight,below=r.bottom+8,
 /* a popover from the floating toolbar clears the whole toolbar, which can have two rows */
 const popRect=a=>{const r=a.getBoundingClientRect(),t=a.closest('#ftb');if(!t)return r;const q=t.getBoundingClientRect();return{left:r.left,top:q.top,bottom:q.bottom}};
 function openPop(anchor,html,done,cls){closePop();const p=document.createElement('div');p.className='pop'+(cls?' '+cls:'');p.innerHTML=html;document.body.appendChild(p);p.style.position='fixed';placePop(p,popRect(anchor));popEl=p;popDone=done||null;anSchedule();return p}
-addEventListener('pointerdown',e=>{if(popEl&&!document.body.classList.contains('picking')&&!popEl.contains(e.target)&&!e.target.closest('#ftb [data-a="color"],#ftb [data-a="op"],#ftb [data-a="crop"],#ftb [data-a="align"],#ftb [data-a="fin"],#ftb [data-a="pos"],#ftb [data-a="order"]'))closePop()},true);
+addEventListener('pointerdown',e=>{if(popEl&&!document.body.classList.contains('picking')&&!popEl.contains(e.target)&&!e.target.closest('#ftb [data-a="color"],#ftb [data-a="op"],#ftb [data-a="crop"],#ftb [data-a="align"],#ftb [data-a="fin"],#ftb [data-a="font"],#ftb [data-a="pos"],#ftb [data-a="order"]'))closePop()},true);
 function rgb2hsv(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,mx?d/mx:0,mx]}
 function hsv2rgb(h,s,v){const f=n=>{const k=(n+h/60)%6;return(v-v*s*Math.max(0,Math.min(k,4-k,1)))*255};return[f(5),f(3),f(1)]}
 /* colors this design already has: text, icons and codes on the canvas, and the faces that were given a background */
@@ -1170,7 +1180,6 @@ const N=(a,s,t,l,n,sel,pos,tag)=>({a,s,t,l,n,sel,pos,tag});
 const NOTES=[
   N('text','chg','Text','Text 面板既加文字也改样式：Text content、Style、Align、Font family、Font size、Font weight、Color。','改：面板只管加文字，样式都挪到浮动工具条。','#panel .pht h2','r'),
   N('text','live','Add a text box','加一个文字框到画布上。','从面板最下面挪到最上面。','#x-add'),
-  N('text','new','Heading / Subheading / Body','桌面只有 Add new text。三种预设只在手机分支的代码里。','新增：三个文字预设，点了直接插入。','#panel [data-ts="Heading"]'),
   N('text','live','Upload a font、Manage fonts','上传和删除字体，访客上传要先登录。字体有 Inter、Montserrat、Poppins、Work Sans 等。','Manage fonts 点了去 My Assets › My Brand 的 Fonts。','#x-font'),
   N('text','p2','多段文字一起改样式','','多选文字时改共同的样式，不一样的值显示 Mixed。'),
   N('text','p3','艺术字','','现成的文字样式，挑一个放上去再改内容。标题有艺术样式，净含量、成分表也是其中几个。','#x-req',null,false),
@@ -1190,7 +1199,7 @@ const NOTES=[
   N('assets','chg','My Assets','上传在 Image 入口里：上传区、Image library、Uploaded images 在同一个面板。','改：自己的东西单独一个入口，排在最上面，分三组：Uploaded in this project（这个项目里传的图）、My Brand（logo 和字体）、My Library（存下来的图和码）。图库去了 Graphics › Images。','#panel .pht h2','r'),
   N('assets','live','Upload files','点击或拖入，PNG、JPG、WebP、SVG，每张最多 10 MB，每批最多 10 张，重复的文件有提示。传完直接放进画布的当前面。访客每天最多传 10 张，超了提示登录。','传完同时列在 Uploaded in this project。','#u-file'),
   N('assets','chg','Finished artwork?','只有 Rollstock 订样品、已生成 Dieline 时，Image 面板里有 Upload my artwork。','改：所有品类都有这条提示，放在上传区下面，点 Upload dieline 去 Flow A 上传成品。能点 X 关掉，关掉以后不再出现。','#u-fa b','r'),
-  N('assets','chg','Uploaded in this project','Image 面板有 Uploaded images，QR Code 和 Barcode 各有一个 Generated 列表。登录后都自动按账号存，每份设计里都列出来。','改：这个项目里传的图自动列在这里，可以再放一次，不用登录。存过的也留在这里，标记变成绿色打勾。生成的码单独一段，叫 Codes in this project。','#u-here-h span','r'),
+  N('assets','chg','Uploaded in this project','Image 面板有 Uploaded images，QR Code 和 Barcode 各有一个 Generated 列表。登录后都自动按账号存，每份设计里都列出来。','改：这个项目里传的图自动列在这里，可以再放一次，不用登录。存过的也留在这里，标记变成绿色打勾。生成的码列在 Labels 里。','#u-here-h span','r'),
   N('assets','new','存图和码','没有这一步，登录后传了、生成了就自动存。','新增：每个图和码左上角有收藏标记，存了别的项目也能用。图点了选 Save to My Library 或 Save as logo，码直接存进 My Library。访客点的时候先登录。','#u-here .sv','b'),
   N('assets','live','删除','传过的图、生成过的码都可以删除。','已经放到画布上的不受影响。','#u-here .rmx','b'),
   N('assets','chg','上传失败','格式不对、超过 10 MB 的文件直接跳过，提示 2.4 秒后消失。没传上去的图留本地副本，保存设计时自动重试。','改：弹一个 toast，写明是哪个文件、什么原因。自动重试不变。'),
@@ -1218,7 +1227,7 @@ const NOTES=[
   N('labels','live','Barcode','Content（自动补校验位）、Barcode format（UPC / EAN）、Human readable text、Foreground、Background、Transparent background、Generate。','','#panel [data-lt="barcode"],#panel[data-sub="barcode"] .pht h2'),
   N('labels','p1','Nutrition Facts、Supplement Facts','','营养表。卡片的位置留着。','#l-nf',null,false),
   N('labels','chg','Generate','访客点 Generate 先弹登录，标题是 Login required to save design。登录后要再点一次 Generate 才生成。','改：登录后接着生成，弹窗里写明为什么要登录。','#l-gen'),
-  N('labels','chg','生成过的码','QR Code 和 Barcode 各有一个 Generated 列表：缩略图、内容、更新日期，可以再放一次，可以删除。按账号列，别的设计里生成的也在。','改：都放进 My Assets，这里不再列。生成以后给一个去 My Assets 的链接。'),
+  N('labels','chg','生成过的码','QR Code 和 Barcode 各有一个 Generated 列表：缩略图、内容、更新日期，可以再放一次，可以删除。按账号列，别的设计里生成的也在。','改：两个列表合成一个，叫 Generated in this project，放在 Labels 首屏的卡片下面。只列这个项目里生成的，可以再放一次，可以删除。点收藏标记存进 My Library，才会显示在 My Assets。','#l-made-h span','r'),
   N('labels','live','改已经生成的码','选中画布上的码，回到它的编辑页改，改完原地更新。','从浮动工具条的 Edit 进编辑页，改完点 Update。'),
 
   N('product','chg','Product','换包装在顶栏左上角的包装名称下拉里。','改：放进左栏，排在主组最后一个。Size、Material 这些在右侧 Options。','#panel .pht h2','r'),
@@ -1259,7 +1268,7 @@ const NOTES=[
   N('canvas','new','前后顺序','只能去 Layers 里排。','新增：在浮动工具条里也能改。','#ftb [data-a="order"]','b'),
   N('canvas','new','Shift 点选、方向键','都没有。','新增：按住 Shift 一个一个加选。方向键挪一步，加 Shift 挪十步。'),
   N('canvas','chg','浮动工具条','选中后的工具条固定在画布底部中间（Flip、Crop、Duplicate、Delete），W / H 在画布左上角，文字样式在左栏 Text 面板。','改：工具条跟着选中的对象走，文字、图片、图形、码各有一套。','#ftb','lo'),
-  N('canvas','chg','文字样式','在 Text 面板里：Text content、Aa 大写、I、U、对齐、Font family、Font size、Font weight、Color（CMYK + 透明度）。没有单独的 B，粗细用 Font weight 选。','改：都挪到浮动工具条。改字用双击，在画布上直接改。','#ftb [data-a="font"]','t'),
+  N('canvas','chg','文字样式','在 Text 面板里：Text content、Aa 大写、I、U、对齐、Font family、Font size、Font weight、Color（CMYK + 透明度）。没有单独的 B，粗细用 Font weight 选。','改：都挪到浮动工具条。字体列表里，每个字体名用它自己的字体显示。改字用双击，在画布上直接改。','#ftb [data-a="font"]','t'),
   N('canvas','live','Crop、Remove White','选中图片后有 Crop（Rectangle / Freeform，能还原）和 Remove White。','放进浮动工具条。','#ftb [data-a="crop"]','t'),
   N('canvas','live','Flip','文字、图片、图标都能左右翻转。','','#ftb [data-a="fh"]','b'),
   N('canvas','tbd','QR Code、Barcode 的 Flip','码也能左右翻转。','要不要去掉。翻过来数字是反的，也可能扫不出来。'),
@@ -1272,7 +1281,7 @@ const NOTES=[
   N('canvas','live','图标改色','Elements 里的图标插入后都能改 Icon color 和透明度，还有 W / H 加比例锁、Flip。彩色图标选了颜色，整个图标变成这一个颜色。Image library 的图是 JPG，不能改色。','放进浮动工具条。','#ftb [data-a="color"]:first-child','t'),
   N('canvas','chg','颜色面板','文字和图标的颜色：一个色块，点了打开浏览器自己的选色窗口。旁边选 CMYK、HEX、RGB、HSL 输入，默认 CMYK，带透明度。','改：文字、图标、底色、底纹和码都用同一个颜色面板。新增：列出这份设计里已经用过的颜色；从画布上取色；写明换算成 CMYK 是多少；颜色太亮、印出来会偏暗时提醒。','#ftb [data-a="color"]:not(:first-child)','t'),
   N('canvas','tbd','Pantone 色号','没有。','输入色号，按这个色印，不加价。显示色号对应的颜色要不要付费、数码印刷的袋子印出来怎么样，还要确认。'),
-  N('canvas','chg','Finish','右栏最下面的 Finishing effects：选中图层后加 Spot UV、Hot foil 等，每个品类能选的不一样。','改：挪到浮动工具条的 Finish。能选的工艺和线上一样按品类变，加了的对象在 Layers 里有标记。','#ftb [data-a="fin"]','t'),
+  N('canvas','chg','Finish','右栏最下面的 Finishing effects：选中图层后加 Spot UV、Hot foil 等，每个品类能选的不一样。','改：挪到浮动工具条，直接写 Finish，不只放 icon。能选的工艺和线上一样按品类变，加了的对象在 Layers 里有标记。','#ftb [data-a="fin"]','t'),
   N('canvas','live','Opacity、Duplicate、Delete','Duplicate、Delete 在底部工具条，透明度在面板里。','放在浮动工具条最右边。','#ftb [data-a="del"]','t'),
   N('canvas','chg','选中几个对象','旁边有 Group / Ungroup，可以一起挪、缩放、复制、删除。','改：工具条写着选中几个，加上互相对齐和等距。其他保留。','#ftb .cnt','t'),
 
