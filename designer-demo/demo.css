@@ -576,3 +576,10 @@ body.an-on .resv.tbd{border-color:#3F4A54}
 /* checkout review: validation rows */
 .coh{font-size:16px;line-height:24px;font-weight:600;margin:16px 0 4px;display:flex;align-items:center;gap:8px}
 .chk.warn .st{background:var(--amber-soft);border-color:#E2B243;color:var(--amber)}
+
+/* My Library, logged out: what is kept there */
+.libc ul{list-style:none;margin:8px 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.libc li{display:flex;align-items:center;gap:8px;color:var(--ink2)}
+.libc .btn.block{width:calc(100% + 32px)}
+body:not(.an-on) .libc .ltr,body:not(.an-on) #t-more{display:none}
+.fi-rail-labels{-webkit-mask-image:url(assets/rail-labels.svg);mask-image:url(assets/rail-labels.svg)}

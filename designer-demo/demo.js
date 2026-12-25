@@ -274,7 +274,7 @@ function drawTop(){
   drawSave();$('#t-save').onclick=()=>{if(S.sv!=='busy')needLogin('design',saveNow)};
   $('#t-dl').onclick=()=>toast('This demo doesn’t create the dieline file.');
   /* Rename and Duplicate are P2, the tutorial is P1: listed only while the walkthrough notes are on */
-  $('#t-more').onclick=e=>menuPop(e.currentTarget,[['Back to product page',()=>toast('This demo stays in the designer.')],...(AN.on?[['Rename',null,'P2'],['Duplicate',null,'P2'],['Show tutorial',null,'P1']]:[])]);
+  $('#t-more').onclick=e=>menuPop(e.currentTarget,[['Rename',null,'P2'],['Duplicate',null,'P2'],['Show tutorial',null,'P1']]);
   $$('[data-unit]').forEach(b=>b.onclick=()=>{S.unit=b.dataset.unit;drawTop();drawStage();drawRight()});
 }
 function setZoom(z){S.auto=false;S.zoom=clamp(Math.round(z*20)/20,.5,2);drawStage()}
@@ -294,7 +294,7 @@ function switchProduct(to){
 /* Seven entries. Six in the main group: your own files first (My Assets, with My Brand and My Library inside), then what goes on
    the packaging, and Product last (switches the packaging, rarely used). Layers stays alone at the bottom: null splits the two.
    Templates (P2) and AI (P3) go between My Assets and Text later; nothing stands in for them until then. */
-const RAIL=[['assets','My Assets','f:rail-myassets'],['text','Text','f:rail-text'],['graphics','Graphics','f:rail-graphics'],['background','Background','paint-bucket'],['labels','Labels','barcode'],['product','Product','f:rail-product'],null,['layers','Layers','f:rail-layers']];
+const RAIL=[['assets','My Assets','f:rail-myassets'],['text','Text','f:rail-text'],['graphics','Graphics','f:rail-graphics'],['background','Background','paint-bucket'],['labels','Labels','f:rail-labels'],['product','Product','f:rail-product'],null,['layers','Layers','f:rail-layers']];
 function drawRail(){
   const it=r=>{const on=S.tab===r[0]&&S.panelOpen;return`<button type="button" class="${on?'on':''}" data-tab="${r[0]}" aria-pressed="${on}"><span class="ri">${r[2].startsWith('f:')?F(r[2].slice(2)):I(r[2])}</span>${r[1]}</button>`},cut=RAIL.indexOf(null),sc=$('#rail .rmain'),top=sc?sc.scrollTop:0;
   $('#rail').innerHTML=`<div class="rmain">${RAIL.slice(0,cut).map(it).join('')}</div>${RAIL.slice(cut+1).map(it).join('')}`;$('#rail .rmain').scrollTop=top;
@@ -336,23 +336,23 @@ function takeFiles(files,to){
     if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type))return no('type');if(f.size>10*1024*1024)return no('size');
     const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{it.src=rd.result;it.nw=im.naturalWidth;it.nh=im.naturalHeight;land(it);navigator.onLine?done():no('net')};im.onerror=()=>no('read');im.src=rd.result};rd.readAsDataURL(f)});
 }
-/* My Assets has three groups. In this design: what was uploaded or generated here, listed by itself. My Brand: the logos and fonts the
+/* My Assets has three groups. Uploaded in this project: every file uploaded here, saved or not, with the codes made here below it. My Brand: the logos and fonts the
    customer chose, which the Font list and later the templates read. My Library: pictures and codes saved by hand, sorted by
-   type. it.saved is false (this design only), 'lib' or 'logo', so a file is in one group at a time. Nothing guesses what a
+   type. it.saved is false (this project only), 'lib' or 'logo'. Nothing guesses what a
    logo is: it is a logo because the customer put it in that slot. it.from marks what the account brought from earlier designs. */
 const IN={lib:'My Library',logo:'My Brand'};
 const nameOf=it=>it.type==='qr'?it.url:it.type==='barcode'?it.btype+' '+it.num:it.name;
 const findIt=id=>S.uploads.find(x=>x.id===id)||S.generated.find(x=>x.id===id);
 const svBtn=(it,size,cls='')=>{const nm=esc(nameOf(it)),on=!!it.saved,code=!!it.type;return`<button type="button" class="ib sv${cls}" data-sv="${it.id}" aria-pressed="${on}"${code?'':' aria-haspopup="menu"'} aria-label="${code?(on?`Remove ${nm} from My Library`:`Save ${nm} to My Library`):on?`${nm}, saved in ${IN[it.saved]}`:`Save ${nm}`}" title="${code?(on?'Remove from My Library':'Save to My Library'):on?'Saved in '+IN[it.saved]:'Save'}">${I(on?'bookmark-check':'bookmark',size)}</button>`};
-function saveTo(it,to){needLogin('save',()=>{it.saved=to;drawPanel();toast(to==='logo'?'Added to My Brand as a logo.':'Saved to My Library.')})}
+function saveTo(it,to){needLogin('save',()=>{it.saved=to;drawPanel();toast(to==='logo'?'Saved to My Brand as a logo.':'Saved to My Library.')})}
 function unsave(it){const was=it.saved,L=it.type?S.generated:S.uploads,i=L.indexOf(it);it.saved=false;if(it.from)L.splice(i,1);drawPanel();
   toast(`Removed from ${IN[was]}.`,{act:'Undo',fn:()=>{it.saved=was;if(it.from)L.splice(i,0,it);drawPanel()},ms:7000})}
 /* a code can only go to the library, so its mark is a switch. A picture asks where it goes: the library or the logo slot */
 function markPick(b,it){
   if(it.type)return it.saved?unsave(it):saveTo(it,'lib');
   menuPop(b,it.saved==='logo'?[['Move to My Library',()=>saveTo(it,'lib')],['Remove from My Brand',()=>unsave(it)]]
-    :it.saved?[['Set as logo',()=>saveTo(it,'logo')],['Remove from My Library',()=>unsave(it)]]
-    :[['Save to My Library',()=>saveTo(it,'lib')],['Set as logo',()=>saveTo(it,'logo')]]);
+    :it.saved?[['Save as logo',()=>saveTo(it,'logo')],['Remove from My Library',()=>unsave(it)]]
+    :[['Save to My Library',()=>saveTo(it,'lib')],['Save as logo',()=>saveTo(it,'logo')]]);
 }
 /* fonts: one list for Text, the Font menu and My Brand */
 function pickFont(){needLogin('font',()=>{let i=$('#font-in');if(!i){i=document.createElement('input');i.type='file';i.id='font-in';i.accept='.ttf,.otf,.woff,.woff2';i.hidden=true;document.body.appendChild(i)}i.value='';i.onchange=()=>{if(i.files[0])addFont(i.files[0])};i.click()})}
@@ -368,13 +368,17 @@ function dropFont(name){
 /* a page inside a panel: opens at the top, and Back returns to where the list was */
 function subOpen(set){const p=$('#panel');S.back=p.scrollTop;set();drawPanel();p.scrollTop=0}
 function subBack(set){set();drawPanel();$('#panel').scrollTop=S.back||0}
+/* logged out, My Library has nothing to list, so a card says what is kept there. It can be closed; the title then keeps the link.
+   Label tables (P1) and templates (P2) show only with the notes on */
+const libCard=()=>{const row=(ic,t,id,st)=>`<li${id?` id="${id}"`:''}${st?' class="ltr"':''}>${I(ic,18)}<span>${t}</span>${st?`<span class="ant ${st}">${ST[st][0]}</span>`:''}</li>`;
+  return`<div class="card tipc libc" id="u-lib"><b>Log in to see what you’ve saved</b><button type="button" class="ib" id="u-lcx" aria-label="Close" title="Close">${F('close')}</button><ul>${row('image','Images and codes')}${row('table-2','Nutrition and Supplement Facts','u-nfd','p1')}${row('layout-template','Templates','u-tpl','p2')}</ul><button type="button" class="btn block" data-login>Log in</button></div>`};
 function pAssets(el){
   const tile=u=>`<div class="tl up"><button type="button" class="tlb" data-use="${u.id}" aria-label="Add ${esc(u.name)} to the design"><span class="tile"><img src="${u.src}" alt=""></span><span class="cap small">${esc(u.name)}</span></button>${svBtn(u,14,' svx')}${u.saved?'':`<button type="button" class="ib rmx" data-rm="${u.id}" aria-label="Remove ${esc(u.name)}" title="Remove">${I('x',14)}</button>`}</div>`;
   const code=g=>{const nm=esc(nameOf(g));return`<div class="tl up"><button type="button" class="tlb" data-usegen="${g.id}" aria-label="Add ${nm} to the design"><span class="tile">${g.type==='qr'?`<span class="qrt">${qrSvg(g.url,g.color,g.bg||'#FFFFFF')}</span>`:`<span class="qrt bar">${barcodeSvg(g.btype,g.num,{color:g.color,bg:g.bg,hrt:g.hrt})}</span>`}</span><span class="cap small">${nm}</span></button>${svBtn(g,14,' svx')}${g.saved?'':`<button type="button" class="ib rmx" data-rm="${g.id}" aria-label="Remove ${nm}" title="Remove">${I('x',14)}</button>`}</div>`};
   const at=w=>S.uploads.filter(u=>u.saved===w).map(tile);
-  const here=[...S.generated.filter(g=>!g.saved&&!g.from),...S.uploads.filter(u=>!u.saved)].sort((a,b)=>(b.t||0)-(a.t||0)).map(x=>x.type?code(x):tile(x));
+  const mine=(L,f)=>L.filter(x=>!x.from).sort((a,b)=>(b.t||0)-(a.t||0)).map(f),here=mine(S.uploads,tile),made=mine(S.generated,code);
   /* name, tiles, how many show before See all */
-  const G={here:['In this design',here,6],logo:['Logo',at('logo'),2],images:['Images',at('lib'),3],codes:['Codes',S.generated.filter(g=>g.saved).map(code),3]};
+  const G={here:['Uploaded in this project',here,6],made:['Codes in this project',made,3],logo:['Logo',at('logo'),2],images:['Images',at('lib'),3],codes:['Codes',S.generated.filter(g=>g.saved).map(code),3]};
   if(S.aall&&!G[S.aall][1].length)S.aall=null;
   if(S.aall)el.innerHTML=`${PH(`<button type="button" class="ib" id="u-back" aria-label="Back to My Assets" title="Back to My Assets">${I('arrow-left',20)}</button>${G[S.aall][0]}`)}<div class="grid3">${G[S.aall][1].join('')}</div>`;
   else{
@@ -386,17 +390,19 @@ function pAssets(el){
     <button type="button" class="drop" id="u-file"><b>Upload files</b><span>Logos, photos, illustrations, patterns</span><span>PNG, JPG, WebP or SVG, up to 10 MB each</span></button>
     <input type="file" id="u-in-file" accept=".png,.jpg,.jpeg,.webp,.svg" multiple hidden><input type="file" id="u-in-logo" accept=".png,.jpg,.jpeg,.webp,.svg" multiple hidden>
     ${S.tipOff?'':`<div class="card tipc" id="u-fa"><b>Finished artwork?</b><button type="button" class="ib" id="u-fax" aria-label="Close" title="Close">${F('close')}</button><p class="mut">Upload a print-ready dieline to skip designing. Get a 3D preview and a price.</p><button type="button" class="link" id="u-fago">Upload dieline</button></div>`}
-    <h3 id="u-here-h"><span>In this design</span>${all('here')}</h3>
-    ${G.here[1].length?`<div class="grid3" id="u-here">${some('here')}</div>`:'<p class="mut" id="u-here">Files you upload and codes you generate appear here.</p>'}
+    <h3 id="u-here-h"><span>Uploaded in this project</span>${all('here')}</h3>
+    ${G.here[1].length?`<div class="grid3" id="u-here">${some('here')}</div>`:'<p class="mut" id="u-here">Files you upload appear here.</p>'}
+    ${made.length?`<div class="subh" id="u-made-h"><span>Codes in this project</span>${all('made')}</div><div class="grid3" id="u-made">${some('made')}</div>`:''}
     <h3 class="cross" id="u-brand-h"><span>My Brand</span>${view}</h3>
     <div class="subh" id="u-logo-h"><span>Logo</span>${all('logo')}</div>
     <div class="grid3" id="u-logo">${some('logo')}<button type="button" class="tl addt" id="u-addlogo"><span class="tile">${F('plus')}</span><span class="cap small">Add logo</span></button></div>
     <div class="subh" id="u-fonts-h"><span>Fonts</span></div>
     <div class="stack" id="u-fonts" style="gap:8px">${S.fonts.map(f=>`<div class="li"><span class="nm" style="font-family:${f.css}">${esc(f.name)}</span><button type="button" class="ib" data-frm="${esc(f.name)}" aria-label="Remove ${esc(f.name)}" title="Remove">${I('x',16)}</button></div>`).join('')}<button type="button" class="btn block" id="u-font">Upload a font</button></div>
     ${RESV('u-brandc','p3','Brand colors','品牌色，不一定做。')}
-    <h3 class="cross" id="u-lib-h"><span>My Library</span>${view}</h3>
-    ${lib?['images','codes'].filter(k=>G[k][1].length).map(k=>`<div class="subh" id="u-${k}-h"><span>${G[k][0]}</span>${all(k)}</div><div class="grid3" id="u-${k}">${some(k)}</div>`).join(''):'<p class="mut" id="u-lib">Images and codes you save appear here. Use them in any design.</p>'}
-    ${RESV('u-nfd','p1','Saved label data','填过的营养表。')}${RESV('u-tpl','p2','My templates','自己存的模板。')}`;
+    <h3 class="cross" id="u-lib-h"><span>My Library</span>${S.libOff?view:''}</h3>
+    ${!S.user?(S.libOff?'':libCard()):lib?['images','codes'].filter(k=>G[k][1].length).map(k=>`<div class="subh" id="u-${k}-h"><span>${G[k][0]}</span>${all(k)}</div><div class="grid3" id="u-${k}">${some(k)}</div>`).join(''):'<p class="mut" id="u-lib">Images and codes you save appear here. Use them in any project.</p>'}
+    ${S.user?RESV('u-nfd','p1','Saved label data','填过的营养表。')+RESV('u-tpl','p2','My templates','自己存的模板。'):''}`;
+    if($('#u-lcx'))$('#u-lcx').onclick=()=>{S.libOff=true;drawPanel();$('#u-lib-h [data-login]').focus()};
     const pick=$('#u-in-file'),z=$('#u-file');
     pick.onchange=e=>takeFiles(e.target.files);$('#u-in-logo').onchange=e=>takeFiles(e.target.files,'logo');
     z.onclick=()=>pick.click();z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');z.ondrop=e=>{e.preventDefault();z.classList.remove('over');takeFiles(e.dataTransfer.files)};
@@ -542,7 +548,7 @@ function pLabels(el){
     el.innerHTML=`${PH('Labels')}
     <div class="stack" style="gap:12px">
       <button type="button" class="lcard" data-lt="qr"><span class="th">${I('qr-code',24)}</span><span class="tx2"><b>QR Code</b><span class="mut">A link or text people can scan</span></span>${I('chevron-right',20)}</button>
-      <button type="button" class="lcard" data-lt="barcode"><span class="th">${I('barcode',24)}</span><span class="tx2"><b>Barcode</b><span class="mut">UPC-A or EAN-13 for retail</span></span>${I('chevron-right',20)}</button>
+      <button type="button" class="lcard" data-lt="barcode"><span class="th">${F('rail-labels')}</span><span class="tx2"><b>Barcode</b><span class="mut">UPC-A or EAN-13 for retail</span></span>${I('chevron-right',20)}</button>
       ${RESV('l-nf','p1','Nutrition Facts, Supplement Facts','营养表也放在这里，点进去是一整页。')}
     </div>`;
     $$('[data-lt]',el).forEach(b=>b.onclick=()=>{S.ltab=b.dataset.lt;L.editId=null;drawPanel()});
@@ -591,7 +597,7 @@ function placeGen(g){
 let dragLayer=null;
 function pLayers(el){
   const list=D.objs.filter(o=>o.side===S.side).slice().reverse(),so=selObjs(),canG=so.length>1,canU=so.some(o=>o.g);
-  const th=o=>o.type==='text'?I('type',20):o.type==='image'?`<img src="${o.src}" alt="">`:o.type==='icon'?I(o.icon,20,null,2):I(o.type==='qr'?'qr-code':'barcode',20);
+  const th=o=>o.type==='text'?I('type',20):o.type==='image'?`<img src="${o.src}" alt="">`:o.type==='icon'?I(o.icon,20,null,2):(o.type==='qr'?I('qr-code',20):F('rail-labels'));
   const gids=[...new Set(D.objs.filter(o=>o.g).map(o=>o.g))],gname=g=>'Group '+(gids.indexOf(g)+1);
   const at=id=>list.findIndex(x=>x.id===id);
   const row=(o,sub)=>`<div class="ly${sub?' sub':''}${S.sel.includes(o.id)?' on':''}${o.hidden?' hid':''}${o.lk?' lk':''}" draggable="true" data-l="${o.id}" tabindex="0"><span class="th">${th(o)}</span>${S.rename===o.id?`<input class="rn" id="ly-rn" value="${esc(o.name)}" aria-label="Layer name">`:`<span class="nm">${esc(o.name)}</span>${o.fin?`<span class="fin" title="${o.fin}" role="img" aria-label="Finish: ${o.fin}">${I('stamp',14)}</span>`:''}<span class="fc">${o.face}</span>`}<span class="ud"${at(o.id)===0?' id="ly-up"':''}><button type="button" class="ib" data-up="${o.id}" aria-label="Move ${esc(o.name)} up" title="Move up"${at(o.id)===0?' disabled':''}>${I('chevron-up',14)}</button><button type="button" class="ib" data-dn="${o.id}" aria-label="Move ${esc(o.name)} down" title="Move down"${at(o.id)===list.length-1?' disabled':''}>${I('chevron-down',14)}</button></span><button type="button" class="ib" data-lk="${o.id}" aria-label="${o.lk?'Unlock':'Lock'} ${esc(o.name)}" title="${o.lk?'Unlock':'Lock'}" aria-pressed="${!!o.lk}">${I(o.lk?'lock':'lock-open',18)}</button><button type="button" class="ib" data-eye="${o.id}" aria-label="${o.hidden?'Show':'Hide'} ${esc(o.name)}">${I(o.hidden?'eye-off':'eye',20)}</button></div>`;
@@ -696,7 +702,7 @@ function drawStage(){
     +p.creases.map(c=>`<i class="crease ${c[3]}" style="left:${c[0]}px;top:${c[1]}px;${c[3]==='h'?'width':'height'}:${c[2]}px"></i>`).join('')
     +(S.dims?p.dimsAt.map(m=>`<div class="dimln ${m[1]}" style="left:${m[2]}px;top:${m[3]}px;${m[1]==='h'?'width':'height'}:${m[4]}px"><span>${lenLabel(dm[m[0]])}</span></div>`).join('')
     +(pouch?`<div class="dimln seal" style="left:20px;top:408px"><span>Seal ${lenLabel(sealPx()/PX_IN)}</span></div>`:''):'');
-  $('#lgd').innerHTML=`<i></i><span>Trim line</span>${pouch?'<i class="seal"></i><span>Seal boundary</span>':'<i class="crease"></i><span>Crease line</span>'}<span class="cap2">Guide lines don’t print.</span>`;
+  $('#lgd').innerHTML=`<i></i><span>Trim line</span>${pouch?'<i class="seal"></i><span>Seal boundary</span>':'<i class="crease"></i><span>Crease line</span>'}<span class="cap2">These lines won’t be printed.</span>`;
   const hint=S.pickFace?'Click a face on the dieline':!S.face&&p.faces.length>1?'Select a face to start adding to it':'';
   $('#cvx').innerHTML=`${twoSided()?`<div class="seg" role="group" aria-label="Side">${p.sides.map(s=>`<button type="button" class="${S.side===s?'on':''}" data-side="${s}" aria-pressed="${S.side===s}">${s}</button>`).join('')}</div>`:''}${hint?`<span class="hint">${hint}</span>`:''}`;
   $$('[data-side]').forEach(b=>b.onclick=()=>{if(S.side===b.dataset.side)return;S.side=b.dataset.side;S.sel=[];S.face=null;drawAll()});
@@ -1181,18 +1187,18 @@ const NOTES=[
   N('graphics','p2','贴图元素库','','重新选提供哪些素材，现在的很多不能用：一张图里拼了很多个，或者带字。每个贴图是独立图层，可以自由组合。单独上线。'),
   N('graphics','p3','AI 生成','','找不到时，让 AI 画一个。'),
 
-  N('assets','chg','My Assets','上传在 Image 入口里：上传区、Image library、Uploaded images 在同一个面板。','改：自己的东西单独一个入口，排在最上面，分三组：In this design（这份设计的图和码）、My Brand（logo 和字体）、My Library（存下来的图和码）。图库去了 Graphics › Images。','#panel .pht h2','r'),
-  N('assets','live','Upload files','点击或拖入，PNG、JPG、WebP、SVG，每张最多 10 MB，每批最多 10 张，重复的文件有提示。传完直接放进画布的当前面。访客每天最多传 10 张，超了提示登录。','传完同时列在 In this design。','#u-file'),
+  N('assets','chg','My Assets','上传在 Image 入口里：上传区、Image library、Uploaded images 在同一个面板。','改：自己的东西单独一个入口，排在最上面，分三组：Uploaded in this project（这个项目里传的图）、My Brand（logo 和字体）、My Library（存下来的图和码）。图库去了 Graphics › Images。','#panel .pht h2','r'),
+  N('assets','live','Upload files','点击或拖入，PNG、JPG、WebP、SVG，每张最多 10 MB，每批最多 10 张，重复的文件有提示。传完直接放进画布的当前面。访客每天最多传 10 张，超了提示登录。','传完同时列在 Uploaded in this project。','#u-file'),
   N('assets','chg','Finished artwork?','只有 Rollstock 订样品、已生成 Dieline 时，Image 面板里有 Upload my artwork。','改：所有品类都有这条提示，放在上传区下面，点 Upload dieline 去 Flow A 上传成品。能点 X 关掉，关掉以后不再出现。','#u-fa b','r'),
-  N('assets','chg','In this design','Image 面板有 Uploaded images，QR Code 和 Barcode 各有一个 Generated 列表。登录后都自动按账号存，每份设计里都列出来。','改：这份设计里传的图、生成的码自动列在这里，可以再放一次，不用登录。存了的挪到 My Brand 或 My Library，同一个东西只出现在一组里。','#u-here-h span','r'),
-  N('assets','new','存图和码','没有这一步，登录后传了、生成了就自动存。','新增：每个图和码上有一个标记，点了存下来，别的设计也能用。图可以选 Save to My Library 或 Set as logo，码存进 My Library。访客点的时候先登录。','#u-here .sv','b'),
+  N('assets','chg','Uploaded in this project','Image 面板有 Uploaded images，QR Code 和 Barcode 各有一个 Generated 列表。登录后都自动按账号存，每份设计里都列出来。','改：这个项目里传的图自动列在这里，可以再放一次，不用登录。存过的也留在这里，标记变成绿色打勾。生成的码单独一段，叫 Codes in this project。','#u-here-h span','r'),
+  N('assets','new','存图和码','没有这一步，登录后传了、生成了就自动存。','新增：每个图和码左上角有收藏标记，存了别的项目也能用。图点了选 Save to My Library 或 Save as logo，码直接存进 My Library。访客点的时候先登录。','#u-here .sv','b'),
   N('assets','live','删除','传过的图、生成过的码都可以删除。','已经放到画布上的不受影响。','#u-here .rmx','b'),
   N('assets','chg','上传失败','格式不对、超过 10 MB 的文件直接跳过，提示 2.4 秒后消失。没传上去的图留本地副本，保存设计时自动重试。','改：弹一个 toast，写明是哪个文件、什么原因。自动重试不变。'),
   N('assets','new','My Brand','没有。','新增：放品牌固定要用的东西，每份设计都看得到，别的功能会直接读。Fonts 出现在文字工具条的 Font 里。Logo 先存着，模板上线后自动填进模板。','#u-brand-h > span','r'),
-  N('assets','new','Logo','没有。','新增：用户放进来的才是 logo，系统不判断。两种放法：点 Add logo 上传，或者点图上的标记选 Set as logo。可以放多个。','#u-addlogo'),
+  N('assets','new','Logo','没有。','新增：用户放进来的才是 logo，系统不判断。两种放法：点 Add logo 上传，或者点图上的收藏标记选 Save as logo。可以放多个。','#u-addlogo'),
   N('assets','chg','Fonts','传过的字体只记在当前浏览器里，换一台电脑就没有。','改：按账号存，传了自动列在这里，不用标记。和 Text 里的 Manage fonts 是同一份清单。','#u-fonts-h span','r'),
   N('assets','chg','My Library','登录后传的图、生成的码都自动按账号存，分别列在 Image › Uploaded images 和 Assets 的 Generated 列表里。','改：只放手动存下来的图和码，每份设计都看得到，点了放进画布。系统按类型分成 Images、Codes，不用用户整理。移出 My Library 不影响已经放到画布上的。','#u-lib-h > span','r'),
-  N('assets','live','没登录时','存过的内容要登录才能看。','My Brand、My Library 标题右边写 Log in to view。','#u-lib-h [data-login]','b'),
+  N('assets','chg','没登录时','存过的内容要登录才能看。','改：My Library 放一张提示卡片，写明登录后能看到什么：存过的图和码、填过的 Nutrition / Supplement Facts（P1）、模板（P2）。能点 X 关掉，关掉以后标题右边留 Log in to view。','#u-lib b','r'),
   N('assets','new','在 Account 里管理','没有。','新增：Account 里加一页，和存进账号的是同一份，能改名、能删。改了或删了，已经做好的设计不变。'),
   N('assets','p3','Brand colors','','品牌色放在 My Brand。跟 AI 一起考虑，不一定做。','#u-brandc',null,false),
   N('assets','p1','Saved label data','','填过的营养表存在 My Library，换包装不用重填。','#u-nfd',null,false),
@@ -1234,7 +1240,7 @@ const NOTES=[
   N('bars','chg','inch / mm','在 Setup 的 Size 里切单位。','改：放到画布顶部工具条，标尺、尺寸标注、W / H 一起换。','#top .seg','b'),
   N('bars','chg','Save','手动 Save，旁边显示 Not saved yet 或 Last saved at 14:18。访客点 Save 先弹登录。登录后每 3 分钟自动存一次。','改：按钮自己显示状态。有改动没存是 Save 加一个点，然后是 Saving…、Saved。没存上时变成 Try again，同时写明原因。上次保存的时间放进 tooltip，鼠标移上去就显示。登录和自动保存不变。','#t-save','tl'),
   N('bars','live','Dieline','8 种包装的顶栏都有 Download dieline，选 AI 或 PDF，要先登录。','按钮上只写 Dieline。','#t-dl','b'),
-  N('bars','chg','返回产品页','顶栏最左边有返回箭头 ←。','改：挪进 ⋯ 菜单，叫 Back to product page。','#t-more','tl'),
+  N('bars','del','返回产品页','顶栏最左边有返回箭头 ←。','删：不放返回产品页的入口。⋯ 里 P0 没有内容，等 P1、P2 的功能上线再出现。','#t-more','tl'),
   N('bars','p2','Rename、Duplicate','没有。','给整份设计改名、复制一份，放在 ⋯ 里。跟多 SKU、购物车一起上线。','#t-more','b'),
   N('bars','p1','First-time tutorial','没有。','第一次打开时分几步介绍左栏、画布、右侧和 Checkout。能跳过，在 ⋯ 里能重新打开。'),
   N('bars','p4','分享链接','','用链接把设计分享给别人看。'),
@@ -1244,7 +1250,7 @@ const NOTES=[
 
   N('canvas','chg','面名标签和选面','点刀线图上的面可以选中，3D 转过去，高亮约 2 秒后消失。pouch 的面上有浅灰色 FRONT、BACK、GUSSET 字样，盒子没有。','改：每个品类的每个面都有面名标签，选中的面一直高亮。选面时 3D 照旧转过去。','#stage .fname.on','r'),
   N('canvas','live','尺寸标注','刀线图上标着宽、高、底的尺寸和封边宽度，跟着 inch / mm 换。','','#stage .dimln.v','tl'),
-  N('canvas','live','刀线图例','画布右下角：Trim line、Seal boundary（盒子和购物袋是 Crease line，Rollstock 多一个 Eye mark）、Guide lines do not print.','','#lgd','tl'),
+  N('canvas','chg','刀线图例','画布右下角：Trim line、Seal boundary（盒子和购物袋是 Crease line，Rollstock 多一个 Eye mark）、Guide lines do not print.','改：说明改成 These lines won’t be printed.，其他不变。','#lgd','tl'),
   N('canvas','live','Outside / Inside','双面印刷的盒子在画布右上角切 Outside / Inside，切换后清空选中。','','#cvx .seg','b'),
   N('canvas','live','在画布上拖 Add-ons','拉链、Valve 可以在画布上拖，和别的重叠时弹回并报错。','','#stage [data-zip],#stage [data-valve]','tl'),
   N('canvas','live','移动、缩放、旋转、框选','拖动，拖角缩放，拖蓝色手柄旋转。框选或 ⌘A 选中几个，几个共用一个框，拖角一起缩放。',''),
