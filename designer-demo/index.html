@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Dylign designer demo</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/montserrat@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/work-sans@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/raleway@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/josefin-sans@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/quicksand@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/700.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<div id="app">
+  <div id="rulerT" aria-hidden="true"></div>
+  <div id="rulerL" aria-hidden="true"></div>
+  <div id="rulerC" aria-hidden="true"></div>
+  <div id="left">
+    <nav id="rail" aria-label="Tools"></nav>
+    <aside id="panel" aria-label="Tool panel"></aside>
+  </div>
+  <main id="mid">
+    <div id="top" role="toolbar" aria-label="File"></div>
+    <div id="cvx"></div>
+    <div id="scroll"><div id="stage"></div></div>
+    <div id="ftb" hidden role="toolbar" aria-label="Selection"></div>
+    <div id="bot" role="toolbar" aria-label="History and zoom"></div>
+    <div id="lgd" role="note" aria-label="Guide lines on the dieline"></div>
+    <div id="wt" lang="zh-Hans">
+      <div class="wtb"><button type="button" id="wt-on" aria-pressed="true">标注：开</button><button type="button" id="wt-list" aria-expanded="false" aria-controls="notes">清单</button></div>
+    </div>
+  </main>
+  <aside id="right" aria-label="Price, preview and order options">
+    <div id="tot" class="gl"></div>
+    <div id="pv3" class="gl"></div>
+    <div id="opts" class="gl"></div>
+  </aside>
+</div>
+<div id="modal" hidden></div>
+<div id="co" hidden></div>
+<div id="toast" hidden role="status"></div>
+<div id="marq" hidden></div>
+<div id="anhl" hidden></div>
+<div id="anno" lang="zh-Hans"></div>
+<div id="antip" lang="zh-Hans" role="tooltip" hidden></div>
+<aside id="notes" lang="zh-Hans" aria-label="功能标注清单" hidden></aside>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
