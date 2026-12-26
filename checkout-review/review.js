@@ -10,7 +10,7 @@
   var S;
   function start(kase) {
     if (!CASES.some(function (c) { return c[0] === kase; })) kase = 'max';
-    S = { kase: kase, step: 0, view: 'flat', page: 1, kept: false, done: [], open: null, ship: 0 };
+    S = { kase: kase, step: 0, view: 'flat', scroll: 0, kept: false, done: [], open: null, ship: 0 };
     S.open = (cards()[0] || {}).id || null;
     history.replaceState(null, '', '#' + kase);
     draw();
@@ -73,14 +73,17 @@
   function picture() {
     var bad = S.kase === 'trim';
     if (S.view !== 'flat') return '3d-' + (bad ? 'issue' : S.kase === 'none' ? 'plain' : 'upload') + '-' + S.view;
-    return S.page === 2 ? 'upload-2' : bad ? 'upload-issue' : 'upload-1';
+    return bad ? 'upload-issue' : 'upload-1';
   }
   function seg() {
     var b = function (attr, v, t, on) { return '<button ' + attr + '="' + v + '" aria-pressed="' + on + '">' + t + '</button>'; };
-    return '<div class="seg"><div>' + [['inflated', 'Filled'], ['opened', 'Opened'], ['flat', 'Flat proof']].map(function (x) { return b('data-view', x[0], x[1], S.view === x[0]); }).join('') + '</div>' +
-      (S.kase === 'pages' && S.view === 'flat' ? '<div>' + [1, 2].map(function (n) { return b('data-page', n, 'Page ' + n, S.page === n); }).join('') + '</div>' : '') + '</div>';
+    return '<div class="seg"><div>' + [['inflated', 'Filled'], ['opened', 'Opened'], ['flat', 'Flat proof']].map(function (x) { return b('data-view', x[0], x[1], S.view === x[0]); }).join('') + '</div>' + '</div>';
+  }
+  function pages() {
+    return '<div class="pages" tabindex="0" role="region" aria-label="Flat proof, 2 pages">' + [1, 2].map(function (n) { return '<div class="split"><span>Page ' + n + '</span></div><img src="img/upload-' + n + '.webp" width="1384" height="1220" alt="Flat proof, page ' + n + '">'; }).join('') + '</div>';
   }
   function draw(focus) {
+    var old = $('.pages'); if (old) S.scroll = old.scrollTop;
     var st = steps(), h = here(), notes = S.kase === 'notes', last = h === 'Payment' || h === 'Confirmation', p = picture(), three = p.indexOf('3d-') === 0;
     var stuck = h === 'Artwork' ? S.kase === 'checking' || (BAD.indexOf(S.kase) > -1 && !S.kept) : h === 'Review' && S.done.length < cards().length;
     var next = st[S.step + 1], cta = next === 'Review' ? 'Continue to review' : next === 'Confirmation' ? 'Submit order' : next === 'Shipping' ? 'Select shipping' : 'Continue to payment';
@@ -89,9 +92,10 @@
     $('#app').className = last ? 'last' : '';
     $('#app').innerHTML = '<button class="back" data-do="edit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3m5-5l-5 5 5 5"/></svg>' + (last ? 'Back to orders' : 'Back to editing') + '</button>' +
       '<ol class="steps">' + st.map(function (l, i) { return '<li class="' + (i <= S.step ? 'on' : '') + '"' + (i === S.step ? ' aria-current="step"' : '') + '><i>' + (i < S.step ? '✓' : i + 1) + '</i>' + l + '</li>'; }).join('') + '</ol>' +
-      (last ? result() : '<main class="stage"><div class="pic' + (three ? '' : ' flat') + '"><img src="img/' + p + '.webp" alt="' + (three ? '3D pouch preview' : 'Flat proof of the pouch') + '"></div>' + seg() + '</main>' +
+      (last ? result() : '<main class="stage">' + (S.kase === 'pages' && !three ? pages() : '<div class="pic' + (three ? '' : ' flat') + '"><img src="img/' + p + '.webp" alt="' + (three ? '3D pouch preview' : 'Flat proof of the pouch') + '"></div>') + seg() + '</main>' +
       '<aside class="panel"><div class="scroll">' + (h === 'Artwork' ? artwork() : h === 'Review' ? review() : shipping()) + '</div><div class="foot"><div class="price"><span class="mute">' + (notes ? 'Estimate · final price to be confirmed' : h === 'Shipping' ? 'Total' : '1,000 units') + '</span><b>' + (notes ? '$560–$680' : h === 'Shipping' ? total() : '$612.00') + '</b>' + (cta === 'Submit order' ? '<span class="mute">You won’t be charged yet.</span>' : '') + '</div>' +
       (S.step ? '<button class="sec" data-do="prev">Back</button>' : '') + '<button class="pri" data-do="next"' + (stuck ? ' disabled' : '') + '>' + cta + '</button></div></aside>');
+    if ($('.pages')) $('.pages').scrollTop = S.scroll;
     if (focus) { var el = $(focus); if (el) el.focus({ preventScroll: true }); }
   }
   var timer;
@@ -102,7 +106,6 @@
     if (d.go) return go(+d.go);
     if (d.ship) { S.ship = +d.ship; return draw('[data-ship="' + d.ship + '"]'); }
     if (d.view) { S.view = d.view; return draw('[data-view="' + d.view + '"]'); }
-    if (d.page) { S.page = +d.page; return draw('[data-page="' + d.page + '"]'); }
     if (d.open) { S.open = S.open === d.open ? null : d.open; return draw('[data-open="' + d.open + '"]'); }
     if (d.ok) { S.done.push(d.ok); var n = cards().filter(function (c) { return S.done.indexOf(c.id) < 0; })[0]; S.open = n ? n.id : null; return draw(n ? '[data-ok="' + n.id + '"]' : '[data-do="next"]'); }
     if (d.do === 'keep') { S.kept = true; return draw('[data-do="next"]'); }
