@@ -33,7 +33,7 @@
   function fins() { return S.kase === 'none' ? [] : Object.keys(FIN); }
   function cards() {
     if (S.kase === 'none') return [];
-    return [{ id: 'dieline', title: 'Dieline', side: '2 add-ons', body: item('Standard zipper', 'Y 30 mm (1.18 in) from top, band 13 mm (0.51 in)') + item('Tear notch', 'Left and right notches, Y 15 mm (0.59 in) from top') }]
+    return [{ id: 'addons', title: 'Add-ons', side: '2', body: item('Standard zipper', 'Y 30 mm (1.18 in) from top, band 13 mm (0.51 in)') + item('Tear notch', 'Left and right notches, Y 15 mm (0.59 in) from top') }]
       .concat(fins().map(function (f) { return { id: f, title: FIN[f][0], side: '', body: '<p>' + FIN[f][1] + '</p><div class="look"><b>What to review</b>' + LOOK.map(function (l) { return '<p><b>' + l[0] + ':</b> ' + l[1] + '</p>'; }).join('') + '</div>' }; }));
   }
   function tick(k) { return '<span class="tick ' + k + '" aria-hidden="true">' + (k === 'done' ? '<svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7l2.7 2.7L10.5 4"/></svg>' : k === 'bad' ? '!' : '') + '</span>'; }
@@ -83,6 +83,7 @@
     return bad ? 'upload-issue' : 'upload-1';
   }
   function seg() {
+    if (here() === 'Review') return '';
     var b = function (attr, v, t, on) { return '<button ' + attr + '="' + v + '" aria-pressed="' + on + '">' + t + '</button>'; };
     return '<div class="seg"><div>' + [['inflated', 'Filled'], ['opened', 'Opened'], ['flat', 'Flat proof']].map(function (x) { return b('data-view', x[0], x[1], S.view === x[0]); }).join('') + '</div>' + '</div>';
   }
