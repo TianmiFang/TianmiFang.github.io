@@ -69,3 +69,8 @@ h2{font-size:24px;line-height:32px;font-weight:700}
 .pages img{display:block;width:100%;height:auto}
 .split{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;color:#6b6b66;font-size:13px;font-weight:600}
 .split:after{content:"";flex:1;height:1px;background:#d6d8d2}
+[hidden]{display:none!important}
+.top:focus-visible{outline-offset:-4px}
+.say{flex:1;display:grid;gap:2px}
+.item{display:grid;gap:2px}.item+.item{margin-top:12px}.item span{color:#55554f}
+.look{display:grid;gap:6px;margin-top:12px}.look>b{font-size:14px}
