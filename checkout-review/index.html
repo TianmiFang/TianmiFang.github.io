@@ -5,15 +5,19 @@
 <meta name="viewport" content="width=1280">
 <meta name="robots" content="noindex">
 <title>Flow A checkout demo</title>
-<link rel="stylesheet" href="review.css?v=517d189e">
+<link rel="stylesheet" href="review.css?v=1e57d449">
 </head>
 <body>
 <div class="bar" lang="zh">
-  <div class="bar-row"><b>Flow A · 上传文件以后到下单</b><span>看步骤、内容和文案，样式以 Figma 为准。3D 是静态图，不能旋转。</span></div>
-  <div class="bar-row"><span class="lab">步骤</span><div id="steps" class="pills"></div><span class="lab" id="caselab">情况</span><div id="cases" class="pills"></div></div>
+  <div class="bar-row"><div class="pills tabs"><button data-tab="new" aria-pressed="true">Flow A 新流程</button><button data-tab="live" aria-pressed="false">线上汇总</button></div><span class="only-new">看步骤、内容和文案，样式以 Figma 为准。3D 是静态图，不能旋转。</span></div>
+  <div class="bar-row only-new"><span class="lab">步骤</span><div id="steps" class="pills"></div><span class="lab" id="caselab">情况</span><div id="cases" class="pills"></div></div>
 </div>
 <div id="app" lang="en"></div>
+<main id="live" lang="zh"></main>
+<dialog id="big" lang="zh" aria-label="大图"><div class="big-top"><span></span><button data-big="-1">上一张</button><button data-big="1">下一张</button><button data-big="x">关闭</button></div><img alt=""></dialog>
 <div id="toast" role="status" lang="zh"></div>
+<script>window.openLive = location.hash === "#live";</script>
 <script src="review.js?v=d24e771a"></script>
+<script src="live.js?v=7bfd42a1"></script>
 </body>
 </html>
