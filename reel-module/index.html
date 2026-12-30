@@ -292,7 +292,9 @@ button{font:inherit;color:inherit}
   let active = 2, sound = false, inView = false, userPaused = false, raf = 0;
   let prevD = cards.map(() => 0);
   // With a pointer that can hover, the card under it grows where it is. On touch screens the chosen card slides to the centre.
-  let base = null, pointerIn = false, hoverTimer = 0, hoverTarget = -1, lastX = -1, lastY = -1, moved = false, ptrX = null;
+  let base = null, pointerIn = false, hoverTimer = 0, hoverTarget = -1, lastX = -1, lastY = -1, moved = false, ptrX = null, restTimer = 0;
+  let order = cards.map((c, i) => i); // left-to-right order of the cards on screen
+  const REST_DELAY = 600;
   const HOVER_DELAY = 150;
   const canHover = matchMedia('(hover: hover) and (min-width: 768px)');
   const inPlace = () => canHover.matches;
@@ -351,27 +353,27 @@ button{font:inherit;color:inherit}
     const first = animate && !reduce.matches ? cards.map(c => c.getBoundingClientRect()) : null;
     const fixed = inPlace();
     if (fixed && (recentre || base === null)) {
-      // Keep the strip covering the viewport; centre the active card when there is room to.
-      const total = (N - 1) * (sw + gap) + cw, edge = innerWidth / 2 - px('--page-margin');
-      base = -(active * (sw + gap) + cw / 2);
-      base = total <= 2 * edge ? -total / 2 : Math.min(-edge, Math.max(edge - total, base));
+      // At rest the row is symmetric: the active card in the middle, the others wrapped round it.
+      order = cards.map((c, k) => (active - HALF + k + N) % N);
+      base = -(HALF * (sw + gap) + cw / 2);
     } else if (fixed) {
       // A card cut by the viewport edge slides in as it grows: only as far as it takes to show it whole,
       // and never so far that it leaves the pointer (the next card would land under it and take over).
       const edge = innerWidth / 2 - px('--page-margin'), KEEP = 16;
-      const l = base + active * (sw + gap), r = l + cw, p = ptrX === null ? null : ptrX - innerWidth / 2;
+      const l = base + order.indexOf(active) * (sw + gap), r = l + cw, p = ptrX === null ? null : ptrX - innerWidth / 2;
       let shift = r > edge ? edge - r : l < -edge ? -edge - l : 0;
       if (shift < 0 && p !== null) shift = Math.min(0, Math.max(shift, p + KEEP - r));
       if (shift > 0 && p !== null) shift = Math.max(0, Math.min(shift, p - KEEP - l));
       base += shift;
     }
+    const at = order.indexOf(active);
     cards.forEach((c, i) => {
-      const d = dist(i), on = d === 0, w = on ? cw : sw;
+      const d = dist(i), on = d === 0, w = on ? cw : sw, pos = order.indexOf(i);
       const x = on ? 0 : Math.sign(d) * (cw / 2 + gap + sw / 2 + (Math.abs(d) - 1) * (sw + gap));
       if (animate && on !== c.classList.contains('is-active')) { c.classList.remove('is-swap'); void c.offsetWidth; c.classList.add('is-swap'); }
       c.classList.toggle('is-active', on);
       c.classList.toggle('is-far', !fixed && Math.abs(d) > 2 && innerWidth < 2 * (Math.abs(x) - sw / 2));
-      c.style.left = `calc(50% + ${fixed ? base + i * (sw + gap) + (i > active ? cw - sw : 0) : x - w / 2}px)`;
+      c.style.left = `calc(50% + ${fixed ? base + pos * (sw + gap) + (pos > at ? cw - sw : 0) : x - w / 2}px)`;
       c.querySelector('.reel__hit').setAttribute('aria-label', on ? 'Pause or play the ' + items[i].brand + ' video' : 'Show the ' + items[i].brand + ' video');
       if (!on) { c.classList.remove('is-playing', 'is-paused'); const v = c.querySelector('video'); if (v) v.pause(); }
     });
@@ -381,6 +383,10 @@ button{font:inherit;color:inherit}
         const d = dist(i);
         if (!fixed && Math.abs(d - prevD[i]) > 1) return; // wraps round the back, no glide
         const last = c.getBoundingClientRect();
+        if (fixed && Math.abs(first[i].left - last.left) > 3.5 * (sw + gap)) { // wrapped to the other end: fade in there
+          c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+          return;
+        }
         const s = first[i].width / last.width;
         const dx = (first[i].left + first[i].width / 2) - (last.left + last.width / 2);
         const dy = first[i].top - last.top;
@@ -407,8 +413,13 @@ button{font:inherit;color:inherit}
 
   // Hover version: the pointer has to rest on a card for HOVER_DELAY, and a page scroll under a still pointer does not count.
   document.addEventListener('mousemove', e => { moved = e.screenX !== lastX || e.screenY !== lastY; lastX = e.screenX; lastY = e.screenY; ptrX = e.clientX; }, true);
-  stage.addEventListener('mouseenter', () => { pointerIn = true; });
-  stage.addEventListener('mouseleave', () => { pointerIn = false; });
+  stage.addEventListener('mouseenter', () => { pointerIn = true; clearTimeout(restTimer); });
+  // Pointer gone: the video keeps playing (people move the pointer away to watch), and the row settles back
+  // to its symmetric resting layout round the card that is playing.
+  stage.addEventListener('mouseleave', () => {
+    pointerIn = false; clearTimeout(restTimer);
+    restTimer = setTimeout(() => { if (inPlace() && !pointerIn) layout(true, true); }, REST_DELAY);
+  });
   cards.forEach((card, i) => {
     card.addEventListener('mousemove', () => {
       // Sound on or paused by hand means the visitor is watching this one: only a click switches then.
