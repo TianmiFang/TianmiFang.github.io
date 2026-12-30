@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trusted by over 1,000 brands | Dylign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/24px var(--font);color:var(--black-1);background:var(--black-6)}
+::selection{background:var(--green-4);color:var(--black-1)}
+button{font:inherit;color:inherit}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--green-2);outline-offset:2px}
+
+/* sizes of the centre card and the side cards */
+.reels{--cw:340px;--ch:544px;--sw:256px;--sh:408px;--gap:24px;--dur-expand:480ms}
+
+.reels{background:var(--background);padding:var(--space-80) 0;overflow:clip}
+.reels__title{margin:0 0 var(--space-48);padding:0 var(--page-margin);text-align:center;text-wrap:balance}
+.reels__stage{position:relative;margin:0;padding:0;list-style:none;touch-action:pan-y}
+
+.reel{position:absolute;top:calc((var(--ch) - var(--sh)) / 2);width:var(--sw);transform-origin:50% 0;transition:transform var(--dur-expand) var(--ease-out);will-change:transform}
+.reel.is-active{top:0;width:var(--cw)}
+.reel.is-far{visibility:hidden}
+
+.reel__media{position:relative;height:var(--sh);border-radius:var(--radius-card);overflow:hidden;background:var(--black-4)}
+.reel.is-active .reel__media{height:var(--ch)}
+.reel__media img,.reel__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel__media video{opacity:0;transition:opacity var(--dur-expand) var(--ease-out)}
+.reel.is-playing .reel__media video{opacity:1}
+.reel__hit{position:absolute;inset:0;width:100%;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer}
+.reel__hit:focus-visible{outline:2px solid var(--black-6);outline-offset:-4px}
+
+.disc{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius-full);background:rgba(28,28,28,.72);color:var(--black-6)}
+.reel__play{position:absolute;right:var(--space-12);bottom:var(--space-12);pointer-events:none;transition:background-color var(--dur-fast) ease-out}
+.reel__media:hover .reel__play{background:var(--black-1)}
+.reel.is-active .reel__play{right:auto;bottom:auto;left:50%;top:50%;width:60px;height:60px;transform:translate(-50%,-50%);opacity:0}
+.reel.is-active.is-paused .reel__play{opacity:1}
+
+.reel__sound{position:absolute;right:var(--space-12);bottom:var(--space-16);display:none;padding:0;border:0;cursor:pointer;transition:background-color var(--dur-fast) ease-out}
+.reel__sound::after{content:"";position:absolute;inset:-2px}
+.reel.is-active .reel__sound{display:grid}
+.reel__sound:hover,.reel__sound:active{background:var(--black-1)}
+.reel__sound:focus-visible{outline-color:var(--black-6)}
+.reel__bar{position:absolute;left:0;right:0;bottom:0;display:none;height:4px;background:rgba(255,255,255,.4);pointer-events:none}
+.reel.is-active .reel__bar{display:block}
+.reel__bar i{display:block;height:100%;background:var(--black-6);transform:scaleX(0);transform-origin:left}
+
+.reel__product{display:block;margin-top:var(--space-12);padding:var(--space-12);border-radius:var(--radius-card);background:var(--black-6);color:inherit;text-decoration:none}
+.reel__row{display:flex;align-items:center;gap:var(--space-12)}
+.reel__thumb{flex:none;width:56px;height:56px;object-fit:contain}
+.reel__text{display:block;min-width:0}
+.reel__brand{display:block;font:700 14px/18px var(--font)}
+.reel__name{display:block;font:400 14px/18px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{display:block;margin-top:var(--space-4);font:600 16px/24px var(--font);color:var(--black-1);font-variant-numeric:tabular-nums}
+.reel.is-active .price{font:600 20px/28px var(--font)}
+.btn-primary{display:none;align-items:center;justify-content:center;height:var(--control-h);margin-top:var(--space-12);padding:0 var(--space-24);border-radius:var(--radius-control);background:var(--green-2);color:var(--black-6);font:600 16px/24px var(--font);transition:background-color var(--dur-fast) ease-out}
+.reel.is-active .btn-primary{display:flex}
+.reel__product:hover .btn-primary{background:var(--green-1)}
+.reel__product:active .btn-primary{background:var(--green-3)}
+.reel:not(.is-active) .reel__product:hover .reel__brand{color:var(--green-2)}
+
+.reels__pager{display:flex;justify-content:center;gap:var(--space-12);margin-top:var(--space-32)}
+.icon-btn{position:relative;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--black-4);border-radius:var(--radius-control);background:var(--black-6);color:var(--black-1);cursor:pointer;transition:color var(--dur-fast) ease-out,background-color var(--dur-fast) ease-out}
+.icon-btn::after{content:"";position:absolute;inset:-2px}
+.icon-btn:hover{color:var(--green-2)}
+.icon-btn:active{color:var(--green-3);background:var(--icon-press)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (max-width:1023px){
+  .reels{--cw:300px;--ch:480px;--sw:224px;--sh:360px}
+}
+@media (max-width:767px){
+  body{font:400 14px/18px var(--font)}
+  .reels{--cw:248px;--ch:396px;--sw:188px;--sh:300px;--gap:12px;padding:var(--space-60) 0}
+  .reels__title{margin-bottom:var(--space-32)}
+  .reel:not(.is-active) .reel__product{visibility:hidden}
+  .reel.is-active .reel__product{width:calc(100vw - 2 * var(--page-margin));margin-left:calc((var(--cw) - (100vw - 2 * var(--page-margin))) / 2)}
+  .reel__thumb{width:48px;height:48px}
+  .reel.is-active .price{font:700 16px/24px var(--font)}
+  .reels__pager{margin-top:var(--space-20)}
+}
+/* The card changes size first; what sits on and under it fades in behind the move, so nothing pops. */
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.reel.is-swap .reel__product{animation:fade-in var(--dur-slow) var(--ease-out) var(--dur-fast) both}
+.reel.is-swap .reel__sound,.reel.is-swap .reel__bar{animation:fade-in var(--dur-base) ease-out var(--dur-slow) both}
+.reel.is-swap:not(.is-active) .reel__play{animation:fade-in var(--dur-base) ease-out var(--dur-base) both}
+@media (prefers-reduced-motion:reduce){
+  .reel{transition:none}
+  .reel.is-swap .reel__product,.reel.is-swap .reel__sound,.reel.is-swap .reel__bar,.reel.is-swap:not(.is-active) .reel__play{animation:none}
+}
+
+/* reference section: other sites' modules, notes for the team */
+.refs{background:var(--black-6);padding:var(--space-80) var(--page-margin)}
+.refs__inner{max-width:1200px;margin:0 auto}
+.refs__title{margin:0 0 var(--space-8);font:700 36px/44px var(--font)}
+.refs__sub{margin:0 0 var(--space-48);font:400 16px/24px var(--font);color:var(--black-2)}
+.ref{padding:var(--space-40) 0;border-top:1px solid var(--black-4)}
+.ref__name{margin:0 0 var(--space-4);font:700 24px/32px var(--font)}
+.ref__where{margin:0 0 var(--space-20);font:400 14px/18px var(--font);color:var(--black-2)}
+.ref__shots{display:grid;grid-template-columns:3fr 1fr;gap:var(--space-24);align-items:start}
+.ref__shots--one{grid-template-columns:1fr}
+.ref__shots--mobile-only{grid-template-columns:1fr 3fr}
+.ref__shots--two{grid-template-columns:1fr 1fr}
+.ref figure{margin:0}
+.ref img{display:block;width:100%;height:auto;border:1px solid var(--black-4);border-radius:var(--radius-card);background:var(--black-5)}
+.ref figcaption{margin-top:var(--space-8);font:700 14px/18px var(--font)}
+.ref__notes{margin:var(--space-20) 0 0;padding:0 0 0 var(--space-20);font:400 16px/24px var(--font)}
+.ref__notes li+li{margin-top:var(--space-4)}
+@media (max-width:767px){
+  .refs{padding:var(--space-60) var(--page-margin)}
+  .refs__title{font:700 28px/36px var(--font)}
+  .refs__sub{margin-bottom:var(--space-32)}
+  .ref{padding:var(--space-32) 0}
+  .ref__name{font:700 20px/28px var(--font)}
+  .ref__shots,.ref__shots--two,.ref__shots--mobile-only{grid-template-columns:1fr}
+  .ref__shots figure.is-mobile{max-width:240px}
+}
+
+</style>
+</head>
+<body>
+
+<section class="reels" id="customer-reviews" aria-labelledby="reels-title" aria-roledescription="carousel">
+  <h2 class="reels__title t-h1" id="reels-title">Trusted by over 1,000 brands</h2>
+  <ul class="reels__stage" id="stage"></ul>
+  <div class="reels__pager">
+    <button class="icon-btn" id="prev" type="button" aria-label="Previous video">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg>
+    </button>
+    <button class="icon-btn" id="next" type="button" aria-label="Next video">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4.5 5.5 5.5L8 15.5"/></svg>
+    </button>
+  </div>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</section>
+
+<section class="refs" id="references" aria-labelledby="refs-title">
+  <div class="refs__inner">
+    <h2 class="refs__title" id="refs-title">参考：其他网站的做法</h2>
+    <p class="refs__sub">web 1280 宽，手机 375 宽，2026-12-29 截图。</p>
+
+    <article class="ref">
+      <h3 class="ref__name">Fenty Beauty</h3>
+      <p class="ref__where">首页</p>
+      <div class="ref__shots">
+        <figure><img src="refs/fenty-web.png" alt="Fenty Beauty web" width="1280" height="800" loading="lazy"><figcaption>web</figcaption></figure>
+        <figure class="is-mobile"><img src="refs/fenty-mobile.png" alt="Fenty Beauty 手机" width="415" height="898" loading="lazy"><figcaption>手机</figcaption></figure>
+      </div>
+      <ul class="ref__notes">
+        <li>web 一屏 5 张，中间大卡自动静音播放，两侧小卡。</li>
+        <li>每张卡下有产品条：小图、名称、价格。箭头在下方居中。</li>
+        <li>手机一屏 1 张，视频占屏宽 67%，左右各露一截，靠滑动切换，没有箭头。</li>
+        <li>视频上只有一个静音按钮。</li>
+      </ul>
+    </article>
+
+    <article class="ref">
+      <h3 class="ref__name">Tarte</h3>
+      <p class="ref__where">首页</p>
+      <div class="ref__shots">
+        <figure><img src="refs/tarte-web.png" alt="Tarte web" width="1280" height="800" loading="lazy"><figcaption>web</figcaption></figure>
+        <figure class="is-mobile"><img src="refs/tarte-mobile.png" alt="Tarte 手机" width="415" height="899" loading="lazy"><figcaption>手机</figcaption></figure>
+      </div>
+      <ul class="ref__notes">
+        <li>web 和 Fenty 同一结构，侧卡带 Play 图标，点了才播放。</li>
+        <li>手机视频占屏宽 75%，箭头压在视频两侧，暂停按钮在右下角。</li>
+        <li>手机只显示中间卡的产品条。</li>
+      </ul>
+    </article>
+
+    <article class="ref">
+      <h3 class="ref__name">Olaplex</h3>
+      <p class="ref__where">首页</p>
+      <div class="ref__shots">
+        <figure><img src="refs/olaplex-web.png" alt="Olaplex web" width="1280" height="800" loading="lazy"><figcaption>web</figcaption></figure>
+        <figure class="is-mobile"><img src="refs/olaplex-mobile.png" alt="Olaplex 手机" width="415" height="898" loading="lazy"><figcaption>手机</figcaption></figure>
+      </div>
+      <ul class="ref__notes">
+        <li>web 左边是产品标题列表，右边并排两个大视频，点标题切换视频。</li>
+        <li>手机改成上下排：视频在上，接近满宽，标题列表在下。</li>
+        <li>声音和播放按钮在视频左下角，购物入口在右下角。</li>
+      </ul>
+    </article>
+
+    <article class="ref">
+      <h3 class="ref__name">Solawave</h3>
+      <p class="ref__where">首页</p>
+      <div class="ref__shots">
+        <figure><img src="refs/solawave-web.png" alt="Solawave web" width="1280" height="800" loading="lazy"><figcaption>web</figcaption></figure>
+        <figure class="is-mobile"><img src="refs/solawave-mobile.png" alt="Solawave 手机" width="409" height="886" loading="lazy"><figcaption>手机</figcaption></figure>
+      </div>
+      <ul class="ref__notes">
+        <li>卡片大，第三张在屏幕右边被切掉一半，提示可以横向滑。</li>
+        <li>不自动播放，卡上只有一个 Play，点了才播。</li>
+        <li>卡下面是纯文字：一句标题加一句客户评价。</li>
+      </ul>
+    </article>
+
+    <article class="ref">
+      <h3 class="ref__name">ILIA</h3>
+      <p class="ref__where">产品页</p>
+      <div class="ref__shots ref__shots--two">
+        <figure><img src="refs/ilia-web.png" alt="ILIA web：视频行" width="1280" height="800" loading="lazy"><figcaption>web：视频行</figcaption></figure>
+        <figure><img src="refs/ilia-player.png" alt="ILIA web：点开后的播放器" width="1280" height="800" loading="lazy"><figcaption>web：点开后的播放器</figcaption></figure>
+      </div>
+      <ul class="ref__notes">
+        <li>一排没有圆角、没有按钮的视频，下一个在右边被切掉。</li>
+        <li>点开后是左下角的小播放器，产品卡叠在视频底部。</li>
+      </ul>
+    </article>
+
+    <article class="ref">
+      <h3 class="ref__name">Pink Lily</h3>
+      <p class="ref__where">首页</p>
+      <div class="ref__shots ref__shots--one">
+        <figure><img src="refs/pinklily-web.png" alt="Pink Lily web" width="1280" height="800" loading="lazy"><figcaption>web</figcaption></figure>
+      </div>
+      <ul class="ref__notes">
+        <li>一排紧贴的小图，箭头压在这一行的左右边缘。</li>
+        <li>带视频的图中间有一个小 Play 图标。</li>
+      </ul>
+    </article>
+
+    <article class="ref">
+      <h3 class="ref__name">YouTube Shorts</h3>
+      <p class="ref__where">手机网页的搜索结果</p>
+      <div class="ref__shots ref__shots--mobile-only">
+        <figure class="is-mobile"><img src="refs/youtube-mobile.png" alt="YouTube Shorts 手机" width="415" height="899" loading="lazy"><figcaption>手机</figcaption></figure>
+      </div>
+      <ul class="ref__notes">
+        <li>两列封面网格，一屏 4 个，不自动播放。</li>
+        <li>标题和播放量压在封面底部，频道名在封面下面。</li>
+        <li>点开进全屏播放。</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<script>
+(() => {
+  const SITE = 'https://test.dylign.com';
+  const CDN = 'https://cdn.dylign.com/assets/';
+  // Content as on test.dylign.com, 2026-12-29. Brand labels follow the names used there.
+  const items = [
+    { brand: 'DRAY', video: 'a385f9d779e3514d/dray-shopping-bag.mp4', poster: 'ca72429659998a4a/dray-packaging-unboxing.webp', thumb: '8fc9d9baedede227/dray-red-shopping-bag.webp', product: 'Custom Shopping Bags', price: '$0.47/unit', href: '/products/custom-retail-shopping-bags' },
+    { brand: 'Factory visit', video: '14ffc430cd6ff000/folding-carton-factory.mp4', poster: '059d4b64416707a8/packaging-factory-interview.webp', thumb: 'd0e65d4c65cde488/kook-hair-mask-folding-carton.webp', product: 'Custom Folding Cartons', price: '$0.22/unit', href: '/products/custom-folding-cartons' },
+    { brand: 'Printed pouches', video: '684f4a71eb7d5ef4/printed-pouches.mp4', poster: '737b5d53d1e32c44/customer-holding-printed-pouches.webp', thumb: 'd3d8462af355815f/relax-dog-treat-pouch.webp', product: 'Custom Stand Up Pouches', price: '$0.36/unit', href: '/products/custom-stand-up-pouches' },
+    { brand: 'JOON', video: 'a376549cb0053967/joon-pouches.mp4', poster: '53b1f1c3d4044584/customer-interview-white-jacket.webp', thumb: '1a5bbf7951b7ac11/joon-pistachio-pouch.webp', product: 'Custom Stand Up Pouches', price: '$0.36/unit', href: '/products/custom-stand-up-pouches' },
+    { brand: 'Confusion Snacks', video: '22d0daaffaa1c3d4/confusion-snacks-pouches.mp4', poster: 'd7391dbbec58e61b/customer-interview-seated.webp', thumb: '835f7881c32e348b/confusion-snacks-pouch.webp', product: 'Custom Stand Up Pouches', price: '$0.36/unit', href: '/products/custom-stand-up-pouches' },
+    { brand: 'Goldholly', video: 'e9785fcde839be8c/goldholly-pouches.mp4', poster: '55e939db515735e6/customer-interview-green-shirt.webp', thumb: '873dd4017fdb162e/goldholly-yellow-pouch.webp', product: 'Custom Stand Up Pouches', price: '$0.36/unit', href: '/products/custom-stand-up-pouches' },
+    { brand: 'GATO', video: '797bba1b64e4d716/gato-pouches.mp4', poster: '67d07ef896227df1/customer-interview-green-shirt-woman.webp', thumb: 'e92043cbb1e177ec/gato-peanut-butter-pouch.webp', product: 'Custom Stand Up Pouches', price: '$0.36/unit', href: '/products/custom-stand-up-pouches' }
+  ];
+  const N = items.length, HALF = Math.floor(N / 2);
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const section = $('customer-reviews'), stage = $('stage');
+
+  const ICON_PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>';
+  const ICON_SOUND = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.75h2.5L9.5 4.5v11l-4-3.25H3v-4.5Z"/><g class="on"><path d="M12.5 7.5a3.5 3.5 0 0 1 0 5"/><path d="M14.75 5.25a6.7 6.7 0 0 1 0 9.5"/></g><g class="off"><path d="m12.75 7.75 4.5 4.5"/><path d="m17.25 7.75-4.5 4.5"/></g></svg>';
+
+  stage.innerHTML = items.map((it, i) => `
+    <li class="reel" data-i="${i}">
+      <div class="reel__media">
+        <img src="${CDN + it.poster}" alt="" loading="lazy">
+        <button class="reel__hit" type="button"></button>
+        <span class="disc reel__play">${ICON_PLAY}</span>
+        <button class="disc reel__sound" type="button"></button>
+        <span class="reel__bar"><i></i></span>
+      </div>
+      <a class="reel__product" href="${SITE + it.href}" aria-label="View product: ${it.product}, ${it.price}">
+        <span class="reel__row">
+          <img class="reel__thumb" src="${CDN + it.thumb}" alt="" width="56" height="56" loading="lazy">
+          <span class="reel__text">
+            <span class="reel__brand">${it.brand}</span>
+            <span class="reel__name">${it.product}</span>
+            <span class="price">${it.price}</span>
+          </span>
+        </span>
+        <span class="btn-primary">View product</span>
+      </a>
+    </li>`).join('');
+  const cards = [...stage.children];
+  cards.forEach(c => { c.querySelector('.reel__sound').innerHTML = ICON_SOUND; });
+
+  let active = 2, sound = false, inView = false, userPaused = false, raf = 0;
+  let prevD = cards.map(() => 0);
+  // With a pointer that can hover, the card under it grows where it is. On touch screens the chosen card slides to the centre.
+  let base = null, pointerIn = false, hoverTimer = 0, hoverTarget = -1, lastX = -1, lastY = -1, moved = false, ptrX = null;
+  const HOVER_DELAY = 150;
+  const canHover = matchMedia('(hover: hover) and (min-width: 768px)');
+  const inPlace = () => canHover.matches;
+  const dist = i => ((i - active + N + HALF) % N) - HALF;
+  const px = name => parseFloat(getComputedStyle(section).getPropertyValue(name));
+
+  function videoOf(i) {
+    const media = cards[i].firstElementChild;
+    let v = media.querySelector('video');
+    if (!v) {
+      v = document.createElement('video');
+      v.playsInline = true; v.preload = 'none'; v.tabIndex = -1;
+      v.setAttribute('aria-hidden', 'true');
+      v.src = CDN + items[i].video;
+      v.addEventListener('playing', () => { if (i === active) cards[i].classList.add('is-playing'); });
+      v.addEventListener('ended', () => { if (i !== active) return; if (inPlace() && pointerIn) { v.currentTime = 0; v.play().catch(() => {}); } else go(1); });
+      media.insertBefore(v, media.children[1]);
+    }
+    return v;
+  }
+  function renderSound() {
+    cards.forEach((c, i) => {
+      const b = c.querySelector('.reel__sound');
+      b.setAttribute('aria-label', sound ? 'Mute' : 'Unmute');
+      b.querySelector('.on').style.display = sound ? '' : 'none';
+      b.querySelector('.off').style.display = sound ? 'none' : '';
+      const v = c.querySelector('video');
+      if (v) v.muted = !sound;
+    });
+  }
+  function play() {
+    const card = cards[active];
+    if (!inView || userPaused || document.hidden) { pause(); return; }
+    const v = videoOf(active);
+    v.muted = !sound;
+    card.classList.remove('is-paused');
+    v.play().catch(() => {
+      // Sound refused before any click on the page: fall back to muted.
+      sound = false; renderSound(); v.play().catch(() => card.classList.add('is-paused'));
+    });
+  }
+  function pause() {
+    const v = cards[active].querySelector('video');
+    if (v) v.pause();
+    cards[active].classList.add('is-paused');
+  }
+  function tick() {
+    const v = cards[active].querySelector('video');
+    const p = v && v.duration ? Math.min(1, v.currentTime / v.duration) : 0;
+    cards[active].querySelector('.reel__bar i').style.transform = `scaleX(${p})`;
+    raf = requestAnimationFrame(tick);
+  }
+
+  function layout(animate, recentre = true) {
+    const cw = px('--cw'), sw = px('--sw'), gap = px('--gap');
+    const first = animate && !reduce.matches ? cards.map(c => c.getBoundingClientRect()) : null;
+    const fixed = inPlace();
+    if (fixed && (recentre || base === null)) {
+      // Keep the strip covering the viewport; centre the active card when there is room to.
+      const total = (N - 1) * (sw + gap) + cw, edge = innerWidth / 2 - px('--page-margin');
+      base = -(active * (sw + gap) + cw / 2);
+      base = total <= 2 * edge ? -total / 2 : Math.min(-edge, Math.max(edge - total, base));
+    } else if (fixed) {
+      // A card cut by the viewport edge slides in as it grows: only as far as it takes to show it whole,
+      // and never so far that it leaves the pointer (the next card would land under it and take over).
+      const edge = innerWidth / 2 - px('--page-margin'), KEEP = 16;
+      const l = base + active * (sw + gap), r = l + cw, p = ptrX === null ? null : ptrX - innerWidth / 2;
+      let shift = r > edge ? edge - r : l < -edge ? -edge - l : 0;
+      if (shift < 0 && p !== null) shift = Math.min(0, Math.max(shift, p + KEEP - r));
+      if (shift > 0 && p !== null) shift = Math.max(0, Math.min(shift, p - KEEP - l));
+      base += shift;
+    }
+    cards.forEach((c, i) => {
+      const d = dist(i), on = d === 0, w = on ? cw : sw;
+      const x = on ? 0 : Math.sign(d) * (cw / 2 + gap + sw / 2 + (Math.abs(d) - 1) * (sw + gap));
+      if (animate && on !== c.classList.contains('is-active')) { c.classList.remove('is-swap'); void c.offsetWidth; c.classList.add('is-swap'); }
+      c.classList.toggle('is-active', on);
+      c.classList.toggle('is-far', !fixed && Math.abs(d) > 2 && innerWidth < 2 * (Math.abs(x) - sw / 2));
+      c.style.left = `calc(50% + ${fixed ? base + i * (sw + gap) + (i > active ? cw - sw : 0) : x - w / 2}px)`;
+      c.querySelector('.reel__hit').setAttribute('aria-label', on ? 'Pause or play the ' + items[i].brand + ' video' : 'Show the ' + items[i].brand + ' video');
+      if (!on) { c.classList.remove('is-playing', 'is-paused'); const v = c.querySelector('video'); if (v) v.pause(); }
+    });
+    stage.style.height = cards[active].offsetHeight + 'px';
+    if (first) {
+      cards.forEach((c, i) => {
+        const d = dist(i);
+        if (!fixed && Math.abs(d - prevD[i]) > 1) return; // wraps round the back, no glide
+        const last = c.getBoundingClientRect();
+        const s = first[i].width / last.width;
+        const dx = (first[i].left + first[i].width / 2) - (last.left + last.width / 2);
+        const dy = first[i].top - last.top;
+        c.style.transition = 'none';
+        c.style.transform = `translate(${dx}px,${dy}px) scale(${s})`;
+      });
+      stage.getBoundingClientRect();
+      cards.forEach(c => { c.style.transition = ''; c.style.transform = ''; });
+    }
+    prevD = cards.map((c, i) => dist(i));
+  }
+
+  function setActive(i, byUser, recentre = true) {
+    if (i === active) return;
+    pause();
+    cards[active].classList.remove('is-paused');
+    active = (i + N) % N;
+    if (byUser) userPaused = false;
+    layout(true, recentre);
+    $('status').textContent = `${items[active].brand}, video ${active + 1} of ${N}`;
+    play();
+  }
+  const go = dir => setActive(active + dir, true);
+
+  // Hover version: the pointer has to rest on a card for HOVER_DELAY, and a page scroll under a still pointer does not count.
+  document.addEventListener('mousemove', e => { moved = e.screenX !== lastX || e.screenY !== lastY; lastX = e.screenX; lastY = e.screenY; ptrX = e.clientX; }, true);
+  stage.addEventListener('mouseenter', () => { pointerIn = true; });
+  stage.addEventListener('mouseleave', () => { pointerIn = false; });
+  cards.forEach((card, i) => {
+    card.addEventListener('mousemove', () => {
+      // Sound on or paused by hand means the visitor is watching this one: only a click switches then.
+      if (!moved || !inPlace() || i === active || sound || userPaused || hoverTarget === i) return;
+      clearTimeout(hoverTimer); hoverTarget = i;
+      hoverTimer = setTimeout(() => { hoverTarget = -1; setActive(i, false, false); }, HOVER_DELAY);
+    });
+    card.addEventListener('mouseleave', () => { if (hoverTarget === i) { clearTimeout(hoverTimer); hoverTarget = -1; } });
+    card.querySelector('.reel__hit').addEventListener('focus', e => {
+      if (inPlace() && i !== active && !sound && !userPaused && e.target.matches(':focus-visible')) setActive(i, false, true);
+    });
+    card.querySelector('.reel__hit').addEventListener('click', () => {
+      if (swiped) { swiped = false; return; }
+      if (i !== active) { setActive(i, true, !inPlace()); return; }
+      const v = card.querySelector('video');
+      if (v && !v.paused) { userPaused = true; pause(); } else { userPaused = false; play(); }
+    });
+    card.querySelector('.reel__sound').addEventListener('click', () => { sound = !sound; renderSound(); });
+  });
+  $('prev').addEventListener('click', () => go(-1));
+  $('next').addEventListener('click', () => go(1));
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  });
+
+  let sx = 0, sy = 0, swiped = false;
+  stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; go(dx < 0 ? 1 : -1); }
+  }, { passive: true });
+
+  new IntersectionObserver(([e]) => {
+    inView = e.isIntersecting;
+    if (inView && !reduce.matches) play(); else pause();
+  }, { threshold: 0.35 }).observe(section);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (!reduce.matches) play(); });
+  addEventListener('resize', () => layout(false));
+
+  canHover.addEventListener('change', () => { base = null; layout(false); });
+
+  if (reduce.matches) userPaused = true;
+  renderSound();
+  layout(false);
+  cards[active].classList.add('is-paused');
+  tick();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Dylign design tokens. Values from Figma 全局规范 (read 2026-12-21).
+   Lines marked "suggested" fill gaps Figma does not define; see references/figma-gaps.md. */
+:root{
+  /* colour */
+  --green-1:#407D47; --green-2:#195C21; --green-3:#093F10; --green-4:#EBF5EB;
+  --orange-1:#FF5800; --orange-2:#E5520E; --orange-3:#FFF0E9;
+  --black-1:#1C1C1C; --black-2:#89898C; --black-3:#A5A5A5; --black-4:#E8E8E8; --black-5:#F7F7F7; --black-6:#FFFFFF;
+  --background:#F9F8F7; --icon-press:#F1F1F1;
+  --error:#F31216; --error-bg:#FEE7E8; --info:#006FEE; --info-bg:#E5F1FD;
+  --mask:rgba(0,0,0,.45);
+
+  /* semantic aliases (suggested names, Figma values) */
+  --color-primary:var(--green-2); --color-primary-hover:var(--green-1); --color-primary-press:var(--green-3);
+  --color-price:var(--orange-1);
+  --color-text:var(--black-1); --color-text-secondary:var(--black-2);
+  --color-border:var(--black-4); --color-surface:var(--black-6); --color-page:var(--background);
+  --color-success:var(--green-2); --color-success-bg:var(--green-4);
+
+  /* type */
+  --font:'Roboto',system-ui,sans-serif;
+
+  /* space, 4pt */
+  --space-4:4px; --space-8:8px; --space-12:12px; --space-16:16px; --space-20:20px; --space-24:24px;
+  --space-32:32px; --space-40:40px; --space-48:48px; --space-60:60px; --space-80:80px; --space-120:120px;
+  --page-margin:40px; --section-gap:80px; --content-max:1200px; /* content-max suggested */
+
+  /* radius */
+  --radius-control:8px; --radius-card:12px; --radius-modal:20px; --radius-full:999px;
+
+  /* size */
+  --control-h:40px; --control-h-sm:32px; /* 32 suggested, Designer only */
+  --touch-min:44px; /* suggested */
+
+  /* elevation (suggested, except modal which is the Figma sample value) */
+  --shadow-raised:0 1px 2px rgba(0,0,0,.05);
+  --shadow-overlay:0 3px 10px rgba(0,0,0,.08);
+  --shadow-modal:0 16px 48px rgba(18,31,48,.22);
+
+  /* motion (suggested) */
+  --dur-fast:120ms; --dur-base:200ms; --dur-slow:280ms;
+  --ease-out:cubic-bezier(.2,0,0,1); --ease-in:cubic-bezier(.4,0,1,1);
+
+  /* layers (suggested) */
+  --z-sticky:10; --z-dropdown:20; --z-mask:30; --z-modal:40; --z-toast:50;
+}
+@media (max-width:767px){
+  :root{ --page-margin:20px; --section-gap:32px; }
+}
+
+/* text styles */
+.t-display-xl{font:900 60px/66px var(--font)}
+.t-h1{font:700 44px/52px var(--font)}
+.t-h2{font:700 36px/44px var(--font)}
+.t-h3{font:700 24px/32px var(--font)}
+.t-h4{font:600 20px/28px var(--font)}
+.t-h5{font:700 16px/24px var(--font)}
+.t-label-lg{font:600 20px/28px var(--font)}
+.t-label-md{font:600 16px/24px var(--font)}
+.t-label-sm{font:700 14px/18px var(--font)}
+.t-body-lg{font:400 20px/28px var(--font)}
+.t-body-md{font:400 16px/24px var(--font)}
+.t-body-sm{font:400 14px/18px var(--font)}
+.t-caption{font:400 12px/16px var(--font)} /* suggested, Designer panels only */
+@media (max-width:767px){
+  .t-display-xl{font:900 32px/40px var(--font)}
+  .t-h1{font:700 28px/36px var(--font)}
+  .t-h2{font:700 24px/32px var(--font)}
+  .t-h3{font:700 16px/24px var(--font)}
+  .t-h4{font:600 14px/18px var(--font)}
+  .t-label-md{font:600 12px/16px var(--font)}
+  .t-body-md{font:400 14px/18px var(--font)}
+  .t-body-sm{font:400 12px/16px var(--font)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
